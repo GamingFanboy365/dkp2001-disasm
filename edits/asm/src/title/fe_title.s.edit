@@ -1,0 +1,27 @@
+base d724179c66d87c4957de7d2c8508c8f651c2e2c8
+@@ 733 1 39f50e3c7aaa
++	adr	r1, game_opt_sprs	@ 08003a28
+@@ 737 1 9c2cd10376f4
++	adr	r0, mode_anim_frames	@ 08003a58
+@@ 857 1 0f47466fba15
++	adr	r1, mode_anim_speeds	@ 08003b38
+@@ 861 1 32b7b37159d9
++	adr	r2, mode_anim_framenums	@ 08003b40
+@@ 1098 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 1101 18 f0671f1d6389
++	@ data (was decoded as instructions)
+%w 080039bc 9
+@@ 1162 67 529fa7d15b33
++	@ data (was decoded as instructions)
+%w 08003a58 48
+@@ 1230 16 b8a58ac7b0e1
++	@ data (was decoded as instructions)
+%w 08003b18 8
+@@ 1247 4 f11a4aa6a4c4
++	@ data (was decoded as instructions)
+%h 08003b38 3
++	.balign 4, 0	@ alignment padding
+@@ 1253 4 6882f880765b
++	@ data (was decoded as instructions)
+%w 08003b40 2

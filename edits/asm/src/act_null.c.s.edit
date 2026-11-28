@@ -1,0 +1,9 @@
+base 4b3e9f338d365f927581627236e9e51d63ebad73
+@@ 12 0 -
++	.ifdef FIXES
++fix_assert_L_08009dd4:
++	b	L_08009dd4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08009dd4), 1, 0	@ same size as the original block
++	.else
+@@ 19 0 -
++	.endif

@@ -1,0 +1,79 @@
+base 237eefdedd0a189c7e61c5c72c897b1753835926
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_08011b12:
++	b	L_08011b12	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011b12), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 67 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 76 0 -
++	.ifdef FIXES
++fix_assert_L_08011b7a:
++	b	L_08011b7a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011b7a), 1, 0	@ same size as the original block
++	.else
+@@ 83 0 -
++	.endif
+@@ 87 0 -
++	.ifdef FIXES
++fix_assert_L_08011b90:
++	b	L_08011b90	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011b90), 1, 0	@ same size as the original block
++	.else
+@@ 94 0 -
++	.endif
+@@ 117 0 -
++	.ifdef FIXES
++fix_assert_L_08011bc2:
++	b	L_08011bc2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011bc2), 1, 0	@ same size as the original block
++	.else
+@@ 124 0 -
++	.endif
+@@ 171 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 180 0 -
++	.ifdef FIXES
++fix_assert_L_08011c2a:
++	b	L_08011c2a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011c2a), 1, 0	@ same size as the original block
++	.else
+@@ 187 0 -
++	.endif
+@@ 191 0 -
++	.ifdef FIXES
++fix_assert_L_08011c40:
++	b	L_08011c40	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011c40), 1, 0	@ same size as the original block
++	.else
+@@ 198 0 -
++	.endif
+@@ 221 0 -
++	.ifdef FIXES
++fix_assert_L_08011c72:
++	b	L_08011c72	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011c72), 1, 0	@ same size as the original block
++	.else
+@@ 228 0 -
++	.endif
+@@ 275 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 284 0 -
++	.ifdef FIXES
++fix_assert_L_08011cda:
++	b	L_08011cda	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011cda), 1, 0	@ same size as the original block
++	.else
+@@ 291 0 -
++	.endif
+@@ 295 0 -
++	.ifdef FIXES
++fix_assert_L_08011cf0:
++	b	L_08011cf0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011cf0), 1, 0	@ same size as the original block
++	.else
+@@ 302 0 -
++	.endif

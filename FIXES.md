@@ -19,10 +19,11 @@ make patch
 - `make fixed` builds `build_fixed/dkp.gba`: the fixes and restored content (`FIXES`).
 - `make updated` builds `build_updated/dkp.gba`: the same plus the updates (`FIXES` and
   `UPDATES`).
-- `make patch` builds both and writes `patches/dkp2001_fixes.ips` and
-  `patches/dkp2001_updates.ips`, which are committed, with the patched ROMs' sha1s. Both are IPS
-  patches for the ROM made from the 2001 ELF (`tools/elf2gba.py`, sha1
-  `6a76def610829ac1502afb58740e38b5e6926b3d`); each applies to the original on its own.
+- `make patch` builds both and writes `patches/dkp2001_fixes.ips` (committed) and
+  `build_updated/dkp2001_updates.ips` (not committed: it carries Rare's course data and moved
+  data), with the patched ROMs' sha1s in `patches/`. Both are IPS patches for the ROM made from
+  the 2001 ELF (`tools/elf2gba.py`, sha1 `6a76def610829ac1502afb58740e38b5e6926b3d`); each
+  applies to the original on its own, and holds only the bytes it changes.
 - `tools/make_ips.py apply` can apply them without other tools.
 
 In the tables below, everything under **Fixes** is in both patches; everything under **New

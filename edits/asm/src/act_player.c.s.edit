@@ -1,0 +1,71 @@
+base 3fac8af7f3a5abca28d5bc37617ba9863b505511
+@@ 11 0 -
++	.ifdef UPDATES
++	@ FIX "rusty": seven characters; Rusty (6) flies his own plane, sprite 126
++	bl	fix_racer_sprite	@ r1 -> its sprite; o+130 = the character (updates/code/racers.s)
++	b	L_0800876a
++	mov	r8, r8
++	mov	r8, r8			@ (same size as the fixes build's loop)
++	.else
++	.ifdef FIXES
++	@ FIX "charsel": six characters, not five, so Donkey Kong (5) flies with
++	@ his own sprites (the switch below, the head portraits and the voice and
++	@ weapon tables all have him) instead of turning into Cranky.
+=23
+=12
+=13
++	subs	r1, #6
+=23
+=16
++	.else
+@@ 17 0 -
++	.endif
++	.endif
+@@ 111 0 -
++	.ifdef FIXES
++fix_assert_L_080087ba:
++	b	L_080087ba	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080087ba), 1, 0	@ same size as the original block
++	.else
+@@ 118 0 -
++	.endif
+@@ 724 0 -
++	.ifdef FIXES
++fix_assert_L_08008b72:
++	b	L_08008b72	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08008b72), 1, 0	@ same size as the original block
++	.else
+@@ 731 0 -
++	.endif
+@@ 791 0 -
++	.ifdef FIXES
++fix_assert_L_08008be6:
++	b	L_08008be6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08008be6), 1, 0	@ same size as the original block
++	.else
+@@ 799 0 -
++	.endif
+@@ 803 0 -
++	.ifdef FIXES
++fix_assert_L_08008bfc:
++	b	L_08008bfc	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08008bfc), 1, 0	@ same size as the original block
++	.else
+@@ 810 0 -
++	.endif
+@@ 945 0 -
++	.ifdef FIXES
++fix_assert_L_08008cd0:
++	b	L_08008cd0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08008cd0), 1, 0	@ same size as the original block
++	.else
+@@ 953 0 -
++	.endif
+@@ 1013 0 -
++	.ifdef FIXES
++fix_assert_L_08008d46:
++	b	L_08008d46	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08008d46), 1, 0	@ same size as the original block
++	.else
+@@ 1021 0 -
++	.endif

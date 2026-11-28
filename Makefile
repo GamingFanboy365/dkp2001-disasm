@@ -31,8 +31,13 @@ endif
 
 .PHONY: all compare clean shifted fixed updated patch
 
-ifeq ($(wildcard assets)$(filter clean,$(MAKECMDGOALS)),)
-$(error assets/ is missing. Extract it from your own copy of the game: python3 tools/dkp_split.py path/to/Diddy_Kong_Pilot_2001.elf --assets-only)
+# The disassembly and the assets are made from your own copy of the game (they aren't in
+# the repository): tools/disasm_edits.py splits the ELF and applies our edits/ to it.
+ifeq ($(filter clean,$(MAKECMDGOALS)),)
+ifeq ($(wildcard assets)$(wildcard asm/src),assetsasm/src)
+else
+$(error The disassembly or assets/ is missing. Make them from your own copy of the game: python3 tools/disasm_edits.py setup path/to/Diddy_Kong_Pilot_2001.elf)
+endif
 endif
 
 all: $(BUILD)/dkp.gba
@@ -54,7 +59,8 @@ patch: build/dkp.gba fixed updated
 	python3 tools/make_ips.py create build/dkp.gba build_updated/dkp.gba build_updated/dkp2001_updates.ips
 	@mkdir -p patches
 	cp build_fixed/dkp2001_fixes.ips patches/dkp2001_fixes.ips
-	cp build_updated/dkp2001_updates.ips patches/dkp2001_updates.ips
+	@# the updates patch stays in build_updated/: it carries Rare's course data (the races
+	@# without pylons), so it isn't published with this CC0 repository (see LICENSE)
 	@sha1sum build_fixed/dkp.gba | sed 's|build_fixed/dkp.gba|dkp2001_fixed.gba|' > patches/dkp2001_fixed.sha1
 	@sha1sum build_updated/dkp.gba | sed 's|build_updated/dkp.gba|dkp2001_updated.gba|' > patches/dkp2001_updated.sha1
 

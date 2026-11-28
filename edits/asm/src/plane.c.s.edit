@@ -1,0 +1,15 @@
+base a5a008cdf8779db58ff904d2fa0125cb60ae135c
+@@ 250 0 -
++	.ifdef FIXES
++fix_assert_L_0800ea52:
++	b	L_0800ea52	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800ea52), 1, 0	@ same size as the original block
++	.else
+@@ 257 0 -
++	.endif
+@@ 514 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 515 0 -
++	.endif

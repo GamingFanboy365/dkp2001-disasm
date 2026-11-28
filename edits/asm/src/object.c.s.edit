@@ -1,0 +1,258 @@
+base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_080072da:
++	b	L_080072da	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "cups": trampoline to the end of the ROM (updates/code/cup.s)
+=78
++fix_cup_plot:
++	ldr	r3, 1f
++	bx	r3
+=78
++1:	.word	cup_plot_name_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_080072da), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 28 0 -
++	.ifdef FIXES
++fix_assert_L_080072f8:
++	b	L_080072f8	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "cups": trampoline to the end of the ROM (updates/code/cup.s)
+=78
++fix_cup_race_over:
++	ldr	r3, 1f
++	bx	r3
+=78
++1:	.word	cup_race_over_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_080072f8), 1, 0	@ same size as the original block
++	.else
+@@ 35 0 -
++	.endif
+@@ 101 0 -
++	.ifdef FIXES
++fix_assert_L_0800736a:
++	b	L_0800736a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "cups": trampoline to the end of the ROM (game_init's Farm Attract banner)
+=78
++fix_banner25:
++	ldr	r3, 1f
++	bx	r3
+=78
++1:	.word	fix_banner25_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_0800736a), 1, 0	@ same size as the original block
++	.else
+@@ 108 0 -
++	.endif
+@@ 115 0 -
++	.ifdef FIXES
++fix_assert_L_08007386:
++	b	L_08007386	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "racer-names": trampoline to the end of the ROM (the character select's name)
+=145
++fix_charsel_text:
++	ldr	r3, 1f
++	bx	r3
+=145
++1:	.word	fix_charsel_text_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_08007386), 1, 0	@ same size as the original block
++	.else
+@@ 122 0 -
++	.endif
+@@ 162 0 -
++	.ifdef FIXES
++fix_assert_L_080073d2:
++	b	L_080073d2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "no-pylon-counter": trampoline to the end of the ROM
+=178
++fix_counter_start:			@ (r3 is live at the call: the state's address)
++	ldr	r2, 1f
++	bx	r2
+=178
++1:	.word	fix_counter_start_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_080073d2), 1, 0	@ same size as the original block
++	.else
+@@ 169 0 -
++	.endif
+@@ 195 0 -
++	.ifdef FIXES
++fix_assert_L_08007406:
++	b	L_08007406	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "rusty": trampoline to the end of the ROM (keeps r1, r5)
+=178
++fix_racer_sprite:
++	ldr	r0, 1f
+=177
+=178
++1:	.word	fix_racer_sprite_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_08007406), 1, 0	@ same size as the original block
++	.else
+@@ 202 0 -
++	.endif
+@@ 210 0 -
++	.ifdef FIXES
++fix_assert_L_08007424:
++	b	L_08007424	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "rusty": trampoline to the end of the ROM (in place of get_player_head; keeps r0, lr)
+=241
++fix_get_player_head:
++	ldr	r1, 1f
+=1165
+=241
++1:	.word	get_player_head_7+1
++	.endif
++	.fill 18 - (. - fix_assert_L_08007424), 1, 0	@ same size as the original block
++	.else
+@@ 217 0 -
++	.endif
+@@ 282 0 -
++	.ifdef FIXES
++fix_assert_L_0800748e:
++	b	L_0800748e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800748e), 1, 0	@ same size as the original block
++	.else
+@@ 289 0 -
++	.endif
+@@ 297 0 -
++	.ifdef FIXES
++fix_assert_L_080074ac:
++	b	L_080074ac	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080074ac), 1, 0	@ same size as the original block
++	.else
+@@ 304 0 -
++	.endif
+@@ 385 0 -
++	.ifdef FIXES
++fix_assert_L_0800753a:
++	b	L_0800753a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800753a), 1, 0	@ same size as the original block
++	.else
+@@ 392 0 -
++	.endif
+@@ 525 0 -
++	.ifdef FIXES
++fix_assert_L_08007618:
++	b	L_08007618	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007618), 1, 0	@ same size as the original block
++	.else
+@@ 532 0 -
++	.endif
+@@ 541 0 -
++	.ifdef FIXES
++fix_assert_L_08007638:
++	b	L_08007638	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007638), 1, 0	@ same size as the original block
++	.else
+@@ 548 0 -
++	.endif
+@@ 667 0 -
++	.ifdef FIXES
++fix_assert_L_08007704:
++	b	L_08007704	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007704), 1, 0	@ same size as the original block
++	.else
+@@ 674 0 -
++	.endif
+@@ 725 0 -
++	.ifdef FIXES
++fix_assert_L_08007760:
++	b	L_08007760	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007760), 1, 0	@ same size as the original block
++	.else
+@@ 732 0 -
++	.endif
+@@ 740 0 -
++	.ifdef FIXES
++fix_assert_L_08007780:
++	b	L_08007780	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08007780), 1, 0	@ same size as the original block
++	.else
+@@ 748 0 -
++	.endif
+@@ 851 0 -
++	.ifdef FIXES
++fix_assert_L_08007834:
++	b	L_08007834	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007834), 1, 0	@ same size as the original block
++	.else
+@@ 858 0 -
++	.endif
+@@ 862 0 -
++	.ifdef FIXES
++fix_assert_L_0800784a:
++	b	L_0800784a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800784a), 1, 0	@ same size as the original block
++	.else
+@@ 869 0 -
++	.endif
+@@ 1115 0 -
++	.ifdef FIXES
++fix_assert_L_080079d2:
++	b	L_080079d2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080079d2), 1, 0	@ same size as the original block
++	.else
+@@ 1122 0 -
++	.endif
+@@ 1126 0 -
++	.ifdef FIXES
++fix_assert_L_080079e8:
++	b	L_080079e8	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080079e8), 1, 0	@ same size as the original block
++	.else
+@@ 1133 0 -
++	.endif
+@@ 1166 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 1175 0 -
++	.ifdef FIXES
++fix_assert_L_08007a34:
++	b	L_08007a34	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08007a34), 1, 0	@ same size as the original block
++	.else
+@@ 1183 0 -
++	.endif
+@@ 1276 0 -
++	.ifdef FIXES
++fix_assert_L_08007ace:
++	b	L_08007ace	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007ace), 1, 0	@ same size as the original block
++	.else
+@@ 1283 0 -
++	.endif
+@@ 1292 0 -
++	.ifdef FIXES
++fix_assert_L_08007aee:
++	b	L_08007aee	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007aee), 1, 0	@ same size as the original block
++	.else
+@@ 1299 0 -
++	.endif
+@@ 1344 0 -
++	.ifdef FIXES
++fix_assert_L_08007b3e:
++	b	L_08007b3e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007b3e), 1, 0	@ same size as the original block
++	.else
+@@ 1351 0 -
++	.endif
+@@ 1358 0 -
++	.ifdef FIXES
++fix_assert_L_08007b5a:
++	b	L_08007b5a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08007b5a), 1, 0	@ same size as the original block
++	.else
+@@ 1365 0 -
++	.endif

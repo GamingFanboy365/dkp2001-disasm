@@ -1,0 +1,63 @@
+base 78585b07d1ec13de4b11939e793725016eb910e1
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0800dbc2:
++	b	L_0800dbc2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "dogfight-scoring": trampoline to the end of the ROM (no pylon strikes in a dogfight)
+=51
++fix_df_pylon:
++	ldr	r0, 1f
+=101
+=51
++1:	.word	fix_df_pylon_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_0800dbc2), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 119 0 -
++	.ifdef FIXES
++fix_assert_L_0800dc7c:
++	b	L_0800dc7c	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "no-retire": trampoline to the end of the ROM
+=103
++fix_race_fail:
++	ldr	r3, 1f
++	bx	r3
+=103
++1:	.word	fix_race_fail_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_0800dc7c), 1, 0	@ same size as the original block
++	.else
+@@ 126 0 -
++	.endif
+@@ 422 0 -
++	.ifdef UPDATES
++	bl	fix_df_pylon	@ FIX "dogfight-scoring": "gt" (no strike) in a dogfight, else cmp r4, #0x3fff
++	.else
+@@ 424 0 -
++	.endif
+@@ 472 0 -
++	.ifdef UPDATES
++	bl	fix_race_fail	@ FIX "no-retire": not in Racing or Clock Race (the walls keep you on course)
++	.else
+@@ 473 0 -
++	.endif
+@@ 555 0 -
++	.ifdef FIXES
++fix_assert_L_0800df60:
++	b	L_0800df60	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800df60), 1, 0	@ same size as the original block
++	.else
+@@ 562 0 -
++	.endif
+@@ 566 0 -
++	.ifdef FIXES
++fix_assert_L_0800df76:
++	b	L_0800df76	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800df76), 1, 0	@ same size as the original block
++	.else
+@@ 573 0 -
++	.endif

@@ -1,0 +1,139 @@
+base 837a8fa8d51cf37b4cd120d761e4180b2de6ee5c
+@@ 643 0 -
++	.ifdef FIXES
++fix_assert_L_080126f4:
++	b	L_080126f4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "best-times": trampoline to the end of the ROM (the Clock Race list's BEST TIME line)
+=629
++fix_best_menu:
++	ldr	r3, 1f
+=723
+=629
++1:	.word	best_menu_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_080126f4), 1, 0	@ same size as the original block
++	.else
+@@ 650 0 -
++	.endif
+@@ 679 0 -
++	.ifdef FIXES
++fix_assert_L_08012730:
++	b	L_08012730	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "best-times": trampoline to the end of the ROM (and its removal)
+=725
++fix_best_menu_kill:
++	ldr	r3, 1f
+=723
+=725
++1:	.word	best_menu_kill_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_08012730), 1, 0	@ same size as the original block
++	.else
+@@ 686 0 -
++	.endif
+@@ 837 0 -
++	.ifdef FIXES
++fix_assert_L_08012834:
++	b	L_08012834	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012834), 1, 0	@ same size as the original block
++	.else
+@@ 845 0 -
++	.endif
+@@ 851 0 -
++	.ifdef FIXES
++fix_assert_L_0801284e:
++	b	L_0801284e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0801284e), 1, 0	@ same size as the original block
++	.else
+@@ 858 0 -
++	.endif
+@@ 928 0 -
++	.ifdef FIXES
++fix_assert_L_080128d2:
++	b	L_080128d2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_080128d2), 1, 0	@ same size as the original block
++	.else
+@@ 936 0 -
++	.endif
+@@ 979 0 -
++	.ifdef FIXES
++fix_assert_L_08012922:
++	b	L_08012922	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08012922), 1, 0	@ same size as the original block
++	.else
+@@ 986 0 -
++	.endif
+@@ 1040 0 -
++	.ifdef FIXES
++fix_assert_L_08012982:
++	b	L_08012982	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012982), 1, 0	@ same size as the original block
++	.else
+@@ 1048 0 -
++	.endif
+@@ 1090 0 -
++	.ifdef FIXES
++fix_assert_L_080129d0:
++	b	L_080129d0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080129d0), 1, 0	@ same size as the original block
++	.else
+@@ 1097 0 -
++	.endif
+@@ 1140 0 -
++	.ifdef FIXES
++fix_assert_L_08012a22:
++	b	L_08012a22	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012a22), 1, 0	@ same size as the original block
++	.else
+@@ 1148 0 -
++	.endif
+@@ 1190 0 -
++	.ifdef FIXES
++fix_assert_L_08012a70:
++	b	L_08012a70	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08012a70), 1, 0	@ same size as the original block
++	.else
+@@ 1197 0 -
++	.endif
+@@ 1240 0 -
++	.ifdef FIXES
++fix_assert_L_08012ac2:
++	b	L_08012ac2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012ac2), 1, 0	@ same size as the original block
++	.else
+@@ 1248 0 -
++	.endif
+@@ 1290 0 -
++	.ifdef FIXES
++fix_assert_L_08012b10:
++	b	L_08012b10	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08012b10), 1, 0	@ same size as the original block
++	.else
+@@ 1297 0 -
++	.endif
+@@ 1340 0 -
++	.ifdef FIXES
++fix_assert_L_08012b62:
++	b	L_08012b62	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012b62), 1, 0	@ same size as the original block
++	.else
+@@ 1348 0 -
++	.endif
+@@ 1393 0 -
++	.ifdef FIXES
++fix_assert_L_08012bb6:
++	b	L_08012bb6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012bb6), 1, 0	@ same size as the original block
++	.else
+@@ 1401 0 -
++	.endif
+@@ 1454 0 -
++	.ifdef FIXES
++fix_assert_L_08012c12:
++	b	L_08012c12	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08012c12), 1, 0	@ same size as the original block
++	.else
+@@ 1462 0 -
++	.endif

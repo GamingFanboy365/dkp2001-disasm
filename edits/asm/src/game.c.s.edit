@@ -1,0 +1,38 @@
+base 12b1aae47e664f63cd844f0bec6685dc11d757dc
+@@ 52 0 -
++	.ifdef FIXES
++	bl	fix_race_music	@ FIX "race-music": start the course's theme instead of silence
++	.else
+@@ 53 0 -
++	.endif
+@@ 291 0 -
++	.ifdef UPDATES
++	bl	fix_banner25	@ FIX "cups": Farm Attract gets its name banner too, but not in the attract demo
++	.else
+@@ 293 0 -
++	.endif
+@@ 317 0 -
++	.ifdef UPDATES
++	bl	fix_cup_plot	@ FIX "cups": the name, then (in a cup) RACE n OF 4 (updates/code/cup.s)
++	.else
+@@ 318 0 -
++	.endif
+@@ 402 0 -
++	.ifdef FIXES
++	@ FIX "timing-meter": the developers' CPU-time meter. Each frame it put a
++	@ star on the bottom row at the scanline each stage of the frame finished
++	@ on, plus reference stars and circles at fixed positions, writing straight
++	@ into OAM slots 100-103 and 120-127 over whatever sprites were there.
++fix_timing_meter:
++	b	L_fix_timing_meter_end
++	.fill 130 - (. - fix_timing_meter), 1, 0	@ same size as the original
++L_fix_timing_meter_end:
++	.else
+@@ 489 0 -
++	.endif
+@@ 713 0 -
++	.ifdef UPDATES
++	bl	fix_cup_race_over	@ FIX "cups": standings / next race / Clock Race list (updates/code/cup.s)
++	.else
+@@ 714 0 -
++	.endif

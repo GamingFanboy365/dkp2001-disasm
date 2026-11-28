@@ -1,0 +1,39 @@
+base 875fc9a82ab5068fdb588b89c2ed54e0d6f7ce99
+@@ 75 1 5ecb6f9f638b
++	adr	r2, animposs	@ 08004184
+@@ 83 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 86 5 d385ab57ab19
++	@ data (was decoded as instructions)
+%w 08004184 2
+@@ 125 0 -
++	.ifdef FIXES
++	bl	fix_fade_next	@ FIX "story-next-stage": r2 is stale after it; return
++	.else
+@@ 126 0 -
++	.endif
+@@ 131 0 -
++fade_stuff_out:
+@@ 173 0 -
++	.ifdef FIXES
++	bl	fix_cut_overlays	@ FIX "story-overlays": r5 = the overlay list, or an empty one
++	.else
+@@ 175 0 -
++	.endif
+@@ 290 0 -
++	.ifdef FIXES
++	@ FIX "story-next-stage": next_stage sets up the new stage and clobbers r0
++	@ and r2, which the two stores below then wrote through (to a stray
++	@ address). After next_stage, return without them.
++	bl	fix_map_next
++	.else
+@@ 291 0 -
++	.endif
+@@ 295 0 -
++move_map_out:
+@@ 1021 0 -
++	.ifdef FIXES
++	bl	fix_story_game	@ FIX "krools-gold-story": start K. Rool's Gold's course, as the menu does
++	.else
+@@ 1022 0 -
++	.endif

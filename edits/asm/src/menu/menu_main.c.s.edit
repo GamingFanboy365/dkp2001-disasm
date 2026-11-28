@@ -1,0 +1,9 @@
+base e18b79823ebbccbd0dab7c042d379c06397d20f9
+@@ 402 0 -
++	.ifdef FIXES
++	bl	fix_story_launch	@ FIX "krools-gold-story": K. Rool's Gold plays its story first
++	.else
+@@ 403 0 -
++	.endif
+@@ 462 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

@@ -1,0 +1,17 @@
+base 1716f89ee4a6a606c9edf89588834c515d078884
+@@ 292 0 -
++	.ifdef FIXES
++fix_assert_L_08012dfe:
++	b	L_08012dfe	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08012dfe), 1, 0	@ same size as the original block
++	.else
+@@ 299 0 -
++	.endif
+@@ 333 0 -
++	.ifdef FIXES
++fix_assert_L_08012e42:
++	b	L_08012e42	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08012e42), 1, 0	@ same size as the original block
++	.else
+@@ 340 0 -
++	.endif

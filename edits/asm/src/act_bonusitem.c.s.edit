@@ -1,0 +1,33 @@
+base 73bd20942dbc4bd2b7dab91bc4ea3f68b87de80f
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0800d97a:
++	b	L_0800d97a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800d97a), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 99 0 -
++	.ifdef FIXES
++fix_assert_L_0800da06:
++	b	L_0800da06	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800da06), 1, 0	@ same size as the original block
++	.else
+@@ 106 0 -
++	.endif
+@@ 159 0 -
++	.ifdef FIXES
++fix_assert_L_0800da64:
++	b	L_0800da64	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800da64), 1, 0	@ same size as the original block
++	.else
+@@ 166 0 -
++	.endif
+@@ 170 0 -
++	.ifdef FIXES
++fix_assert_L_0800da7a:
++	b	L_0800da7a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800da7a), 1, 0	@ same size as the original block
++	.else
+@@ 177 0 -
++	.endif

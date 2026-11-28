@@ -1,0 +1,14 @@
+base d1df5559e80e2efa05b98fdd5444e59f5257faea
+@@ 323 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 325 10 1e33477d6c35
++	@ data (was decoded as instructions)
+%h 0800511c 8
++	.hword	0x0002
++	.balign 4, 0	@ alignment padding
+@@ 337 6 9e7394f3a385
++	@ data (was decoded as instructions)
+%b 08005130 9
+@@ 344 10 368a1eebc601
++	@ data (was decoded as instructions)
+%b 08005139 15

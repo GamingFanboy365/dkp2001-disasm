@@ -1,0 +1,29 @@
+base 555e522d8b9fbf68d2fe9b45549c1da42c81398f
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0800d722:
++	b	L_0800d722	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800d722), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 27 0 -
++	.ifdef FIXES
++	@ FIX "farm-start-slots": the Farm 02 slot's level has six start positions
++	@ (slots 0-5) but there are only four racers, so slot 4 failed the
++	@ "idx < 4" assert and the race hung on a black screen. Skip the extra
++	@ start positions (just free the object, as the function does at the end).
++fix_farm_start_slots:
++	b	init_start_pos_done
++	.fill 18 - (. - fix_farm_start_slots), 1, 0	@ same size as the original (keeps the patch small)
++	.else
+@@ 34 0 -
++	.endif
+@@ 93 0 -
++init_start_pos_done:
+@@ 94 0 -
++	.ifdef UPDATES
++	bl	fix_dogfight_spawn	@ FIX "dogfight-opponents": then obj_free
++	.else
+@@ 95 0 -
++	.endif

@@ -34,7 +34,7 @@ in:
 | What | Code | Data |
 |---|---|---|
 | Nintendo and Rare logo screens, with the intro animation | `logo_init`, `logo_process` (title_logo.c): Nintendo logo, then Rare logo with planes flying over, then `init_title` | `Nintendo_Logo` (7 KB), `Rare_Logo` (9 KB), `introanim`–`introanim4` (65 KB of sprite frames) |
-| Japanese tilt-calibration prompt | `menu_main_init_jap_warning` (menu_main.c) | `jap_warning` (7 KB): a caution prompt in Japanese, "Caution! Hold the GBA level and press A", the Japanese version of the English Options screen "Hold Gameboy flat and press A or Start", which is used |
+| Japanese tilt-calibration prompt | `menu_main_init_jap_warning` (menu_main.c) | `jap_warning` (7 KB): a caution asking the player to hold the GBA level and press A: the Japanese counterpart of the English Options screen's calibration prompt, which is used |
 
 The fix patches boot through the logos and intro to the title, and move the debug menu to L+R.
 `logo_process` loads `introanim4`'s palette but never draws its frames.

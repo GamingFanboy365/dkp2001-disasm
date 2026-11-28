@@ -1,0 +1,19 @@
+base 469165074ef0ca4a26e750d657664f7a2c0c2850
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0800e79a:
++	b	L_0800e79a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800e79a), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 96 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 105 0 -
++	.ifdef FIXES
++fix_assert_L_0800e826:
++	b	L_0800e826	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800e826), 1, 0	@ same size as the original block
++	.else
+@@ 112 0 -
++	.endif

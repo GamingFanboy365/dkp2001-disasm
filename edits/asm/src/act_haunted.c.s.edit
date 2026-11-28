@@ -1,0 +1,59 @@
+base aa641914145bd6eaaba0ffaf3a13b9da468c46c5
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0800b8f6:
++	b	L_0800b8f6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800b8f6), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 151 0 -
++	.ifdef FIXES
++fix_assert_L_0800b9e2:
++	b	L_0800b9e2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800b9e2), 1, 0	@ same size as the original block
++	.else
+@@ 158 0 -
++	.endif
+@@ 242 0 -
++	.ifdef FIXES
++fix_assert_L_0800ba8e:
++	b	L_0800ba8e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800ba8e), 1, 0	@ same size as the original block
++	.else
+@@ 249 0 -
++	.endif
+@@ 441 0 -
++	.ifdef FIXES
++fix_assert_L_0800bbc0:
++	b	L_0800bbc0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800bbc0), 1, 0	@ same size as the original block
++	.else
+@@ 448 0 -
++	.endif
+@@ 563 0 -
++	.ifdef UPDATES
++	bl	fix_get_player_head	@ FIX "rusty": seven racers' heads (updates/code/racers.s)
++	.else
+@@ 564 0 -
++	.endif
+@@ 1812 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 1822 0 -
++	.ifdef FIXES
++fix_assert_L_0800c44c:
++	b	L_0800c44c	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800c44c), 1, 0	@ same size as the original block
++	.else
+@@ 1829 0 -
++	.endif
+@@ 1833 0 -
++	.ifdef FIXES
++fix_assert_L_0800c462:
++	b	L_0800c462	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800c462), 1, 0	@ same size as the original block
++	.else
+@@ 1840 0 -
++	.endif
+@@ 2072 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

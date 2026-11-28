@@ -3,8 +3,11 @@
 A disassembly of the 2001 Rare build of *Diddy Kong Pilot* for the Game Boy Advance
 (ROM header `DK-PILOT`, maker `01`, game code `RARE`), produced from an unstripped debug ELF.
 
-This repo contains **no ROM, no ELF and no game assets** (graphics, sound, level data). Bring your
-own copy of the ELF; the tools extract everything else from it.
+This repo contains **no ROM, no ELF, no game assets** (graphics, sound, level data) **and no
+disassembly text**: the disassembly is generated on your machine from your own copy of the
+ELF, and only our tools, our edits to the generated sources (`edits/`), our fixes and our new
+content are here. All of that is dedicated to the public domain under CC0 (see
+[Licence](#licence)).
 
 ## Patching your game
 
@@ -17,12 +20,15 @@ There are two patches (list in [FIXES.md](FIXES.md)):
   Donkey Kong included), and makes all three Stories playable (K. Rool's Gold with its
   illustrated story, which never ran in this build). Only bug fixes and content the build
   already has.
-- **`patches/dkp2001_updates.ips`, the fixed game plus updates.** Everything above, plus new
-  design that isn't in the build: Dog Fights (and K. Rool's Gold's dogfight) get opponents that
-  hunt you, weapons, three lives each and an ending.
+- **The updates patch (`dkp2001_updates.ips`), the fixed game plus updates.** Everything above,
+  plus new design that isn't in the build: Dog Fights (and K. Rool's Gold's dogfight) get
+  opponents that hunt you, weapons, three lives each and an ending; and more (FIXES.md). It
+  isn't published here, because it carries Rare's course data (their races with the pylons
+  taken out) and moved data: build it yourself with `make patch` (see [Building](#building)),
+  which leaves it in `build_updated/`.
 
-Each contains only the changed bytes and applies to the original ROM (not one on top of the
-other), so you need your own copy of the 2001 ELF:
+The fixes patch contains only the bytes it changes (no unchanged byte of the original) and
+applies to the original ROM, so you need your own copy of the 2001 ELF:
 
 1. Make a ROM from the ELF (Python 3, nothing else needed):
 
@@ -38,14 +44,8 @@ other), so you need your own copy of the 2001 ELF:
    python3 tools/make_ips.py apply dkp2001.gba patches/dkp2001_fixes.ips dkp2001_fixed.gba
    ```
 
-   ```bash
-   python3 tools/make_ips.py apply dkp2001.gba patches/dkp2001_updates.ips dkp2001_updated.gba
-   ```
-
-   The patched ROMs' sha1s are in `patches/dkp2001_fixed.sha1` and
-   `patches/dkp2001_updated.sha1`.
-
-   The result's sha1 is in `patches/dkp2001_fixed.sha1`.
+   The result's sha1 is in `patches/dkp2001_fixed.sha1`; a ROM built with `make updated` (or
+   patched with the updates patch you built) should match `patches/dkp2001_updated.sha1`.
 
 ## What the ELF gives us
 
@@ -82,11 +82,13 @@ sudo apt-get install binutils-arm-none-eabi make
 pip install pyelftools
 ```
 
-First extract the game's assets (graphics, sound, level data) from your own ELF into `assets/`.
-This takes about 30 seconds and doesn't touch any source files:
+First make the disassembly and the assets from your own ELF. This splits it (code into
+`asm/src` and `asm/lib`, data into `data/`, maps into `maps/`, `rom.s`, assets into `assets/`,
+and `baserom.gba`), keeps that untouched output in `.pristine/`, and applies our edits from
+`edits/`. None of these are committed:
 
 ```bash
-python3 tools/dkp_split.py path/to/Diddy_Kong_Pilot_2001.elf --assets-only
+python3 tools/disasm_edits.py setup path/to/Diddy_Kong_Pilot_2001.elf
 ```
 
 Then build and check that the rebuilt ROM is byte-identical:
@@ -97,13 +99,20 @@ make compare
 
 Expected output: `build/dkp.gba: OK` (sha1 `6a76def610829ac1502afb58740e38b5e6926b3d`).
 
-`asm/` is edited by hand now: the bug fixes in [FIXES.md](FIXES.md) live there. Don't regenerate
-it. If you ever need a pristine copy, regenerate into a separate directory, because the
-generator overwrites `asm/`, `data/`, `assets/` and `maps/`:
+The generated sources are edited in place (the bug fixes in [FIXES.md](FIXES.md) hook into
+them), but what's committed is `edits/`: after changing `asm/src`, `asm/lib`, `data/` or
+`rom.s`, record your changes with
 
 ```bash
-python3 tools/dkp_split.py path/to/Diddy_Kong_Pilot_2001.elf /tmp/dkp-pristine
+python3 tools/disasm_edits.py save
 ```
+
+and commit `edits/`. An edit file names the lines it replaces by position and checksum and
+holds only new lines; a line equal to one of the original is a reference to it, and bytes of
+the game written out as data are references to their ROM address, filled in from your ROM.
+`python3 tools/disasm_edits.py check` confirms `edits/` reproduces your sources, and `apply`
+rebuilds them from `.pristine/` and `edits/`. New code goes outside the generated folders
+(`asm/fixes.s`, `updates/`).
 
 ### Just want a playable .gba?
 
@@ -117,6 +126,7 @@ python3 tools/elf2gba.py Diddy_Kong_Pilot_2001.elf dkp2001.gba
 ## Layout
 
 ```
+Generated from your ELF by tools/disasm_edits.py setup (not in git):
 rom.s              top-level file: includes every module in ROM order
 asm/src/...        one assembly file per original source file (C modules are named foo.c.s)
 asm/lib/...        newlib / libgcc
@@ -124,11 +134,18 @@ data/text_sprites.s front-end sprite data that was linked into .text after the s
 data/rodata.s      .rodata: labels, pointers, small tables and strings inline; the rest from assets/
 data/data.s        .data: same
 data/bss.s         .bss (EWRAM) and .bss32 (IWRAM), labelled
-assets/            (not in git) every larger block of data as its own file, extracted from your ELF
-ld_script.ld       section layout (flows; .text32 runs from IWRAM at 0x03000000)
+assets/            every larger block of data as its own file
 maps/modules.txt   address range -> source file, for all code
 maps/assets.txt    ROM address -> original asset filename
 maps/symbols.txt   nm -n -S output of the original ELF
+.pristine/         the splitter's untouched output, which edits/ applies to
+
+In git (ours, CC0):
+edits/             our changes to the generated sources (tools/disasm_edits.py)
+asm/fixes.s        the fixes build's new code
+updates/           the updates build's new code, art, music, sound, courses and text
+ld_script.ld       section layout (flows; .text32 runs from IWRAM at 0x03000000)
+tools/disasm_edits.py makes the disassembly (setup) and records our edits to it (save)
 tools/dkp_split.py generator for asm/, data/, assets/, maps/, rom.s
 tools/gfx.py       PNG / PAL / WAV <-> binary converters (used by the build; stdlib only)
 tools/dwarf2.py    reader for this ELF's DWARF 2 (types, structs, variables)
@@ -156,7 +173,7 @@ The disassembly is complete:
 
 - **Byte-identical:** `make compare` rebuilds the original ROM from source.
 - **Fully mapped:** every byte of the ROM is in a named source file: code in `asm/` under its
-  original file names, labels and pointers in `data/`, and assets extracted from your ELF.
+  original file names, labels and pointers in `data/`, and assets, all generated from your ELF.
 - **Relocatable:** every stored address is symbolic, including the sound driver's pc-relative
   jumps and jump tables. Proven by playing shifted builds (see the relocation test).
 - **Code and data separated:**
@@ -239,7 +256,7 @@ out-of-bounds read (below), whose result depends on which bytes follow the track
 
 Every byte of the ROM lives in a named source file: code in `asm/`, labels and pointers in `data/`,
 and every data block of 64 bytes or more in `assets/`, named after its symbol. `assets/` holds the
-game's own graphics and sound, so it isn't committed; `--assets-only` extracts it from your ELF. Title-screen files
+game's own graphics and sound, so it isn't committed; `tools/disasm_edits.py setup` makes it from your ELF. Title-screen files
 keep the names recorded in the debug info (`src/title/gfx/game_mode_icons/bookicon.spr` →
 `assets/title/gfx/game_mode_icons/bookicon/`). There are 1,838 asset files; 98% of the data bytes
 are in them.
@@ -387,3 +404,20 @@ Not fixed (no data to fix them with):
       including music in the races and playable Stories with K. Rool's Gold's story, plus a
       dogfight for Dog Fights; see FIXES.md
 - [ ] More fixes: AI networks for the tracks that have none
+
+## Licence
+
+Everything in this repository is our own work, dedicated to the public domain under
+[CC0 1.0 Universal](LICENSE): use, copy, change and share it for any purpose, with no
+permission or credit needed.
+
+That covers only what is here. *Diddy Kong Pilot*, its code, data, graphics, sound, text and
+names are Rare's and Nintendo's, and this repository contains none of them: the disassembly,
+assets and ROM are made on your machine from your own copy of the game, and the updates patch
+(which would carry their data) is built locally and isn't published. CC0 grants no rights in
+their work. Names of the game's functions, files and characters appear in our tools and notes
+only to refer to them. As CC0 itself says, no trademark or patent rights are waived or
+licensed.
+
+mGBA, which `tools/romtest` builds against, is under its own licence (MPL 2.0) and isn't
+included; `tools/romtest/trace_hooks.py` adds our hook lines to your copy of its source.

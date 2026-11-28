@@ -14,3 +14,13 @@ build_up_*/
 tools/romtest/romtest
 # Game assets are extracted from your own ELF (tools/dkp_split.py --assets-only)
 assets/
+# The disassembly is made from your own ELF (python3 tools/disasm_edits.py setup ELF);
+# only our edits to it (edits/) are in the repository.
+/asm/src/
+/asm/lib/
+/data/
+/maps/
+/rom.s
+/.pristine/
+# The updates patch carries Rare's course data: built locally, not published
+patches/dkp2001_updates.ips

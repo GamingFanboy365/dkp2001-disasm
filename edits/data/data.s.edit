@@ -1,0 +1,57 @@
+base 326371a7a4a53292a265e54ceb25bbf01749d831
+@@ 12824 0 -
++	.ifdef UPDATES
++	.word rusty_crow_inf		@ 105: Rusty's voice (ours, updates/sound/rusty)
++	.word rusty_cheer_inf		@ 106
++	.word rusty_whoop_inf		@ 107
++	.word rusty_yeehaw_inf		@ 108
++	.word rusty_brawk_inf		@ 109
++	.word rusty_squawk1_inf		@ 110
++	.word rusty_squawk2_inf		@ 111
++	.word rusty_cluck_inf		@ 112
++	.endif
+@@ 15648 0 -
++	.ifdef UPDATES
++	.word temple_tangle_tiles	@ FIX "temple-tangle": our picture for level 37 (updates/art/temple_tangle)
++	.else
+@@ 15649 0 -
++	.endif
+@@ 15699 0 -
++	.ifdef UPDATES
++	.word temple_tangle_palette	@ FIX "temple-tangle": our picture for level 37 (updates/art/temple_tangle)
++	.else
+@@ 15700 0 -
++	.endif
+@@ 15795 0 -
++	.ifdef UPDATES
++	.word course_name_37	@ FIX "temple-tangle": our name for level 37 (updates/text/course_names.s)
++	.else
+@@ 15796 0 -
++	.endif
+@@ 15845 0 -
++	.ifdef UPDATES
++	.word course_name_37	@ FIX "temple-tangle": our name for level 37 (updates/text/course_names.s)
++	.else
+@@ 15846 0 -
++	.endif
+@@ 15913 0 -
++	.ifdef FIXES
++	@ FIX "story-pilots": each story's pilot, in the game's character numbers:
++	@ King of Kongs Diddy (1), Back to the Light Dixie (4), K. Rool's Gold
++	@ K. Rool (3). The table held 2, 6, 5: the same three in the character
++	@ select's slot order (Cranky, Redneck, Diddy, Kong, Krash, K. Rool,
++	@ Dixie), so the stories flew Krunch, nobody (6: past every character
++	@ table, so the menu drew garbage, hung on the voice, and a race fell
++	@ back to Diddy) and Cranky.
++	.word	1, 4, 3
++	.else
+@@ 15914 0 -
++	.endif
+@@ 15917 0 -
++	.ifdef UPDATES
++	.hword	105			@ Rusty: his crow (ours)
++	.endif
+@@ 15920 0 -
++	.ifdef UPDATES
++	.hword	112			@ Rusty: a cluck (ours)
++	.endif

@@ -1,0 +1,152 @@
+base 269378a3306ee095f215864274bf02edd17838c1
+@@ 10 0 -
++	.ifdef UPDATES
++	bl	fix_charsel_text	@ FIX "racer-names": the racer's name first (in front), then the cut-out (updates/code/racers.s)
++	.else
+@@ 11 0 -
++	.endif
++	.ifdef UPDATES
++	mov	r8, r8			@ FIX "no-p1-cursor": no "1" cursor (the highlighted racer is in
++	mov	r8, r8			@ colour and named; the build has no second player)
++	.else
+@@ 12 0 -
++	.endif
+@@ 102 0 -
++	.ifdef FIXES
++	bl	fix_charsel_start	@ FIX "charsel": slot to character number, then menu_main_init
++	.else
+@@ 103 0 -
++	.endif
+@@ 140 0 -
++	.ifdef FIXES
++	bl	fix_char_offset	@ FIX "charsel": r0, r1 = where the cut-out lines up with the background
++	.else
+@@ 142 0 -
++	.endif
+@@ 291 0 -
++	.ifdef FIXES
++	movs	r5, #1	@ FIX "charsel": start on Diddy, now slot 1
++	.else
+@@ 292 0 -
++	.endif
+@@ 351 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 355 0 -
++	.ifdef FIXES
++	@ FIX "charsel": the screen's slots in the order of its own voice tables
++	@ (sel_char_sounds, written for a six-character line-up): Cranky, Diddy,
++	@ Kong, Krash, K. Rool, Dixie. Redneck Kong's cut-out, which was slotted
++	@ in at 1 later (over what the background now shows as Candy Kong), moves
++	@ to 6, which the cursor never reaches. See also arrow_poss and the
++	@ head_moves tables, and fix_charsel_start for the character numbers.
+=355
+=356
+=359
+=360
+=361
+=362
+=363
+=364
+=365
+=366
+=367
+=368
++	.ifdef UPDATES
++	.word rusty_cut_frames		@ FIX "rusty": slot 6 is Rusty (ours, updates/art/rusty)
++	.word rusty_cut_plt
++	.else
+=357
+=358
++	.endif
++	.else
+@@ 369 0 -
++	.endif
+@@ 381 6 c6e46ce14521
++	.ifdef FIXES
++	.ifdef UPDATES
++	.byte	5, 2, 6, 1, 3, 4, 0, 0, 0, 0	@ FIX "rusty": Cranky, Rusty, Kong, Diddy, Krash, K. Rool, Dixie
++	.else
++	.byte	5, 2, 0, 1, 3, 4, 1, 0, 0, 0	@ FIX "charsel": left to right: Cranky, Kong, Diddy, Krash, K. Rool, Dixie
++	.endif
++	.else
++	@ data (was decoded as instructions)
+%h 08003f50 5
++	.endif
++	.balign 4, 0	@ alignment padding
+@@ 389 6 d65dcd8f5c0e
++	.ifdef FIXES
++	.ifdef UPDATES
++	.byte	6, 3, 1, 4, 5, 0, 2, 0, 0, 0	@ FIX "rusty": Cranky right to Rusty, Rusty right to Kong
++	.else
++	.byte	2, 3, 1, 4, 5, 0, 1, 0, 0, 0	@ FIX "charsel": RIGHT now reaches Kong
++	.endif
++	.else
++	@ data (was decoded as instructions)
+%h 08003f5c 5
++	.endif
++	.balign 4, 0	@ alignment padding
+@@ 397 6 d0ae160d7f22
++	.ifdef FIXES
++	.ifdef UPDATES
++	.byte	0, 1, 1, 3, 4, 5, 6, 0, 0, 0	@ FIX "rusty": Rusty stays
++	.else
++	.byte	0, 1, 1, 3, 4, 5, 1, 0, 0, 0	@ FIX "charsel": Kong up to Diddy
++	.endif
++	.else
++	@ data (was decoded as instructions)
+%h 08003f68 5
++	.endif
++	.balign 4, 0	@ alignment padding
+@@ 405 6 fac8dd5652d2
++	.ifdef FIXES
++	.ifdef UPDATES
++	.byte	0, 2, 2, 3, 4, 5, 6, 0, 0, 0	@ FIX "rusty": Rusty stays
++	.else
++	.byte	0, 2, 2, 3, 4, 5, 1, 0, 0, 0	@ FIX "charsel": Diddy down to Kong
++	.endif
++	.else
++	@ data (was decoded as instructions)
+%h 08003f74 5
++	.endif
++	.balign 4, 0	@ alignment padding
+@@ 413 12 f9f581d0cf7d
++	@ data (was decoded as instructions)
+%h 08003f80 8
+%h 08003f90 3
++	.balign 4, 0	@ alignment padding
+@@ 427 12 4ecb3813f7db
++	@ data (was decoded as instructions)
+%h 08003f98 8
+%h 08003fa8 3
++	.balign 4, 0	@ alignment padding
+@@ 441 28 3f6ed2ae7a79
++	.ifdef FIXES
++	@ FIX "charsel": the same order as char_sprites, moved with the cut-outs
++	@ (see fix_char_offset): -7, -1, and +12, -4 for Cranky.
++	.word	27, 44	@ Cranky
++	.word	87, 18	@ Diddy
++	.word	81, 50	@ Kong
++	.word	129, 34	@ Krash
++	.word	159, 16	@ K. Rool
++	.word	187, 52	@ Dixie
++	.ifdef UPDATES
++	.word	59, 10	@ Rusty (ours), above his sign
++	.else
++	.word	57, 16	@ Redneck (not reachable)
++	.endif
++	.else
++	@ data (was decoded as instructions)
+%w 08003fb0 14
++	.endif
+@@ 537 0 -
++	.ifdef UPDATES
++	.word	sel_char_sounds2_7	@ FIX "rusty": with his cluck (updates/code/racers.s)
++	.else
+@@ 538 0 -
++	.endif
+@@ 551 0 -
++	.ifdef UPDATES
++	.word	sel_char_sounds_7	@ FIX "rusty": with his crow (updates/code/racers.s)
++	.else
+@@ 552 0 -
++	.endif

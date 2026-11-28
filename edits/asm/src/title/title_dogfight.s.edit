@@ -1,0 +1,14 @@
+base a5737a4ec0831629ed645a2675eeb0458255a062
+@@ 24 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 474 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 477 25 90589db20667
++	@ data (was decoded as instructions)
+%w 08004db8 12
+@@ 503 25 6524efff704f
++	@ data (was decoded as instructions)
+%w 08004de8 12
+@@ 529 24 588a4bd8aa9e
++	@ data (was decoded as instructions)
+%w 08004e18 12

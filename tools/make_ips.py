@@ -23,16 +23,12 @@ def create(orig, new):
         if i < len(orig) and orig[i] == new[i]:
             i += 1
             continue
-        # a run of differing bytes, bridging gaps of up to 5 equal bytes
-        # (a new record costs 5 bytes of header)
-        j = last = i
-        while j < n and j - i < MAX_RECORD:
-            if j >= len(orig) or orig[j] != new[j]:
-                last = j
-            elif j - last > 5:
-                break
+        # a run of differing bytes. Records hold only bytes that changed: an unchanged
+        # byte (the original game's) is never written into the patch, even where bridging
+        # a short gap would make the patch a few bytes smaller.
+        j = i
+        while j < n and j - i < MAX_RECORD and (j >= len(orig) or orig[j] != new[j]):
             j += 1
-        j = last + 1
         start = i
         if start == EOF_OFFSET:  # step back one byte so the offset isn't "EOF"
             start -= 1

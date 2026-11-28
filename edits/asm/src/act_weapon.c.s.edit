@@ -1,0 +1,354 @@
+base 8628184824991c0f6fdc7c205a696f5d64924325
+@@ 13 0 -
++	.ifdef FIXES
++fix_assert_L_0801001a:
++	b	L_0801001a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "dogfight-scoring": trampoline to the end of the ROM (player_tumble with a hit count)
+=78
++fix_df_hit:
++	ldr	r1, 1f
++	bx	r1
+=78
++1:	.word	fix_df_hit_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_0801001a), 1, 0	@ same size as the original block
++	.else
+@@ 20 0 -
++	.endif
+@@ 101 0 -
++	.ifdef FIXES
++fix_assert_L_080100a6:
++	b	L_080100a6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "story-next-stage": trampoline to the end of the ROM
+=121
++fix_map_next:
++	ldr	r3, 1f
++	bx	r3
+=121
++1:	.word	fix_map_next_far+1
++	.fill 18 - (. - fix_assert_L_080100a6), 1, 0	@ same size as the original block
++	.else
+@@ 108 0 -
++	.endif
+@@ 350 0 -
++	.ifdef FIXES
++fix_assert_L_08010222:
++	b	L_08010222	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "story-next-stage": trampoline to the end of the ROM
+=339
++fix_fade_next:
++	ldr	r3, 1f
++	bx	r3
+=339
++1:	.word	fix_fade_next_far+1
++	.fill 18 - (. - fix_assert_L_08010222), 1, 0	@ same size as the original block
++	.else
+@@ 357 0 -
++	.endif
+@@ 420 0 -
++	.ifdef FIXES
++fix_assert_L_0801029a:
++	b	L_0801029a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "krools-gold-story": trampoline to the end of the ROM
+=403
++fix_story_launch:
++	ldr	r3, 1f
++	bx	r3
+=403
++1:	.word	fix_story_launch_far+1
++	.fill 18 - (. - fix_assert_L_0801029a), 1, 0	@ same size as the original block
++	.else
+@@ 427 0 -
++	.endif
+@@ 492 0 -
++	.ifdef FIXES
++fix_assert_L_08010316:
++	b	L_08010316	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "krools-gold-story": trampoline to the end of the ROM
+=475
++fix_story_game:
++	ldr	r3, 1f
++	bx	r3
+=475
++1:	.word	fix_story_game_far+1
++	.fill 18 - (. - fix_assert_L_08010316), 1, 0	@ same size as the original block
++	.else
+@@ 499 0 -
++	.endif
+@@ 694 0 -
++	.ifdef FIXES
++fix_assert_L_0801044c:
++	b	L_0801044c	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0801044c), 1, 0	@ same size as the original block
++	.else
+@@ 702 0 -
++	.endif
+@@ 771 0 -
++	.ifdef FIXES
++fix_assert_L_080104ce:
++	b	L_080104ce	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "charsel": trampoline to the end of the ROM
+=752
++fix_char_offset:
++	ldr	r2, 1f
++	bx	r2
+=752
++1:	.word	fix_char_offset_far+1
++	.fill 18 - (. - fix_assert_L_080104ce), 1, 0	@ same size as the original block
++	.else
+@@ 778 0 -
++	.endif
+@@ 1159 0 -
++	.ifdef FIXES
++fix_assert_L_08010742:
++	b	L_08010742	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08010742), 1, 0	@ same size as the original block
++	.else
+@@ 1167 0 -
++	.endif
+@@ 1323 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 1332 0 -
++	.ifdef FIXES
++fix_assert_L_0801085e:
++	b	L_0801085e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "charsel": trampoline to the end of the ROM
+=1304
++fix_charsel_start:
++	ldr	r3, 1f
++	bx	r3
+=1304
++1:	.word	fix_charsel_start_far+1
++	.fill 18 - (. - fix_assert_L_0801085e), 1, 0	@ same size as the original block
++	.else
+@@ 1339 0 -
++	.endif
+@@ 1422 0 -
++	.ifdef FIXES
++fix_assert_L_080108f4:
++	b	L_080108f4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "boot-logos": trampoline to the end of the ROM
+=1440
++fix_debug_combo:
++	ldr	r0, 1f
+=1396
+=1440
++1:	.word	fix_debug_combo_far+1
++	.fill 18 - (. - fix_assert_L_080108f4), 1, 0	@ same size as the original block
++	.else
+@@ 1429 0 -
++	.endif
+@@ 1696 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 1697 0 -
++	.endif
+@@ 1948 0 -
++	.ifdef FIXES
++fix_assert_L_08010c58:
++	b	L_08010c58	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08010c58), 1, 0	@ same size as the original block
++	.else
+@@ 1956 0 -
++	.endif
+@@ 2033 0 -
++	.ifdef FIXES
++fix_assert_L_08010ce4:
++	b	L_08010ce4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "hud-maps": trampoline to the end of the ROM
+=2051
++fix_hud_map:
++	ldr	r1, 1f
++	bx	r1
+=2051
++1:	.word	fix_hud_map_far+1
++	.fill 18 - (. - fix_assert_L_08010ce4), 1, 0	@ same size as the original block
++	.else
+@@ 2040 0 -
++	.endif
+@@ 2317 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 2318 0 -
++	.endif
+@@ 2645 0 -
++	.ifdef FIXES
++fix_assert_L_080110e2:
++	b	L_080110e2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++fix_grip_parent:	@ FIX "grip-grab-null": called from act_weapon_grip_grab (act_weapon.c:1140)
++	ldr	r1, [r7, #92]	@ parent
+=1586
++	bne	1f
++	adds	r1, r7, #0	@ no parent: spawn the particle at the weapon itself
++1:	ldr	r0, [r1, #32]
+=3745
++	.fill 18 - (. - fix_assert_L_080110e2), 1, 0	@ same size as the original block
++	.else
+@@ 2652 0 -
++	.endif
+@@ 2754 0 -
++	.ifdef FIXES
++fix_assert_L_0801119e:
++	b	L_0801119e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++fix_grip_target:	@ FIX "grip-grab-null": called from act_weapon_grip_grab (act_weapon.c:937)
++	ldr	r3, [r7, #88]	@ target
+=2508
++	cmp	r3, #0
++	beq	1f
+=3745
++1:	b	L_080114a4	@ target gone: end the weapon (stop its sound, free it)
++	.fill 20 - (. - fix_assert_L_0801119e), 1, 0	@ same size as the original block
++	.else
+@@ 2762 0 -
++	.endif
+@@ 3240 0 -
++	.ifdef FIXES
++	bl	fix_grip_target	@ FIX "grip-grab-null": same as below, but ends the weapon if the target is gone
++	.else
+@@ 3243 0 -
++	.endif
+@@ 3284 0 -
++	.ifdef FIXES
++	bl	fix_grip_parent	@ FIX "grip-grab-null": same as below, but uses the weapon if there is no parent
++	.else
+@@ 3287 0 -
++	.endif
+@@ 3336 0 -
++	.ifdef FIXES
++fix_assert_L_08011562:
++	b	L_08011562	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08011562), 1, 0	@ same size as the original block
++	.else
+@@ 3344 0 -
++	.endif
+@@ 3348 0 -
++	.ifdef FIXES
++fix_assert_L_08011578:
++	b	L_08011578	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011578), 1, 0	@ same size as the original block
++	.else
+@@ 3355 0 -
++	.endif
+@@ 3389 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 3390 0 -
++	.endif
+@@ 3398 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 3408 0 -
++	.ifdef FIXES
++fix_assert_L_080115d8:
++	b	L_080115d8	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080115d8), 1, 0	@ same size as the original block
++	.else
+@@ 3415 0 -
++	.endif
+@@ 3419 0 -
++	.ifdef FIXES
++fix_assert_L_080115f0:
++	b	L_080115f0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_080115f0), 1, 0	@ same size as the original block
++	.else
+@@ 3427 0 -
++	.endif
+@@ 3461 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 3462 0 -
++	.endif
+@@ 3470 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 3479 0 -
++	.ifdef FIXES
++fix_assert_L_0801164e:
++	b	L_0801164e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0801164e), 1, 0	@ same size as the original block
++	.else
+@@ 3486 0 -
++	.endif
+@@ 3514 0 -
++	.ifdef FIXES
++fix_assert_L_08011686:
++	b	L_08011686	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011686), 1, 0	@ same size as the original block
++	.else
+@@ 3521 0 -
++	.endif
+@@ 3525 0 -
++	.ifdef FIXES
++fix_assert_L_0801169e:
++	b	L_0801169e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0801169e), 1, 0	@ same size as the original block
++	.else
+@@ 3533 0 -
++	.endif
+@@ 3558 0 -
++	.ifdef FIXES
++fix_assert_L_080116d4:
++	b	L_080116d4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080116d4), 1, 0	@ same size as the original block
++	.else
+@@ 3565 0 -
++	.endif
+@@ 3569 0 -
++	.ifdef FIXES
++fix_assert_L_080116ec:
++	b	L_080116ec	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_080116ec), 1, 0	@ same size as the original block
++	.else
+@@ 3577 0 -
++	.endif
+@@ 3593 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 3594 0 -
++	.endif
+@@ 3623 0 -
++	.ifdef FIXES
++fix_assert_L_08011748:
++	b	L_08011748	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08011748), 1, 0	@ same size as the original block
++	.else
+@@ 3630 0 -
++	.endif
+@@ 3634 0 -
++	.ifdef FIXES
++fix_assert_L_0801175e:
++	b	L_0801175e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0801175e), 1, 0	@ same size as the original block
++	.else
+@@ 3641 0 -
++	.endif
+@@ 3657 0 -
++	.ifdef UPDATES
++	bl	fix_df_hit	@ FIX "dogfight-scoring": count the hit, then player_tumble
++	.else
+@@ 3658 0 -
++	.endif
+@@ 3688 0 -
++	.ifdef FIXES
++fix_assert_L_080117bc:
++	b	L_080117bc	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080117bc), 1, 0	@ same size as the original block
++	.else
+@@ 3695 0 -
++	.endif
+@@ 3699 0 -
++	.ifdef FIXES
++fix_assert_L_080117d2:
++	b	L_080117d2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_080117d2), 1, 0	@ same size as the original block
++	.else
+@@ 3706 0 -
++	.endif
+@@ 3746 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 3756 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

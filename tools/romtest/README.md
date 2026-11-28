@@ -53,7 +53,7 @@ That's how [UNUSED.md](../../UNUSED.md) tells code that ran from code that never
 three small hooks in mGBA (instruction execution, loads and stores):
 
 ```bash
-patch -p1 -d path/to/mgba < tools/romtest/mgba-trace-hooks.patch
+python3 tools/romtest/trace_hooks.py path/to/mgba
 ```
 
 ```bash

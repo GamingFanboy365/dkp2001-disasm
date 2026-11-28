@@ -1,0 +1,16 @@
+base b4f6f9b83bbca905f397145f928e5e263e72b05f
+@@ 48 0 -
++	.ifdef FIXES
++	@ FIX "story-sprites": sprite_plot saves r8 and r9 too, and the exit both
++	@ share restores them, so sprite_frame_plot popped two words it never
++	@ pushed and returned to a garbage address. Only the story's cut scenes
++	@ call it. Save them as sprite_plot does (in main.c's dead assert space).
++	b	fix_sprite_frame_plot
++	.else
+@@ 49 0 -
++	.endif
+@@ 486 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 489 24 b2c1669222a1
++	@ data (was decoded as instructions)
+%w 08005fd8 12

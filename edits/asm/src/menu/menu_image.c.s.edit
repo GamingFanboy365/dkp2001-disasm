@@ -1,0 +1,7 @@
+base ab78d4fb279b43aa8cd00df8ccf0f85965a7c671
+@@ 22 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 27 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 32 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

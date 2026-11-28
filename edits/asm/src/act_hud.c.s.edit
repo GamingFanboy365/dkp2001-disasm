@@ -1,0 +1,115 @@
+base db5baa07b34905b4f9801b887d57db834753ec33
+@@ 17 0 -
++	.ifdef FIXES
++fix_assert_L_08009fa2:
++	b	L_08009fa2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08009fa2), 1, 0	@ same size as the original block
++	.else
+@@ 24 0 -
++	.endif
+@@ 27 0 -
++	.ifdef FIXES
++	@ FIX "hud-maps": Lava 01, Lake 01 and Haunted 02 have finished course
++	@ maps in the sprite table (100, 106, 114) that this switch never picks.
++	bl	fix_hud_map	@ r0 = game_level, or picks the map and goes on at L_0800a07a
++	.else
+@@ 29 0 -
++	.endif
+@@ 326 0 -
++	.ifdef FIXES
++fix_assert_L_0800a19a:
++	b	L_0800a19a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800a19a), 1, 0	@ same size as the original block
++	.else
+@@ 333 0 -
++	.endif
+@@ 530 0 -
++	.ifdef FIXES
++fix_assert_L_0800a2be:
++	b	L_0800a2be	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800a2be), 1, 0	@ same size as the original block
++	.else
+@@ 537 0 -
++	.endif
+@@ 624 0 -
++	.ifdef FIXES
++fix_assert_L_0800a35a:
++	b	L_0800a35a	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800a35a), 1, 0	@ same size as the original block
++	.else
+@@ 631 0 -
++	.endif
+@@ 708 0 -
++	.ifdef UPDATES
++	bl	fix_counter_start	@ FIX "no-pylon-counter": r0 = the next state; shown only in dogfights (lives)
++	.else
+@@ 711 0 -
++	.endif
+@@ 803 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 812 0 -
++	.ifdef FIXES
++fix_assert_L_0800a474:
++	b	L_0800a474	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0800a474), 1, 0	@ same size as the original block
++	.else
+@@ 820 0 -
++	.endif
+@@ 1033 0 -
++	.ifdef FIXES
++fix_assert_L_0800a5d0:
++	b	L_0800a5d0	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0800a5d0), 1, 0	@ same size as the original block
++	.else
+@@ 1041 0 -
++	.endif
+@@ 1513 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding
+@@ 1522 0 -
++	.ifdef FIXES
++fix_assert_L_0800a8ac:
++	b	L_0800a8ac	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0800a8ac), 1, 0	@ same size as the original block
++	.else
+@@ 1530 0 -
++	.endif
+@@ 1766 0 -
++	.ifdef FIXES
++fix_assert_L_0800aa28:
++	b	L_0800aa28	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800aa28), 1, 0	@ same size as the original block
++	.else
+@@ 1773 0 -
++	.endif
+@@ 1893 0 -
++	.ifdef FIXES
++fix_assert_L_0800aafc:
++	b	L_0800aafc	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800aafc), 1, 0	@ same size as the original block
++	.else
+@@ 1900 0 -
++	.endif
+@@ 2078 0 -
++	.ifdef FIXES
++fix_assert_L_0800ac12:
++	b	L_0800ac12	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800ac12), 1, 0	@ same size as the original block
++	.else
+@@ 2085 0 -
++	.endif
+@@ 2110 0 -
++	.ifdef FIXES
++fix_assert_L_0800ac46:
++	b	L_0800ac46	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800ac46), 1, 0	@ same size as the original block
++	.else
+@@ 2117 0 -
++	.endif
+@@ 2166 0 -
++	.ifdef FIXES
++fix_assert_L_0800aca4:
++	b	L_0800aca4	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_0800aca4), 1, 0	@ same size as the original block
++	.else
+@@ 2174 0 -
++	.endif

@@ -1,0 +1,32 @@
+base cf04ea2d4b905af3fb478938d208ef3a296a3234
+@@ 18 0 -
++	.ifdef FIXES
++fix_assert_L_0800d40c:
++	b	L_0800d40c	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "dogfight-scoring": trampoline to the end of the ROM (no laps in a dogfight)
+=326
++fix_df_lap:
++	ldr	r1, 1f
++	bx	r1
+=326
++1:	.word	fix_df_lap_far+1
++	.endif
++	.fill 18 - (. - fix_assert_L_0800d40c), 1, 0	@ same size as the original block
++	.else
+@@ 25 0 -
++	.endif
+@@ 354 0 -
++	.ifdef FIXES
++fix_assert_L_0800d634:
++	b	L_0800d634	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_0800d634), 1, 0	@ same size as the original block
++	.else
+@@ 361 0 -
++	.endif
+@@ 428 0 -
++	.ifdef UPDATES
++	bl	fix_df_lap	@ FIX "dogfight-scoring": no laps in a dogfight
++	.else
+@@ 429 0 -
++	.endif

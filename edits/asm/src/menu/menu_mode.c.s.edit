@@ -1,0 +1,15 @@
+base b85d2156ff7e4f9289de73c8db44e42a0c21e566
+@@ 1068 0 -
++	.ifdef UPDATES
++	bl	fix_best_menu	@ FIX "best-times": the coin, then the BEST TIME line (updates/code/best.s)
++	.else
+@@ 1069 0 -
++	.endif
+@@ 1095 0 -
++	.ifdef UPDATES
++	bl	fix_best_menu_kill	@ FIX "best-times": the coin, then the BEST TIME line goes
++	.else
+@@ 1096 0 -
++	.endif
+@@ 1099 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

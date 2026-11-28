@@ -1,0 +1,37 @@
+base 2d361536154d8c41b42387e6094c727cba2b7ed8
+@@ 349 0 -
++	.ifdef FIXES
++	@ FIX "boot-logos": boot as the game was written to (logo_process ends in
++	@ init_title): Nintendo logo, Rare logo and intro animation, then the
++	@ title screen, instead of straight into the debug menu. L+R on the logos
++	@ or the title screen opens the debug menu (see fix_debug_combo).
++	bl	logo_init
++	.else
+@@ 350 0 -
++	.endif
+@@ 508 0 -
++	.ifdef FIXES
++	bl	fix_debug_combo	@ FIX "boot-logos": L+R opens the debug menu, then AGBPrintFlush1Block
++	.else
+@@ 509 0 -
++	.endif
+@@ 539 0 -
++	.ifdef FIXES
++fix_assert_L_080063fe:
++	b	L_080063fe	@ FIX "asserts": skip the failed-assert print and trap, carry on
++fix_race_music:	@ FIX "race-music": called from game_init; jumps to the code at the end of the ROM
++	ldr	r0, 1f
+=592
+=593
++1:	.word	fix_race_music_far+1
++fix_sprite_frame_plot:	@ FIX "story-sprites": the rest of sprite_frame_plot (title/fe_sprite.s)
++	mov	r4, r8
++	mov	r5, r9
++	push	{r4, r5}
++	b	sprite_plot_just_frame
++	.fill 20 - (. - fix_assert_L_080063fe), 1, 0	@ same size as the original block
++	.else
+@@ 547 0 -
++	.endif
+@@ 624 1 8a640efbe99f
++	.balign 4, 0	@ alignment padding

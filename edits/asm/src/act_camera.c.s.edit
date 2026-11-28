@@ -1,0 +1,94 @@
+base 635fbb1a1d4941d5239c1f76161b0be57e3fbff7
+@@ 781 0 -
++	.ifdef FIXES
++fix_assert_L_08009b12:
++	b	L_08009b12	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08009b12), 1, 0	@ same size as the original block
++	.else
+@@ 788 0 -
++	.endif
+@@ 830 0 -
++	.ifdef FIXES
++	@ FIX "fe-camera-pan": a race started from the front-end menu plays a
++	@ camera fly-in read from the course's AI network, taken to be its 6th
++	@ route. Only the six courses whose network has six routes carry one; on
++	@ every other course (the Dog Fights arenas included) the game read
++	@ route data or garbage as a path of hundreds of points into the 32-point
++	@ buffer, wrecking RAM and hanging. Use the path only when there are six
++	@ routes; otherwise do the normal race-start pan the debug menu uses.
++fix_fe_camera_pan:
+=830
+=831
+=832
++	movs	r0, #36
+=1007
+=837
++	ldr	r0, [r0, #32]	@ tab_levels[game_level].network
++	ldrh	r1, [r0, #0]	@ number of routes
++	cmp	r1, #6
++	bne	L_08009b98
+=840
+=841
+=825
+=834
+=845
+=847
+=848
+=850
++	.fill 38 - (. - fix_fe_camera_pan), 1, 0	@ same size as the original
++	.else
+@@ 852 0 -
++	.endif
+@@ 899 0 -
++	.ifdef FIXES
++fix_assert_L_08009bd6:
++	b	L_08009bd6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "dogfight-opponents": trampolines to the code at the end of the ROM
++	@ (out of BL range from here), placed in this block's dead space.
+=883
++fix_dogfight_steer:	@ from ai_steer; r0 is free there
++	ldr	r0, 1f
+=882
++fix_dogfight_spawn:	@ from init_start_pos in place of obj_free; r0 = object
++	ldr	r1, 2f
++	bx	r1
+=883
++1:	.word	fix_dogfight_steer_far+1
++2:	.word	fix_dogfight_spawn_far+1
++	.endif
++	.fill 20 - (. - fix_assert_L_08009bd6), 1, 0	@ same size as the original block
++	.else
+@@ 907 0 -
++	.endif
+@@ 912 0 -
++	.ifdef FIXES
++fix_assert_L_08009bee:
++	b	L_08009bee	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "story-overlays": trampoline to the end of the ROM
+=883
++fix_cut_overlays:
++	ldr	r5, 1f
++	bx	r5
+=883
++1:	.word	fix_cut_overlays_far+1
++	.fill 18 - (. - fix_assert_L_08009bee), 1, 0	@ same size as the original block
++	.else
+@@ 919 0 -
++	.endif
+@@ 1101 0 -
++	.ifdef FIXES
++fix_assert_L_08009d44:
++	b	L_08009d44	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 20 - (. - fix_assert_L_08009d44), 1, 0	@ same size as the original block
++	.else
+@@ 1109 0 -
++	.endif
+@@ 1162 0 -
++	.ifdef FIXES
++fix_assert_L_08009da6:
++	b	L_08009da6	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.fill 18 - (. - fix_assert_L_08009da6), 1, 0	@ same size as the original block
++	.else
+@@ 1169 0 -
++	.endif
