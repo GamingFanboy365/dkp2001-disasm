@@ -28,6 +28,10 @@ endif
 ifdef FIXES
 ASFLAGS += --defsym FIXES=1
 endif
+# Test-only switches, e.g. EXTRA_DEFSYM=DT_AUTOPILOT (updates/code/darktower.s)
+ifdef EXTRA_DEFSYM
+ASFLAGS += --defsym $(EXTRA_DEFSYM)=1
+endif
 
 .PHONY: all compare clean shifted fixed updated patch
 

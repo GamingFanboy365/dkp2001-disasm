@@ -510,7 +510,11 @@ dt_act_core:
 	cmp	r0, #0
 	bne	1f
 	b	dt_core_out
-1:	ldr	r0, =monitor			@ the HUD's place: 1st (there is no one else)
+1:
+	.ifdef DT_AUTOPILOT
+	bl	dt_autopilot			@ test builds only (see dt_autopilot)
+	.endif
+	ldr	r0, =monitor			@ the HUD's place: 1st (there is no one else)
 	ldr	r0, [r0, #0]
 	adds	r0, #MON_PLACE
 	movs	r1, #1
@@ -610,6 +614,135 @@ dt_core_out:
 	pop	{r0}
 	bx	r0
 	.ltorg
+
+	.ifdef DT_AUTOPILOT
+@ Test builds only (make ... EXTRA_DEFSYM=DT_AUTOPILOT; never in the patches): steers the
+@ player's plane as a player would, to judge the task's difficulty. It turns toward the
+@ nearest dark lamp, or toward where the Baron will be when a shot reaches him, at most
+@ DT_BOT_TURN a frame (the plane turns about 150 with the stick held, 180 with a shoulder
+@ button too); the test script holds A and presses B. It doesn't dodge.
+	.equ	DT_BOT_TURN, 170
+	.thumb_func
+dt_autopilot:
+	push	{r4, r5, r6, r7, lr}
+	ldr	r4, =players
+	ldr	r4, [r4, #0]
+	ldr	r0, [r4, #120]
+	cmp	r0, #0
+	bne	9f				@ tumbling: no control
+	ldr	r0, =dt_state
+	ldr	r1, [r0, #DT_PHASE]
+	cmp	r1, #2
+	beq	5f
+	cmp	r1, #0
+	bne	9f
+	ldr	r6, =objectv			@ the nearest dark lamp
+	movs	r7, #0
+	ldr	r0, =0x7fffffff
+	push	{r0}
+	movs	r0, #OBJECTS
+	push	{r0}
+1:	ldrh	r0, [r6, #O_FLAGS]
+	cmp	r0, #0
+	beq	2f
+	ldrh	r0, [r6, #O_TYPE]
+	cmp	r0, #TYPE_LAMP
+	bne	2f
+	ldr	r0, [r6, #O_A]
+	cmp	r0, #0
+	bne	2f
+	adds	r0, r4, #0
+	adds	r1, r6, #0
+	bl	dt_dist2
+	ldr	r1, [sp, #4]
+	cmp	r0, r1
+	bhs	2f
+	str	r0, [sp, #4]
+	adds	r7, r6, #0
+2:	adds	r6, #OBJECT_SIZE
+	ldr	r0, [sp, #0]
+	subs	r0, #1
+	str	r0, [sp, #0]
+	bne	1b
+	add	sp, #8
+	cmp	r7, #0
+	beq	9f
+	ldr	r5, [r7, #O_X]			@ aim at it
+	ldr	r6, [r7, #O_Z]
+	b	6f
+5:	ldr	r7, [r0, #DT_BOSS]		@ the Baron, led by a shot's flight (distance / 16)
+	cmp	r7, #0
+	beq	9f
+	adds	r0, r4, #0
+	adds	r1, r7, #0
+	bl	dt_dist2
+	ldr	r3, =__ptr_ram_sqrt
+	ldr	r3, [r3, #0]
+	lsls	r0, r0, #8			@ (sqrt of a 24.8 value: the distance in 4.4? keep it rough)
+	bl	dt_bx_r3
+	lsrs	r5, r0, #8			@ r5 = frames of lead (rough)
+	cmp	r5, #40
+	bls	3f
+	movs	r5, #40
+3:	ldr	r0, [r7, #O_HEADING]
+	lsls	r0, r0, #16
+	asrs	r0, r0, #16
+	adds	r6, r0, #0
+	ldr	r3, =__ptr_ram_sin
+	ldr	r3, [r3, #0]
+	bl	dt_bx_r3
+	lsls	r0, r0, #16
+	asrs	r0, r0, #16			@ sin * 3.5 units a frame * lead, as 8.8
+	movs	r1, #56
+	muls	r0, r1
+	muls	r0, r5
+	asrs	r0, r0, #8
+	ldr	r1, [r7, #O_X]
+	adds	r0, r0, r1
+	push	{r0}
+	adds	r0, r6, #0
+	ldr	r3, =__ptr_ram_cos
+	ldr	r3, [r3, #0]
+	bl	dt_bx_r3
+	lsls	r0, r0, #16
+	asrs	r0, r0, #16
+	movs	r1, #56
+	muls	r0, r1
+	muls	r0, r5
+	asrs	r0, r0, #8
+	ldr	r1, [r7, #O_Z]
+	adds	r6, r0, r1
+	pop	{r5}
+6:	ldr	r0, [r4, #O_X]			@ r5, r6 = the aim point (8.8)
+	subs	r0, r5, r0
+	asrs	r0, r0, #8
+	ldr	r1, [r4, #O_Z]
+	subs	r1, r6, r1
+	asrs	r1, r1, #8
+	ldr	r3, =__ptr_ram_atan2
+	ldr	r3, [r3, #0]
+	bl	dt_bx_r3
+	ldr	r1, [r4, #O_HEADING]
+	subs	r0, r0, r1			@ the turn wanted, as a signed 16-bit angle
+	lsls	r0, r0, #16
+	asrs	r0, r0, #16
+	ldr	r2, =DT_BOT_TURN
+	cmp	r0, r2
+	ble	7f
+	adds	r0, r2, #0
+7:	negs	r2, r2
+	cmp	r0, r2
+	bge	8f
+	adds	r0, r2, #0
+8:	adds	r1, r1, r0
+	lsls	r1, r1, #16
+	asrs	r1, r1, #16
+	str	r1, [r4, #O_HEADING]
+9:	pop	{r4, r5, r6, r7}
+	pop	{r0}
+	bx	r0
+	.ltorg
+	.endif
 
 @ The computer planes take no part: out of drawing and collisions (once), and kept on
 @ Dixie's plane so their arrows on the HUD map sit under hers. Uses r0-r6.
