@@ -105,6 +105,9 @@ nothing else: their code isn't in this build.
 
 - **Temple Tangle** (level 37, R2-2, was "Jungle Race 2"): our race layout on Rare's drawn
   courtyard, with a new name and picture. See `updates/courses/temple_tangle.py`.
+- **Dark Tower** (level 12, S2-4): Rare's arena and its 25 objects, given behaviour of our own
+  (their code isn't in the build): light the eight lamps, then shoot down Baron Blackout. See
+  `updates/code/darktower.s` and FIXES.md (`dark-tower`).
 
 ## What this means
 

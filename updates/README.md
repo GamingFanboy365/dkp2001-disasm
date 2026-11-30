@@ -46,6 +46,11 @@ This folder is kept separate so it's always clear what is theirs and what is our
 | `code/cup.s` | Cups for Racing (four races, standings, final results) and the Clock Race return (`cups` in `FIXES.md`). |
 | `code/best.s` | Clock Race best times: the save, the BEST TIMES chart, the course list's BEST TIME line (`best-times` in `FIXES.md`). |
 | `code/racers.s` | Racer names on the character select, and Rusty, the seventh racer (`racer-names` in `FIXES.md`). |
+| `code/darktower.s` | Dark Tower's task (FIXES.md `dark-tower`): the lamps, turrets, dark sockets, cables, core, gloom orbs and Baron Blackout, as object classes for Rare's object types 19-26. |
+| `art/darktower/` | Dark Tower's props (ours): `build_props.py` models and renders the lamp, turret, dark socket, cable spark, core and gloom orb into `NAME.bin` / `NAME_pal.bin`; `props.png` shows every frame. `darktower.s` puts them in the ROM. |
+| `art/boss/` | Baron Blackout and the Snuffer (ours): `model.py` (the 3D model, on Rusty's renderer), `build_boss.py` (65 angles x 3 sizes into `boss.bin`, `boss_pal.bin`, `boss.png`). |
+| `courses/dark_tower/walls.py` | Dark Tower's walls: a square inside the arena (`walls.bin`). |
+| `music/baron.py` | Baron Blackout's theme (tune 16), from when he comes out of the core. |
 | `art/rusty/` | Rusty (ours): `model.py` (him and his plane as a small 3D model), `build_sprite.py` (his in-race sprite, 65 angles x 3 sizes), `build_head.py` (his racer icon), `build_cutout.py` (the select screen: him with his VICTORY sign, in colour and in sepia), `build_small.py` (his course-menu picture), `rusty.s`. |
 | `sound/rusty/` | Rusty's voice (ours, synthesised): `voice.py` writes the samples; `rusty_voice.s` adds them as effects 105-112. |
 | `music/results.py`, `final_results.py`, `final_results_runner_up.py` | The results screens' tunes: RESULTS (reggae), FINAL RESULTS won (victory anthem) and not won (a gentler tune). |

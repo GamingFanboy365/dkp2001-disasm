@@ -71,3 +71,20 @@ base fa3eaab69f05d7516d9d3e96efd8d5a604211eec
 +	.else
 @@ 2588 0 -
 +	.endif
+@@ 2935 0 -
++	.ifdef UPDATES
++	@ FIX "dark-tower": types 19-26 had no class (Dark Tower's objects did nothing and
++	@ weren't even made); ours (updates/code/darktower.s): {class, sprite}
++	.incbin "assets/tables/tab_types.bin", 0, 19 * 4
++	.hword	CLASS_DT_ORB, 0			@ 19: the gloom orbs (made by turrets and the Baron)
++	.hword	CLASS_DT_BOSS, 0		@ 20: Baron Blackout (made by the core)
++	.hword	CLASS_DT_TURRET, 0		@ 21: the four turrets
++	.hword	CLASS_DT_SOCKET, 0		@ 22: the four dark sockets
++	.incbin "assets/tables/tab_types.bin", 23 * 4, 4
++	.hword	CLASS_DT_LIGHT, 0		@ 24: the eight lights
++	.hword	CLASS_DT_CORE, 0		@ 25: the tower's core
++	.hword	CLASS_DT_CABLE, 0		@ 26: the four cable ends
++	.incbin "assets/tables/tab_types.bin", 27 * 4
++	.else
+@@ 2936 0 -
++	.endif

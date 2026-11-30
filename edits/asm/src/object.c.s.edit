@@ -33,6 +33,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.else
 @@ 35 0 -
 +	.endif
+@@ 90 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 91 0 -
++	.endif
 @@ 101 0 -
 +	.ifdef FIXES
 +fix_assert_L_0800736a:
@@ -143,6 +149,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.else
 @@ 304 0 -
 +	.endif
+@@ 374 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 375 0 -
++	.endif
 @@ 385 0 -
 +	.ifdef FIXES
 +fix_assert_L_0800753a:
@@ -150,6 +162,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.fill 18 - (. - fix_assert_L_0800753a), 1, 0	@ same size as the original block
 +	.else
 @@ 392 0 -
++	.endif
+@@ 463 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 464 0 -
 +	.endif
 @@ 525 0 -
 +	.ifdef FIXES
@@ -213,6 +231,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.else
 @@ 869 0 -
 +	.endif
+@@ 959 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 960 0 -
++	.endif
 @@ 1013 0 -
 +	.ifdef UPDATES
 +	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
@@ -244,6 +268,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.fill 20 - (. - fix_assert_L_08007a34), 1, 0	@ same size as the original block
 +	.else
 @@ 1183 0 -
++	.endif
+@@ 1224 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 1225 0 -
 +	.endif
 @@ 1276 0 -
 +	.ifdef FIXES

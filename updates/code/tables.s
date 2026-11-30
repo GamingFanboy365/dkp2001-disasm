@@ -2,7 +2,7 @@
 @ Rare's races without pylons, made in RAM at boot from the ROM's own data.
 @
 @ Rusty needs a row in a few of Rare's tables (sprites, palettes, voices, sound effects,
-@ the character select's voices). Inserting entries into the tables in the ROM would move
+@ the character select's voices), and Dark Tower's objects need classes. Inserting entries into the tables in the ROM would move
 @ everything after them, so the updates patch would have to carry most of the ROM. Instead
 @ the tables stay where they are: at boot each is copied into RAM with our entries after it,
 @ and the code that reads them is pointed at the copy (the "ram-tables" lines in asm/src).
@@ -16,14 +16,26 @@
 @ and these buffers are .bss after the game's own. The copies are made right after AgbMain's
 @ clear, in place of its call to AGBPrintInit (which is then called).
 
+	.equ	RARE_CLASSES, (tab_types - tab_classes) / 16
+	.equ	OUR_SPRITES, 9			@ sprites 126-134 and palettes 92-100, ours
+	.equ	DT_CLASSES, 7			@ ours (updates/code/darktower.s), after Rare's
+	.equ	CLASS_DT_BOSS, RARE_CLASSES + 0
+	.equ	CLASS_DT_TURRET, RARE_CLASSES + 1
+	.equ	CLASS_DT_SOCKET, RARE_CLASSES + 2
+	.equ	CLASS_DT_LIGHT, RARE_CLASSES + 3
+	.equ	CLASS_DT_CORE, RARE_CLASSES + 4
+	.equ	CLASS_DT_CABLE, RARE_CLASSES + 5
+	.equ	CLASS_DT_ORB, RARE_CLASSES + 6
+
 	.section .bss
 	.balign 4
-tab_sprites_x:		.space	(tab_palettes - tab_sprites) + 2 * 8
-tab_palettes_x:		.space	(tab_classes - tab_palettes) + 2 * 4
+tab_sprites_x:		.space	(tab_palettes - tab_sprites) + OUR_SPRITES * 8
+tab_palettes_x:		.space	(tab_classes - tab_palettes) + OUR_SPRITES * 4
 player_voice_fx_x:	.space	(D_0806f824 - player_voice_fx) + 64
 samplist_x:		.space	(tune_list - vgroup127_samplist) + 8 * 4
 sel_voice_a_x:		.space	(D_084d7ee8 - D_084d7edc) + 4
 sel_voice_b_x:		.space	(D_084d7ef4 - D_084d7ee8) + 4
+tab_classes_x:		.space	(tab_types - tab_classes) + DT_CLASSES * 16
 
 	.section .fixes, "ax", %progbits
 	.thumb
@@ -61,9 +73,9 @@ call_r3:
 
 boot_copies:
 	.word	tab_sprites, tab_sprites_x, tab_palettes - tab_sprites
-	.word	rusty_sprite_rows, tab_sprites_x + (tab_palettes - tab_sprites), 2 * 8
+	.word	rusty_sprite_rows, tab_sprites_x + (tab_palettes - tab_sprites), OUR_SPRITES * 8
 	.word	tab_palettes, tab_palettes_x, tab_classes - tab_palettes
-	.word	rusty_palette_rows, tab_palettes_x + (tab_classes - tab_palettes), 2 * 4
+	.word	rusty_palette_rows, tab_palettes_x + (tab_classes - tab_palettes), OUR_SPRITES * 4
 	.word	player_voice_fx, player_voice_fx_x, D_0806f824 - player_voice_fx
 	.word	rusty_voice_row, player_voice_fx_x + (D_0806f824 - player_voice_fx), 64
 	.word	vgroup127_samplist, samplist_x, tune_list - vgroup127_samplist
@@ -72,6 +84,8 @@ boot_copies:
 	.word	rusty_sel_voice_a, sel_voice_a_x + (D_084d7ee8 - D_084d7edc), 4
 	.word	D_084d7ee8, sel_voice_b_x, D_084d7ef4 - D_084d7ee8
 	.word	rusty_sel_voice_b, sel_voice_b_x + (D_084d7ef4 - D_084d7ee8), 4
+	.word	tab_classes, tab_classes_x, tab_types - tab_classes
+	.word	dt_classes, tab_classes_x + (tab_types - tab_classes), DT_CLASSES * 16
 	.word	0, 0, 0
 
 @ Our entries: what follows each table's copy.
@@ -80,9 +94,26 @@ rusty_sprite_rows:
 	.byte	0x02, 0x00, 0x5c, 0x00
 	.word	__spr_rusty_head		@ sprite 127: his racer icon
 	.byte	0x00, 0x00, 0x5d, 0x00
+	@ Dark Tower (updates/art/darktower, updates/art/boss): {sprite, flags, palette, 0}
+	.word	__spr_dt_lamp			@ sprite 128
+	.byte	0x00, 0x00, 94, 0x00
+	.word	__spr_dt_turret			@ sprite 129
+	.byte	0x00, 0x00, 95, 0x00
+	.word	__spr_dt_socket			@ sprite 130
+	.byte	0x00, 0x00, 96, 0x00
+	.word	__spr_dt_spark			@ sprite 131
+	.byte	0x00, 0x00, 97, 0x00
+	.word	__spr_dt_core			@ sprite 132
+	.byte	0x00, 0x00, 98, 0x00
+	.word	__spr_dt_orb			@ sprite 133
+	.byte	0x00, 0x00, 99, 0x00
+	.word	__spr_baron			@ sprite 134: Baron Blackout (65 angles, as a plane)
+	.byte	0x02, 0x00, 100, 0x00
 rusty_palette_rows:
 	.word	__pal_rusty			@ palette 92: his plane
 	.word	__pal_rusty_head		@ palette 93: his racer icon
+	.word	__pal_dt_lamp, __pal_dt_turret, __pal_dt_socket, __pal_dt_spark	@ 94-97
+	.word	__pal_dt_core, __pal_dt_orb, __pal_baron			@ 98-100
 rusty_voice_row:
 	@ character 6, Rusty: power-up the crow; happy the cheer, the whoop, the yee-haw;
 	@ hit the brawk; random hits two squawks (updates/sound/rusty)

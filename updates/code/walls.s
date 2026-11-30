@@ -143,5 +143,6 @@ course_wall_grids:
 	.word	8, walls_snow_00		@ updates/courses/rare/snow_00.py
 	.word	20, walls_farm_00		@ updates/courses/rare/farm_00.py
 	.word	30, walls_haunted_00		@ updates/courses/rare/haunted_00.py
+	.word	12, walls_dark_tower		@ Dark Tower: its square (updates/courses/dark_tower/walls.py)
 	.word	0
 	.balign 4

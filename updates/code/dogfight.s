@@ -240,7 +240,7 @@ df_arm:
 	.thumb_func
 fix_df_hit_far:
 	push	{r0, r4, r5, r6, r7, lr}
-	bl	df_mode
+	bl	df_lives_mode			@ a dogfight, or Dark Tower (updates/code/darktower.s)
 	cmp	r0, #0
 	beq	df_hit_out
 	ldr	r4, =monitor
@@ -343,7 +343,7 @@ df_win:
 	.thumb_func
 fix_counter_start_far:				@ keeps r3 (the caller stores the state through it)
 	push	{r0, r1, r3, lr}
-	bl	df_mode
+	bl	df_lives_mode
 	adds	r2, r0, #0
 	pop	{r0, r1, r3}
 	cmp	r2, #0
@@ -371,6 +371,9 @@ fix_df_positions_far:
 	bl	df_mode
 	cmp	r0, #0
 	bne	5f
+	bl	dt_mode				@ Dark Tower: lives on the counter; its core runs the rest
+	cmp	r0, #0
+	bne	3f
 	adds	r0, r4, #0			@ FIX "no-pylon-counter": no pylons, so the strike
 	adds	r0, #MON_SHOW_COUNTER		@ counter never slides in (dogfights keep it: lives)
 	movs	r1, #0

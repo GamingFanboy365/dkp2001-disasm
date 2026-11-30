@@ -1,0 +1,13 @@
+base c4f8724e2158eea0e9dca4817bd49740f03e4667
+@@ 106 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 107 0 -
++	.endif
+@@ 252 0 -
++	.ifdef UPDATES
++	.word tab_classes_x	@ FIX "ram-tables": the copy in RAM with our classes (updates/code/tables.s)
++	.else
+@@ 253 0 -
++	.endif

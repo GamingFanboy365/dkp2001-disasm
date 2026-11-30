@@ -10,7 +10,9 @@ base 34b55fb105a308f6317db8f45b41efeb76dc4945
 +	.include "updates/code/best.s"	@ Clock Race best times (saved)
 +	.include "updates/code/racers.s"	@ racer names, and Rusty
 +	.include "updates/code/tables.s"	@ our tables and courses made in RAM at boot
++	.include "updates/code/darktower.s"	@ Dark Tower: lights, turrets and Baron Blackout
 +	.include "updates/art/rusty/rusty.s"	@ Rusty's graphics
++	.include "updates/art/darktower/darktower.s"	@ Dark Tower's props and Baron Blackout
 +	.include "updates/sound/rusty/rusty_voice.s"	@ Rusty's voice
 +	.include "updates/text/course_names.s"	@ new course names
 +	.include "updates/art/pictures.s"	@ new course pictures
@@ -26,6 +28,7 @@ base 34b55fb105a308f6317db8f45b41efeb76dc4945
 +	.include "updates/music/fanfare_3rd.s"
 +	.include "updates/music/fanfare_4th.s"
 +	.include "updates/music/best_times.s"	@ the Clock Race best-times chart
++	.include "updates/music/baron.s"	@ Dark Tower's boss theme
 +	.include "updates/courses/rare/rare_courses.s"	@ Rare's races without pylons (made in RAM at boot)
 =141
 =152

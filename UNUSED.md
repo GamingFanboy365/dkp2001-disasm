@@ -123,6 +123,14 @@ The game has two front-ends:
   `__pal_valley_lvl` are unreferenced. "Valley" isn't one of the build's worlds.
 - **Per-world sky palettes.** `__pal_beach_sky`, `__pal_lava_sky`, … for all ten worlds are
   unreferenced. The game uses the `__pal_grad_sky_*` gradients instead.
+- **Level sprites never shown.** Some of the in-game sprites are in the sprite table but no
+  course shows them:
+  - **The igloo** (sprite 19, `__spr_igloo`): `init_beachhut` gives the hut object (type 47)
+    the igloo on levels 8 and 9 (snow), the wigwam on 16 and 17 and the hut on 1 and 2, but no
+    course's object list places a type 47, so none of the three huts is ever seen.
+  - **The pumpkin and the skull** (sprites 26 and 27, `__spr_pumpkin`, `__spr_skull`): no
+    object type's `tab_types` entry names them and no code passes them to `obj_setup_sprite`.
+    Whisper Woods' five ghosts (type 85) always use sprite 25, the ghost.
 
 ## Unused game code
 
