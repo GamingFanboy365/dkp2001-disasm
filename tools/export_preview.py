@@ -35,7 +35,8 @@ GREY = [(i * 17, i * 17, i * 17) for i in range(16)]
 
 class Rom:
     def __init__(self, path, symbols):
-        self.d = open(path, "rb").read()
+        """path: the ROM file, or its bytes."""
+        self.d = bytes(path) if isinstance(path, (bytes, bytearray)) else open(path, "rb").read()
         self.sym = {}
         self.addr = {}
         for line in open(symbols):
@@ -197,40 +198,51 @@ def pick_palette(rom, name):
     return None
 
 
+def ingame_sprite_frames(rom, name, table):
+    """Every frame of in-game sprite name (__spr_X) as Canvases, with its
+    palette: (frames, pal, palname), or None if it isn't one. Coordinates are
+    relative to the sprite's origin. table: from sprite_palettes(rom)."""
+    L = rom.sym[name]
+    chartab = L + rom.u16(L)
+    first = rom.u16(L + 14)
+    nframes = (first - 14) // 2
+    if not 0 < nframes <= 256:
+        return None
+    base_sym = "__spr_" + re.sub(r"_0[12]$", "", name[6:])  # smaller versions share it
+    palname = table.get(name) or table.get(base_sym)
+    pal = rom.palette(palname) if palname else pick_palette(rom, name[6:])
+    frames = []
+    for f in range(nframes):
+        pt = L + rom.u16(L + 14 + 2 * f)
+        count = rom.u16(pt)
+        block = chartab + rom.u16(chartab + 2 * f) * 16
+        tiles, _ = rle_tiles(rom, block)
+        c = Canvas()
+        for k in range(min(count, 64)):
+            q = pt + 2 + 6 * k
+            a0, a1, t = rom.u16(q), rom.u16(q + 2), rom.u16(q + 4)
+            y, x = rom.s8(q), rom.s8(q + 2)
+            w, h = OBJ_SIZES[a0 >> 14][a1 >> 14]
+            hf, vf = bool(a1 & 0x1000), bool(a1 & 0x2000)
+            for ty in range(h // 8):
+                for tx in range(w // 8):
+                    idx = t + ty * (w // 8) + tx
+                    dx = (w // 8 - 1 - tx) if hf else tx
+                    dy = (h // 8 - 1 - ty) if vf else ty
+                    c.tile(x + dx * 8, y + dy * 8, tile_pixels(tiles, idx * 32, 4), pal, hflip=hf, vflip=vf)
+        frames.append(c)
+    return frames, pal, palname
+
+
 def ingame_sprites(rom, out):
     n = 0
     table = sprite_palettes(rom)
     for name in sorted(s for s in rom.sym if s.startswith("__spr_")):
-        L = rom.sym[name]
         try:
-            chartab = L + rom.u16(L)
-            first = rom.u16(L + 14)
-            nframes = (first - 14) // 2
-            if not 0 < nframes <= 256:
+            got = ingame_sprite_frames(rom, name, table)
+            if got is None:
                 continue
-            base_sym = "__spr_" + re.sub(r"_0[12]$", "", name[6:])  # smaller versions share it
-            palname = table.get(name) or table.get(base_sym)
-            pal = rom.palette(palname) if palname else pick_palette(rom, name[6:])
-            frames = []
-            for f in range(nframes):
-                pt = L + rom.u16(L + 14 + 2 * f)
-                count = rom.u16(pt)
-                block = chartab + rom.u16(chartab + 2 * f) * 16
-                tiles, _ = rle_tiles(rom, block)
-                c = Canvas()
-                for k in range(min(count, 64)):
-                    q = pt + 2 + 6 * k
-                    a0, a1, t = rom.u16(q), rom.u16(q + 2), rom.u16(q + 4)
-                    y, x = rom.s8(q), rom.s8(q + 2)
-                    w, h = OBJ_SIZES[a0 >> 14][a1 >> 14]
-                    hf, vf = bool(a1 & 0x1000), bool(a1 & 0x2000)
-                    for ty in range(h // 8):
-                        for tx in range(w // 8):
-                            idx = t + ty * (w // 8) + tx
-                            dx = (w // 8 - 1 - tx) if hf else tx
-                            dy = (h // 8 - 1 - ty) if vf else ty
-                            c.tile(x + dx * 8, y + dy * 8, tile_pixels(tiles, idx * 32, 4), pal, hflip=hf, vflip=vf)
-                frames.append(c)
+            frames, pal, palname = got
             base = re.sub(r"_0[12]$", "", name[6:])
             if hstack(frames).save(os.path.join(out, "ingame_sprites", base, name[6:] + ".png"), pal):
                 save_pal(os.path.join(out, "ingame_sprites", base, (palname or base).lstrip("_") + ".pal"), pal)
@@ -240,16 +252,20 @@ def ingame_sprites(rom, out):
     return n
 
 
-def frontend_sprites(rom, out):
+def frontend_frames(rom, max_count=64):
+    """Yield every front-end sprite frame, composed from its OAM pieces, as a
+    dict: record (address of the 16-byte frame record), char, info (addresses),
+    cname, base, index, owner (the frame table's name), pal, palname, canvas.
+    Canvas coordinates are relative to the sprite's origin."""
     chars = {a for n, a in rom.sym.items() if "_char" in n}
     infos = {a for n, a in rom.sym.items() if "_info" in n}
-    seen, n = set(), 0
+    seen = set()
     for a in range(0x08017730, 0x084D8644 - 16, 4):
         c, i = rom.u32(a), rom.u32(a + 8)
         if c not in chars or i not in infos or (c, i) in seen:
             continue
         count = rom.u16(a + 6)
-        if not 1 <= count <= 64:
+        if not 1 <= count <= max_count:
             continue
         seen.add((c, i))
         cname = rom.addr[c]
@@ -286,10 +302,30 @@ def frontend_sprites(rom, out):
             tile += rom.u16(q + 6)
         m = re.search(r"_char_(\d+)$", cname)
         idx = int(m.group(1)) if m else 0
+        yield dict(record=a, char=c, info=i, cname=cname, base=base, index=idx,
+                   owner=rom.addr[rom.sorted[j]] if j >= 0 else None,
+                   pal=pal, palname=palname, canvas=canvas)
+
+
+def frontend_sprites(rom, out):
+    n = 0
+    for fr in frontend_frames(rom):
+        base, idx, pal, palname, canvas = fr["base"], fr["index"], fr["pal"], fr["palname"], fr["canvas"]
         if canvas.save(os.path.join(out, "frontend_sprites", base, f"{base}_{idx:02d}.png"), pal):
             save_pal(os.path.join(out, "frontend_sprites", base, (palname or base).lstrip("_") + ".pal"), pal)
             n += 1
     return n
+
+
+def bg_palette(rom, base):
+    """The palette a menu/title background (base_chars, base_map) is shown with."""
+    pal = (rom.palette(base + "_plt") or rom.palette("__pal_" + base)
+           or rom.palette(re.sub(r"\d+$", "", base) + "_plt"))
+    if base.startswith("diddytitle"):
+        # fe_title.s loads __pal_beach_scene into colours 0-191 and
+        # diddytitle_plt into 192-255; the plane uses the latter.
+        pal = (rom.palette("__pal_beach_scene") or [(0, 0, 0)] * 192)[:192] + rom.palette("diddytitle_plt")
+    return pal
 
 
 def backgrounds(rom, out):
@@ -303,12 +339,7 @@ def backgrounds(rom, out):
         chars = rom.b(rom.sym[name], rom.size(name))
         count = rom.u32(rom.sym[base + "_num_chars"]) if base + "_num_chars" in rom.sym else 0
         bpp = 8 if count and len(chars) // max(count, 1) >= 64 else 4
-        pal = (rom.palette(base + "_plt") or rom.palette("__pal_" + base)
-               or rom.palette(re.sub(r"\d+$", "", base) + "_plt"))
-        if base.startswith("diddytitle"):
-            # fe_title.s loads __pal_beach_scene into colours 0-191 and
-            # diddytitle_plt into 192-255; the plane uses the latter.
-            pal = (rom.palette("__pal_beach_scene") or [(0, 0, 0)] * 192)[:192] + rom.palette("diddytitle_plt")
+        pal = bg_palette(rom, base)
         affine = base + "_map_size_x" not in rom.sym and rom.size(base + "_map") == 4096 and bpp == 8
         if affine:  # rotation/scaling background: 64x64 map of 1-byte tile numbers
             ma = rom.sym[base + "_map"]
@@ -448,6 +479,16 @@ def track_to_midi(rom, a, limit=1 << 20):
     return bytes(ev)
 
 
+def song_to_midi(rom, song):
+    """A song header (u32 track count, ppqn, track table) as a format-1 MIDI file."""
+    ntr, ppqn, trks = rom.u32(song), rom.u32(song + 4), rom.u32(song + 8)
+    if not (0 < ntr <= 16 and 0 < ppqn < 0x8000):
+        return None
+    chunks = [b"MTrk" + struct.pack(">I", len(t)) + t
+              for t in (track_to_midi(rom, rom.u32(trks + 4 * i)) for i in range(ntr))]
+    return b"MThd" + struct.pack(">IHHH", 6, 1, ntr, ppqn) + b"".join(chunks)
+
+
 def music(rom, out):
     """Each song in tune_list as a format-1 MIDI file. The game plays them with
     its own instrument samples (sound/); a MIDI player will use General MIDI
@@ -461,15 +502,13 @@ def music(rom, out):
         song = rom.u32(tl + 4 * k)
         if song not in rom.addr:
             continue
-        ntr, ppqn, trks = rom.u32(song), rom.u32(song + 4), rom.u32(song + 8)
-        if not (0 < ntr <= 16 and 0 < ppqn < 0x8000):
+        midi = song_to_midi(rom, song)
+        if midi is None:
             continue
-        chunks = [b"MTrk" + struct.pack(">I", len(t)) + t
-                  for t in (track_to_midi(rom, rom.u32(trks + 4 * i)) for i in range(ntr))]
         name = rom.addr[song]
         os.makedirs(os.path.join(out, "music"), exist_ok=True)
         with open(os.path.join(out, "music", name + ".mid"), "wb") as f:
-            f.write(b"MThd" + struct.pack(">IHHH", 6, 1, ntr, ppqn) + b"".join(chunks))
+            f.write(midi)
         n += 1
     return n
 

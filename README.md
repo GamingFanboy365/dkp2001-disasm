@@ -127,6 +127,39 @@ with no ARM toolchain needed:
 python3 tools/elf2gba.py Diddy_Kong_Pilot_2001.elf dkp2001.gba
 ```
 
+## Extracting the game's assets
+
+`tools/extract_assets.py` writes every asset of the base game from your own copy
+of it to standard formats, at native resolution (one game pixel = one image pixel):
+
+```bash
+python3 tools/extract_assets.py baserom.gba ~/dkp_assets
+```
+
+(The debug ELF works as input too.) The output directory must be new or empty and
+outside this repository: the files are the game's own data and must not be committed.
+It needs Python 3 with Pillow and numpy.
+
+You get:
+- `sprites/ingame/`: every in-game sprite, every frame of every level of detail
+  (aligned frames plus a sheet)
+- `sprites/frontend/`: the title and menu sprites and animations
+- `fonts/`: each font as glyphs plus a sheet and a glyph table
+- `backgrounds/`: title, menu and story screens, including the course menu's racer
+  pictures as their two affine layers
+- `levels/` and `tilesets/`: each course's level map, distant ground, sky and tile set
+- `heads/`: the unused character heads
+- `palettes/`: every palette as a swatch PNG and a JASC `.pal`
+- `sound/` and `music/`: every sample as WAV and every song as MIDI
+- `text/`: the unused K. Rool story text and the animation sequences
+
+Images are indexed PNGs carrying the game's palette (sprites with colour 0
+transparent). Data that is not a picture or sound (course object lists, AI routes,
+sound-driver tables, lookup tables) is copied as is to `raw/`. `index.csv` lists
+every file with its ROM address, size and source symbols, and gives the reason
+for each raw block. `summary.txt` has the counts and, if `assets/` exists, a
+cross-check against it.
+
 ## Layout
 
 ```
@@ -154,6 +187,7 @@ tools/dkp_split.py generator for asm/, data/, assets/, maps/, rom.s
 tools/gfx.py       PNG / PAL / WAV <-> binary converters (used by the build; stdlib only)
 tools/dwarf2.py    reader for this ELF's DWARF 2 (types, structs, variables)
 tools/export_preview.py  renders sprites/backgrounds/palettes to viewable PNGs
+tools/extract_assets.py  every asset of the game, at native resolution (see above)
 tools/elf2gba.py   standalone ELF -> .gba converter
 tools/romtest/     headless mGBA runner (screen hashes, screenshots, RAM/audio dumps, coverage)
 tools/reloc_test.py   relocation test (shifted builds played in mGBA)
