@@ -122,6 +122,15 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.ifdef FIXES
 +fix_assert_L_0800748e:
 +	b	L_0800748e	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	.ifdef UPDATES
++	@ FIX "ram-tables": trampoline to the end of the ROM (updates/code/tables.s)
+=271
++fix_updates_boot:
++	ldr	r3, 1f
++	bx	r3
+=271
++1:	.word	updates_boot_far+1
++	.endif
 +	.fill 18 - (. - fix_assert_L_0800748e), 1, 0	@ same size as the original block
 +	.else
 @@ 289 0 -
@@ -166,6 +175,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.else
 @@ 674 0 -
 +	.endif
+@@ 703 0 -
++	.ifdef UPDATES
++	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 704 0 -
++	.endif
 @@ 725 0 -
 +	.ifdef FIXES
 +fix_assert_L_08007760:
@@ -197,6 +212,12 @@ base 4413f4dd82e5eea43cd8e4be558d90890561e7dd
 +	.fill 18 - (. - fix_assert_L_0800784a), 1, 0	@ same size as the original block
 +	.else
 @@ 869 0 -
++	.endif
+@@ 1013 0 -
++	.ifdef UPDATES
++	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 1014 0 -
 +	.endif
 @@ 1115 0 -
 +	.ifdef FIXES

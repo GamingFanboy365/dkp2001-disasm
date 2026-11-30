@@ -61,6 +61,12 @@ base 3fac8af7f3a5abca28d5bc37617ba9863b505511
 +	.else
 @@ 953 0 -
 +	.endif
+@@ 980 0 -
++	.ifdef UPDATES
++	.word player_voice_fx_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 981 0 -
++	.endif
 @@ 1013 0 -
 +	.ifdef FIXES
 +fix_assert_L_08008d46:
@@ -68,4 +74,10 @@ base 3fac8af7f3a5abca28d5bc37617ba9863b505511
 +	.fill 20 - (. - fix_assert_L_08008d46), 1, 0	@ same size as the original block
 +	.else
 @@ 1021 0 -
++	.endif
+@@ 1046 0 -
++	.ifdef UPDATES
++	.word player_voice_fx_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 1047 0 -
 +	.endif

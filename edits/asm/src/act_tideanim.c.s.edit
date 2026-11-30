@@ -17,3 +17,9 @@ base 469165074ef0ca4a26e750d657664f7a2c0c2850
 +	.else
 @@ 112 0 -
 +	.endif
+@@ 170 0 -
++	.ifdef UPDATES
++	.word tab_palettes_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 171 0 -
++	.endif

@@ -1,4 +1,10 @@
 base 2d361536154d8c41b42387e6094c727cba2b7ed8
+@@ 292 0 -
++	.ifdef UPDATES
++	bl	fix_updates_boot	@ FIX "ram-tables": our tables and courses into RAM, then AGBPrintInit
++	.else
+@@ 293 0 -
++	.endif
 @@ 349 0 -
 +	.ifdef FIXES
 +	@ FIX "boot-logos": boot as the game was written to (logo_process ends in

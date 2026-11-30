@@ -1,4 +1,22 @@
 base b85d2156ff7e4f9289de73c8db44e42a0c21e566
+@@ 674 0 -
++	.ifdef UPDATES
++	.word sel_voice_b_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 675 0 -
++	.endif
+@@ 721 0 -
++	.ifdef UPDATES
++	.word sel_voice_b_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 722 0 -
++	.endif
+@@ 861 0 -
++	.ifdef UPDATES
++	.word sel_voice_b_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 862 0 -
++	.endif
 @@ 1068 0 -
 +	.ifdef UPDATES
 +	bl	fix_best_menu	@ FIX "best-times": the coin, then the BEST TIME line (updates/code/best.s)
@@ -13,3 +31,9 @@ base b85d2156ff7e4f9289de73c8db44e42a0c21e566
 +	.endif
 @@ 1099 1 8a640efbe99f
 +	.balign 4, 0	@ alignment padding
+@@ 1212 0 -
++	.ifdef UPDATES
++	.word sel_voice_a_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 1213 0 -
++	.endif

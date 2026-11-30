@@ -7,7 +7,10 @@ Reads the course's object list and AI network from assets/ (extracted from your 
 ROM: nothing of Rare's is in this repository) and writes, for the build:
   OUTDIR/NAME_obj.bin    Rare's object list with every pylon taken out and hidden
                          checkpoints added in their place (Rare's own records are kept
-                         byte for byte; only the entry table is new)
+                         byte for byte; only the entry table is new). For checking only:
+                         the build doesn't include it, the game makes it in RAM at boot
+  OUTDIR/NAME_recipe.bin what the game makes it from (updates/code/tables.s): only our
+                         part, the checkpoints and the sizes
   OUTDIR/NAME_walls.bin  the track's wall grid (updates/code/walls.s), from Rare's AI
                          route 0 and the description's TRACK_HALF_WIDTH
 The checkpoints are the hidden kind Temple Tangle has (see tools/course_build.py):
@@ -26,6 +29,7 @@ import course_build as cb  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PYLON_TYPES = range(52, 57)
+RAM_LIST_SIZE = 2560                 # each list's buffer in RAM (updates/courses/rare/rare_courses.s)
 
 
 def read_objects(path):
@@ -160,7 +164,8 @@ def convert(desc, check=False):
     base = 8 * n
     for off, x, y, z, t in keep:
         table += struct.pack("<4H", base + off, x, y, z)
-    if len(objb) % 2:
+    pad = len(objb) % 2
+    if pad:
         objb += b"\0"                      # keep our records hword-aligned
     recs = bytearray()
     rec_base = base + len(objb)
@@ -168,7 +173,14 @@ def convert(desc, check=False):
         table += struct.pack("<4H", rec_base + len(recs), round(px), 2000, round(pz))
         recs += struct.pack("<H4B", 52, cb.deg_byte(a), k, cb.deg_byte(b), 0)
     table += bytes(8)
+    rare_size = len(objb) - pad          # Rare's list as it is in the ROM
     out = bytes(table) + objb + bytes(recs)
+    # the recipe updates/code/tables.s makes the list from in RAM at boot: only our part
+    # (the checkpoints' entries and records) and the sizes; Rare's list is read from the ROM
+    tail = bytes(table[8 * len(keep):])
+    recipe = struct.pack("<4H", base, rare_size, len(tail), len(recs)) + tail + bytes(recs)
+    if len(out) > RAM_LIST_SIZE:
+        raise SystemExit(f"{desc}: the list ({len(out)} bytes) is bigger than its RAM buffer")
     walls = cb.wall_grid(c, line)
     # with new routes, check them against Rare's own pylons too (the fixes build keeps those)
     if net is not None:
@@ -181,18 +193,19 @@ def convert(desc, check=False):
                 if cb.crossings(x, z, b, pts) or not cb.crossings(x, z, a, pts):
                     report.append(f"Rare's pylon {k}: route {n_} strikes or misses it")
             prev = wps_[k]
-    return d, out, walls, report, net
+    return d, out, walls, report, net, recipe
 
 
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    d, objs, walls, report, net = convert(sys.argv[1])
+    d, objs, walls, report, net, recipe = convert(sys.argv[1])
     os.makedirs(sys.argv[2], exist_ok=True)
     if net is not None:
         open(os.path.join(sys.argv[2], f"{d.NAME}_net.bin"), "wb").write(net)
     open(os.path.join(sys.argv[2], f"{d.NAME}_obj.bin"), "wb").write(objs)
     open(os.path.join(sys.argv[2], f"{d.NAME}_walls.bin"), "wb").write(walls)
+    open(os.path.join(sys.argv[2], f"{d.NAME}_recipe.bin"), "wb").write(recipe)
     if "--check" in sys.argv:
         print("\n".join(report))
 

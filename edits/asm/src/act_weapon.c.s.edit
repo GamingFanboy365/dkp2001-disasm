@@ -31,6 +31,12 @@ base 8628184824991c0f6fdc7c205a696f5d64924325
 +	.else
 @@ 108 0 -
 +	.endif
+@@ 269 0 -
++	.ifdef UPDATES
++	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 270 0 -
++	.endif
 @@ 350 0 -
 +	.ifdef FIXES
 +fix_assert_L_08010222:

@@ -1,0 +1,7 @@
+base 4f9cb6fa5404286061eb512c91a83688ec5c4f0b
+@@ 108 0 -
++	.ifdef UPDATES
++	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 109 0 -
++	.endif

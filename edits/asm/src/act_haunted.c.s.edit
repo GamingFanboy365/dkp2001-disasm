@@ -37,6 +37,12 @@ base aa641914145bd6eaaba0ffaf3a13b9da468c46c5
 +	.else
 @@ 564 0 -
 +	.endif
+@@ 617 0 -
++	.ifdef UPDATES
++	.word tab_sprites_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
++	.else
+@@ 618 0 -
++	.endif
 @@ 1812 1 8a640efbe99f
 +	.balign 4, 0	@ alignment padding
 @@ 1822 0 -

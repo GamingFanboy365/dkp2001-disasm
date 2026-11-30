@@ -1,10 +1,4 @@
 base fa3eaab69f05d7516d9d3e96efd8d5a604211eec
-@@ 356 0 -
-+	.ifdef UPDATES
-+	@ Rusty (ours): power-up the crow; happy the cheer, the whoop, the yee-haw; hit the brawk;
-+	@ random hits two squawks (updates/sound/rusty)
-+	.word	105, 106, 107, 108, 109, 110, 111, 0, 0, 0, 0, 0, 0, 0, 0, 0
-+	.endif
 @@ 2002 0 -
 +	.ifdef UPDATES
 +	.word obj_beach_00_walled	@ FIX "no-pylons": Rare's objects without pylons (updates/courses/rare/beach_00.py)
@@ -76,16 +70,4 @@ base fa3eaab69f05d7516d9d3e96efd8d5a604211eec
 +	.word spr_hud_map_temple_tangle	@ FIX "temple-tangle": entry 111 (Farm 03's unused map copy) shows our map
 +	.else
 @@ 2588 0 -
-+	.endif
-@@ 2617 0 -
-+	.ifdef UPDATES
-+	.word __spr_rusty			@ 126: Rusty's plane (ours, updates/art/rusty)
-+	.byte 0x02, 0x00, 0x5c, 0x00
-+	.word __spr_rusty_head			@ 127: his racer icon (ours)
-+	.byte 0x00, 0x00, 0x5d, 0x00
-+	.endif
-@@ 2711 0 -
-+	.ifdef UPDATES
-+	.word __pal_rusty			@ 92: Rusty's plane (ours)
-+	.word __pal_rusty_head			@ 93: his racer icon (ours)
 +	.endif
