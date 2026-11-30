@@ -22,5 +22,3 @@ assets/
 /maps/
 /rom.s
 /.pristine/
-# The updates patch carries Rare's course data: built locally, not published
-patches/dkp2001_updates.ips

@@ -1,7 +1,7 @@
 # updates/
 
 Everything in this folder is **new work made for this project**, for the updates patch
-(`dkp2001_updates.ips`, built with `make patch`), and like the rest of the repository it is
+(`patches/dkp2001_updates.ips`), and like the rest of the repository it is
 dedicated to the public domain under CC0 (`LICENSE`). None of it comes from the original game, Rare or Nintendo.
 It was written by Claude (an AI) at the direction of the project's owner.
 

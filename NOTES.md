@@ -8,11 +8,12 @@ project doesn't depend on anyone's memory of past sessions. Symbol names are in
 
 - **Two patches.** `dkp2001_fixes.ips`: bug fixes and content the build already has (`FIXES`).
   `dkp2001_updates.ips`: the same plus our own new work (`UPDATES`). Each applies to the
-  original ROM on its own. Only the fixes patch is published: the updates patch carries Rare's
-  course data, so it's built locally (`make patch`).
+  original ROM on its own. Neither moves or copies Rare's data: the updates build leaves every
+  original byte where it was (only our hooks change it) and makes its versions of Rare's tables
+  (Rusty's rows added) and pylon-free races in RAM at boot (`updates/code/tables.s`).
 - **CC0.** The repository is CC0 and holds only our work: no disassembly text (it's generated
   from the owner's ELF; `edits/` keeps our changes to it), no Rare bytes in the published
-  patch, no mGBA source (`tools/romtest/trace_hooks.py` adds our hook lines).
+  patches, no mGBA source (`tools/romtest/trace_hooks.py` adds our hook lines).
 - **Rare's assets are never modified**: no edits, recolours or redraws. They may be used as they
   are, by reference. New work is our own and lives in `updates/` (see `updates/README.md`).
 - **Nothing copied** from elsewhere; no new drawings of Nintendo's characters. Original assets

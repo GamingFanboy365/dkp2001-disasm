@@ -59,8 +59,7 @@ patch: build/dkp.gba fixed updated
 	python3 tools/make_ips.py create build/dkp.gba build_updated/dkp.gba build_updated/dkp2001_updates.ips
 	@mkdir -p patches
 	cp build_fixed/dkp2001_fixes.ips patches/dkp2001_fixes.ips
-	@# the updates patch stays in build_updated/: it carries Rare's course data (the races
-	@# without pylons), so it isn't published with this CC0 repository (see LICENSE)
+	cp build_updated/dkp2001_updates.ips patches/dkp2001_updates.ips
 	@sha1sum build_fixed/dkp.gba | sed 's|build_fixed/dkp.gba|dkp2001_fixed.gba|' > patches/dkp2001_fixed.sha1
 	@sha1sum build_updated/dkp.gba | sed 's|build_updated/dkp.gba|dkp2001_updated.gba|' > patches/dkp2001_updated.sha1
 

@@ -316,21 +316,25 @@ def wall_grid(c, line):
     across): 0 for a cell on the track (within TRACK_HALF_WIDTH of the racing line), else
     0x80 | the direction back to the nearest point of the line, in 128ths of a turn (the
     game's 16-bit heading >> 9)."""
-    segs = [(line[i - 1][:2], line[i][:2]) for i in range(len(line))]
+    # the racing line, and any branches the course has besides it (BRANCHES: (half width,
+    # [(x, z), ...]) each), each segment with the half width it keeps open
+    segs = [(line[i - 1][:2], line[i][:2], c.TRACK_HALF_WIDTH) for i in range(len(line))]
+    for hw, pts in getattr(c, "BRANCHES", ()):
+        segs += [(pts[i - 1], pts[i], hw) for i in range(1, len(pts))]
     grid = bytearray(64 * 64)
     for j in range(64):
         for i in range(64):
             px, pz = 16 * i + 8, 16 * j + 8
             best = None
-            for (ax, az), (bx, bz) in segs:
+            for (ax, az), (bx, bz), hw in segs:
                 dx, dz = bx - ax, bz - az
                 t = max(0, min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz or 1)))
                 qx, qz = ax + dx * t, az + dz * t
-                d = math.hypot(px - qx, pz - qz)
+                d = math.hypot(px - qx, pz - qz) - hw      # how far outside this segment's track
                 if best is None or d < best[0]:
                     best = (d, qx, qz)
             d, qx, qz = best
-            if d > c.TRACK_HALF_WIDTH:
+            if d > 0:
                 h = math.atan2(qx - px, qz - pz) / (2 * math.pi) * 128
                 grid[j * 64 + i] = 0x80 | (int(round(h)) & 127)
     return grid

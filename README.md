@@ -20,15 +20,16 @@ There are two patches (list in [FIXES.md](FIXES.md)):
   Donkey Kong included), and makes all three Stories playable (K. Rool's Gold with its
   illustrated story, which never ran in this build). Only bug fixes and content the build
   already has.
-- **The updates patch (`dkp2001_updates.ips`), the fixed game plus updates.** Everything above,
-  plus new design that isn't in the build: Dog Fights (and K. Rool's Gold's dogfight) get
-  opponents that hunt you, weapons, three lives each and an ending; and more (FIXES.md). It
-  isn't published here, because it carries Rare's course data (their races with the pylons
-  taken out) and moved data: build it yourself with `make patch` (see [Building](#building)),
-  which leaves it in `build_updated/`.
+- **`patches/dkp2001_updates.ips`, the fixed game plus updates.** Everything above, plus new
+  design that isn't in the build: Dog Fights (and K. Rool's Gold's dogfight) get opponents that
+  hunt you, weapons, three lives each and an ending; Rusty, a seventh racer; races with hidden
+  checkpoints and invisible walls instead of pylons; cups, race times, Clock Race best times,
+  new music and more (FIXES.md).
 
-The fixes patch contains only the bytes it changes (no unchanged byte of the original) and
-applies to the original ROM, so you need your own copy of the 2001 ELF:
+Each patch contains only the bytes it changes (no unchanged byte of the original) and none of
+the game's data: where the updates need Rare's data (their races, their tables with Rusty
+added), the game builds it in RAM at boot from your ROM. Each applies to the original ROM on
+its own, so you need your own copy of the 2001 ELF:
 
 1. Make a ROM from the ELF (Python 3, nothing else needed):
 
@@ -44,8 +45,11 @@ applies to the original ROM, so you need your own copy of the 2001 ELF:
    python3 tools/make_ips.py apply dkp2001.gba patches/dkp2001_fixes.ips dkp2001_fixed.gba
    ```
 
-   The result's sha1 is in `patches/dkp2001_fixed.sha1`; a ROM built with `make updated` (or
-   patched with the updates patch you built) should match `patches/dkp2001_updated.sha1`.
+   ```bash
+   python3 tools/make_ips.py apply dkp2001.gba patches/dkp2001_updates.ips dkp2001_updated.gba
+   ```
+
+   The results' sha1s are in `patches/dkp2001_fixed.sha1` and `patches/dkp2001_updated.sha1`.
 
 ## What the ELF gives us
 
@@ -413,8 +417,9 @@ permission or credit needed.
 
 That covers only what is here. *Diddy Kong Pilot*, its code, data, graphics, sound, text and
 names are Rare's and Nintendo's, and this repository contains none of them: the disassembly,
-assets and ROM are made on your machine from your own copy of the game, and the updates patch
-(which would carry their data) is built locally and isn't published. CC0 grants no rights in
+assets and ROM are made on your machine from your own copy of the game, and the patches hold
+only our bytes (the updates build makes what it needs of Rare's data in RAM, from the player's
+own ROM; its tables refer to Rare's data by address). CC0 grants no rights in
 their work. Names of the game's functions, files and characters appear in our tools and notes
 only to refer to them. As CC0 itself says, no trademark or patent rights are waived or
 licensed.

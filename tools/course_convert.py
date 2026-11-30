@@ -101,6 +101,7 @@ def convert(desc, check=False):
     c.TRACK_HALF_WIDTH = d.TRACK_HALF_WIDTH
     c.BOUNDS = getattr(d, "BOUNDS", (24, 24, 1000, 1000))
     c.ROUTE_OFFSETS = (0,)
+    c.BRANCHES = getattr(d, "BRANCHES", ())
     c.SPACING = 100
     # checkpoints at the route point nearest each of Rare's pylons, in their order
     wps = []
@@ -122,6 +123,21 @@ def convert(desc, check=False):
                 (x0, z0), (x1, z1) = pts[i], pts[(i + 1) % len(pts)]
                 for k in range(8):
                     dense.append((i, x0 + (x1 - x0) * k / 8, z0 + (z1 - z0) * k / 8))
+            out.append(dense)
+        # a lap that takes a branch is a racer's path too: the racing line up to where the
+        # branch leaves it, the branch (each point counted at the line's nearest point, for
+        # the checkpoints' windows), then the line from where it rejoins
+        for hw, pts in c.BRANCHES:
+            near = lambda x, z: min(range(len(line)), key=lambda q: math.dist((x, z), line[q][:2]))
+            a, b = near(*pts[0]), near(*pts[-1])
+            main = [p_ for p_ in out[0] if p_[0] < a or p_[0] >= b]
+            dense = [p_ for p_ in main if p_[0] < a]
+            for k in range(len(pts) - 1):
+                (x0, z0), (x1, z1) = pts[k], pts[k + 1]
+                for s_ in range(8):
+                    x, z = x0 + (x1 - x0) * s_ / 8, z0 + (z1 - z0) * s_ / 8
+                    dense.append((near(x, z), x, z))
+            dense += [p_ for p_ in main if p_[0] >= b]
             out.append(dense)
         return out
     racer = paths()
