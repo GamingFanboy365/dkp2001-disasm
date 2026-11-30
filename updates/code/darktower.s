@@ -8,7 +8,7 @@
 @ it (type 24) by shooting them, while four turrets (21) fire gloom orbs at her (a shot
 @ stuns a turret for a while) and four dark sockets (22) now and then snuff the nearest
 @ lamp she has lit. With all eight lit, the four cables round the core (26) fizzle out, the
-@ core (25) opens and Baron Blackout flies out of it in the Snuffer (type 20): sixteen hits
+@ core (25) opens and Baron Blackout flies out of it in the Snuffer (type 20): twenty hits
 @ bring him down and the task is won (FINISH). Three hits on Dixie and it's lost (RETIRE):
 @ the lives are the dogfight's (updates/code/dogfight.s), shown by the strike counter. Her
 @ plane always has the cannon. The computer planes take no part: they're hidden.
@@ -28,6 +28,7 @@ dt_state:	.space	24
 	.balign 4
 
 	.equ	DARK_TOWER_LEVEL, 12
+	.equ	TYPE_CANNON, 9			@ a cannon salvo (act_weapon_cannon)
 	.equ	TYPE_ORB, 19
 	.equ	TYPE_BOSS, 20
 	.equ	TYPE_LAMP, 24
@@ -39,14 +40,16 @@ dt_state:	.space	24
 	.equ	SPR_ORB, 133
 	.equ	SPR_BARON, 134
 	.equ	DT_LAMPS, 8
-	.equ	DT_BOSS_HP, 16
+	.equ	DT_SOCKET_PERIOD, 2880		@ each socket snuffs every 48 s (one of the four every 12 s)
+	.equ	DT_BOSS_HP, 20
+	.equ	DT_BOSS_SHUDDER, 24		@ frames after a hit when shots pass through him
 	.equ	DT_CX, 512			@ the core, in whole units
 	.equ	DT_CZ, 512
 	.equ	DT_RADIUS, 330			@ the Baron's circle
-	.equ	ORB_SPEED, 0x400		@ units per frame, 8.8
+	.equ	ORB_SPEED, 0x380		@ units per frame, 8.8
 	.equ	ORB_LIFE, 110
 	.equ	ORB_HIT2, 20 * 20		@ squared distance at which an orb hits Dixie
-	.equ	TURRET_RANGE2, 400 * 400
+	.equ	TURRET_RANGE2, 360 * 360
 	.equ	TUNE_BARON, 16			@ updates/music/baron.py
 	.equ	SFX_FRAZZLE, 52
 	.equ	SFX_SHOOT2, 45
@@ -269,14 +272,13 @@ dt_init_socket:
 	movs	r2, #128
 	lsls	r2, r2, #1
 	bl	dt_setup
-	ldr	r0, [r4, #O_X]			@ corner: x > 512 adds 240 frames, z > 512 adds 480
-	lsrs	r0, r0, #17
-	movs	r1, #240
+	ldr	r0, [r4, #O_X]			@ the corners take turns: x > 512 adds 12 s,
+	lsrs	r0, r0, #17			@ z > 512 adds 24 s (one snuff every 12 s in all)
+	ldr	r1, =720
 	muls	r0, r1
 	ldr	r1, [r4, #O_Z]
 	lsrs	r1, r1, #17
-	movs	r2, #240
-	lsls	r2, r2, #1
+	ldr	r2, =1440
 	muls	r1, r2
 	adds	r0, r0, r1
 	ldr	r1, =900
@@ -307,7 +309,7 @@ dt_act_socket:
 	movs	r5, #1				@ swelling: about to snuff
 	cmp	r0, #0
 	bgt	9f
-	ldr	r0, =900
+	ldr	r0, =DT_SOCKET_PERIOD
 	str	r0, [r4, #O_A]
 	ldr	r6, =objectv			@ the nearest lit lamp
 	movs	r7, #0				@ r7 = it
@@ -387,8 +389,8 @@ dt_act_turret:
 	beq	9f
 	ldr	r0, =dt_state
 	ldr	r0, [r0, #DT_PHASE]
-	cmp	r0, #3
-	bhs	9f				@ quiet once the Baron is down
+	cmp	r0, #1
+	bhs	9f				@ quiet once the core opens: the fight is the Baron's
 	ldr	r0, [r4, #O_B]
 	cmp	r0, #0
 	beq	1f
@@ -424,13 +426,8 @@ dt_act_turret:
 	movs	r2, #0
 	movs	r3, #0
 	bl	dt_fire
-	ldr	r0, =dt_state
-	ldr	r0, [r0, #DT_PHASE]
-	movs	r1, #220			@ every 3.7 s, slower while the Baron fights
-	cmp	r0, #2
-	bne	3f
-	movs	r1, #255
-3:	str	r1, [r4, #O_A]
+	ldr	r1, =260			@ every 4.3 s
+	str	r1, [r4, #O_A]
 9:	adds	r0, r4, #0
 	adds	r1, r5, #0
 	bl	dt_frame
@@ -519,12 +516,24 @@ dt_act_core:
 	adds	r0, #MON_PLACE
 	movs	r1, #1
 	strb	r1, [r0, #0]
-	ldr	r0, =players			@ Dixie's cannon (weapon 2), never empty
-	ldr	r0, [r0, #0]
-	adds	r0, #134
-	ldrh	r1, [r0, #6]
-	cmp	r1, #0
+	ldr	r0, =players			@ Dixie's cannon (weapon 2), reloaded as soon as
+	ldr	r0, [r0, #0]			@ her last salvo is over (a cannon object fires its
+	adds	r0, #134			@ ten shots, then frees itself; reloading sooner
+	ldrh	r1, [r0, #6]			@ would pile up salvos that, with the particles all
+	cmp	r1, #0				@ in use, never finish: the objects run out)
 	bne	1f
+	ldr	r2, =objectv
+	movs	r3, #0
+2:	ldrh	r1, [r2, #O_FLAGS]
+	cmp	r1, #0
+	beq	3f
+	ldrh	r1, [r2, #O_TYPE]
+	cmp	r1, #TYPE_CANNON
+	beq	1f				@ a salvo still firing: not yet
+3:	adds	r2, #OBJECT_SIZE
+	adds	r3, #1
+	cmp	r3, #OBJECTS
+	blo	2b
 	movs	r1, #2
 	strh	r1, [r0, #0]
 	movs	r1, #1
@@ -562,6 +571,15 @@ dt_core_lamps:					@ count the lit lamps
 	blo	dt_core_out
 	movs	r0, #1				@ all lit: the core opens
 	str	r0, [r7, #DT_PHASE]
+	ldr	r0, =monitor			@ and the light gives Dixie a life back
+	ldr	r0, [r0, #0]
+	adds	r0, #MON_HITS
+	ldrb	r1, [r0, #0]
+	cmp	r1, #0
+	beq	1f
+	subs	r1, #1
+	strb	r1, [r0, #0]
+1:
 	movs	r0, #0
 	str	r0, [r7, #DT_TIMER]
 	movs	r0, #SFX_LOCK_CLUNK
@@ -618,7 +636,7 @@ dt_core_out:
 	.ifdef DT_AUTOPILOT
 @ Test builds only (make ... EXTRA_DEFSYM=DT_AUTOPILOT; never in the patches): steers the
 @ player's plane as a player would, to judge the task's difficulty. It turns toward the
-@ nearest dark lamp, or toward where the Baron will be when a shot reaches him, at most
+@ nearest dark lamp at least 140 units away, or toward where the Baron will be when a shot reaches him, at most
 @ DT_BOT_TURN a frame (the plane turns about 150 with the stick held, 180 with a shoulder
 @ button too); the test script holds A and presses B. It doesn't dodge.
 	.equ	DT_BOT_TURN, 170
@@ -654,6 +672,9 @@ dt_autopilot:
 	adds	r0, r4, #0
 	adds	r1, r6, #0
 	bl	dt_dist2
+	ldr	r1, =140 * 140			@ too close to line up (inside the turning circle):
+	cmp	r0, r1				@ fly on and come round to it, as a player would
+	blo	2f
 	ldr	r1, [sp, #4]
 	cmp	r0, r1
 	bhs	2f
@@ -673,14 +694,18 @@ dt_autopilot:
 5:	ldr	r7, [r0, #DT_BOSS]		@ the Baron, led by a shot's flight (distance / 16)
 	cmp	r7, #0
 	beq	9f
-	adds	r0, r4, #0
-	adds	r1, r7, #0
-	bl	dt_dist2
-	ldr	r3, =__ptr_ram_sqrt
-	ldr	r3, [r3, #0]
-	lsls	r0, r0, #8			@ (sqrt of a 24.8 value: the distance in 4.4? keep it rough)
-	bl	dt_bx_r3
-	lsrs	r5, r0, #8			@ r5 = frames of lead (rough)
+	ldr	r0, [r7, #O_X]			@ r5 = frames of lead: (|dx| + |dz|) / 16
+	ldr	r1, [r4, #O_X]
+	subs	r0, r0, r1
+	bpl	1f
+	negs	r0, r0
+1:	ldr	r1, [r7, #O_Z]
+	ldr	r2, [r4, #O_Z]
+	subs	r1, r1, r2
+	bpl	2f
+	negs	r1, r1
+2:	adds	r0, r0, r1
+	lsrs	r5, r0, #12
 	cmp	r5, #40
 	bls	3f
 	movs	r5, #40
@@ -899,11 +924,14 @@ dt_boss_flying:
 	bl	dt_fighting
 	cmp	r0, #0
 	beq	dt_boss_out
+	ldr	r0, [r4, #O_D]			@ still shuddering from a hit: shots pass through
+	cmp	r0, #0
+	bne	3f
 	adds	r0, r4, #0			@ hit?
 	bl	dt_shot
 	cmp	r0, #0
 	beq	3f
-	movs	r0, #16
+	movs	r0, #DT_BOSS_SHUDDER
 	str	r0, [r4, #O_D]
 	ldr	r0, [r7, #DT_HP]
 	subs	r0, #1
@@ -920,28 +948,52 @@ dt_boss_flying:
 	bl	dt_sound
 3:	ldr	r0, [r4, #O_C]			@ a volley of three orbs
 	subs	r0, #1
-	str	r0, [r4, #O_C]
+	bgt	2f
+	movs	r0, #0				@ ready: fires when she's in front of the Snuffer's
+2:	str	r0, [r4, #O_C]			@ mouth (within 45 degrees of his heading), so
+	bgt	dt_boss_out			@ behind him is the place to be
+	ldr	r1, =players
+	ldr	r1, [r1, #0]
+	ldr	r0, [r1, #O_X]
+	ldr	r2, [r4, #O_X]
+	subs	r0, r0, r2
+	asrs	r0, r0, #8
+	ldr	r1, [r1, #O_Z]
+	ldr	r2, [r4, #O_Z]
+	subs	r1, r1, r2
+	asrs	r1, r1, #8
+	ldr	r3, =__ptr_ram_atan2
+	ldr	r3, [r3, #0]
+	bl	dt_bx_r3
+	ldr	r1, [r4, #O_HEADING]
+	subs	r0, r0, r1
+	lsls	r0, r0, #16
+	asrs	r0, r0, #16
+	bpl	2f
+	negs	r0, r0
+2:	ldr	r1, =0x2000
+	cmp	r0, r1
 	bgt	dt_boss_out
 	ldr	r0, [r7, #DT_HP]
-	movs	r1, #115
-	cmp	r0, #6
+	movs	r1, #150			@ a volley every 2.5 s
+	cmp	r0, #7
 	bhi	4f
-	movs	r1, #85				@ faster when he's nearly done
+	movs	r1, #100			@ faster when he's nearly done
 4:	str	r1, [r4, #O_C]
 	adds	r0, r4, #0
-	movs	r1, #0
-	ldr	r2, =-0x700
-	movs	r3, #12				@ he leads his shots
+	movs	r1, #0				@ a fan: the middle orb at her, the outer two wide
+	ldr	r2, =-0xc00			@ (they catch her only if she turns into them)
+	movs	r3, #0
 	bl	dt_fire
 	adds	r0, r4, #0
 	movs	r1, #0
 	movs	r2, #0
-	movs	r3, #12
+	movs	r3, #0
 	bl	dt_fire
 	adds	r0, r4, #0
 	movs	r1, #0
-	ldr	r2, =0x700
-	movs	r3, #12
+	ldr	r2, =0xc00
+	movs	r3, #0
 	bl	dt_fire
 	b	dt_boss_out
 dt_boss_falling:				@ spinning down in smoke, then gone
