@@ -23,7 +23,10 @@ save_magic:
 	.balign 2
 
 	.equ	SRAM, 0x0e000000		@ 8-bit bus: bytes only
-	.equ	S_BASE, 0x200			@ ours from here (the boot code writes 0x55 at 0, 0xaa at 0x100)
+	.equ	S_BASE, 0x1000			@ ours from here, clear of the tilt sensor's addresses (below)
+	.equ	OLD_BASE, 0x200			@ where the table was before: saves there are moved up
+@ sys_read_tilt reads the tilt sensor at 0x0e008000 every frame: it writes 0x55 to +0x0000 and
+@ 0xaa to +0x0100 and reads +0x0200 to +0x0500, which the 32 KB of SRAM mirrors onto 0x0000-0x0500.
 	.equ	S_RECS, 16			@ the table: by game level (1-41)
 	.equ	REC_SIZE, 40			@ 5 x {time (3 bytes, frames), initials (3), racer, 0}
 	.equ	S_END, S_RECS + 42 * REC_SIZE
@@ -66,15 +69,61 @@ save_magic:
 
 @ ---------------------------------------------------------------- the save
 @ Makes sure the save holds our table; a blank or foreign one is cleared (every time
-@ empty). Keeps r4-r7.
+@ empty). A table at the old place (OLD_BASE, before the tilt sensor's addresses were
+@ known) is copied up, records first and the signature last, so a copy cut short starts
+@ again; then the old place is blanked, so the sensor's addresses read like empty SRAM.
+@ Keeps r4-r7.
 best_check:
-	push	{r4, lr}
+	push	{r4, r5, lr}
 	ldr	r0, =0x04000204			@ WAITCNT: SRAM at 8 cycles, as cartridges want
 	ldrh	r1, [r0, #0]
 	movs	r2, #3
 	orrs	r1, r2
 	strh	r1, [r0, #0]
 	ldr	r0, =SRAM + S_BASE
+	bl	magic_at
+	cmp	r0, #0
+	bne	9f				@ ours, in place
+	ldr	r4, =SRAM + S_BASE
+	ldr	r5, =SRAM + OLD_BASE
+	adds	r0, r5, #0
+	bl	magic_at
+	movs	r2, #S_RECS
+	ldr	r3, =S_END
+	cmp	r0, #0
+	beq	5f
+3:	ldrb	r0, [r5, r2]			@ an old save: its records, moved up
+	strb	r0, [r4, r2]
+	adds	r2, #1
+	cmp	r2, r3
+	blt	3b
+	b	6f
+5:	movs	r0, #0xff			@ blank or foreign: every time empty
+4:	strb	r0, [r4, r2]
+	adds	r2, #1
+	cmp	r2, r3
+	blt	4b
+6:	ldr	r1, =save_magic			@ then the signature
+	movs	r2, #0
+7:	ldrb	r0, [r1, r2]
+	strb	r0, [r4, r2]
+	adds	r2, #1
+	cmp	r2, #4
+	blt	7b
+	movs	r2, #0				@ and the old place blanked
+	movs	r0, #0xff
+8:	strb	r0, [r5, r2]
+	adds	r2, #1
+	cmp	r2, r3
+	blt	8b
+9:	pop	{r4, r5}
+	pop	{r0}
+	bx	r0
+	.ltorg
+
+@ r0 = an address in SRAM -> r0 = 1 if our signature is there, else 0. Keeps r4-r7.
+magic_at:
+	push	{r4}
 	ldr	r1, =save_magic
 	movs	r2, #0
 1:	ldrb	r3, [r0, r2]
@@ -84,23 +133,12 @@ best_check:
 	adds	r2, #1
 	cmp	r2, #4
 	blt	1b
-	b	9f
-2:	movs	r2, #S_RECS
-	ldr	r3, =S_END
-	movs	r4, #0xff
-3:	strb	r4, [r0, r2]
-	adds	r2, #1
-	cmp	r2, r3
-	blt	3b
-	movs	r2, #0
-4:	ldrb	r3, [r1, r2]
-	strb	r3, [r0, r2]
-	adds	r2, #1
-	cmp	r2, #4
-	blt	4b
-9:	pop	{r4}
-	pop	{r0}
-	bx	r0
+	movs	r0, #1
+	pop	{r4}
+	bx	lr
+2:	movs	r0, #0
+	pop	{r4}
+	bx	lr
 	.ltorg
 
 @ r0 = level -> r0 = its records in the save.

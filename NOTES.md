@@ -181,7 +181,8 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   turns the same way as RIGHT on the pad), the y axis climbs and dives (level: height 43;
   -80: down to about 4; +80: up to about 69), Select re-centres mid-race, and the D-pad no
   longer steers. No emulator faults. The sensor shares 0x0E00xxxx with save RAM, so a cartridge
-  with SRAM reads its save data as tilt: see FIXES.md, Known bugs.
+  with SRAM reads its save data at 0x200-0x500 as tilt; the updates patch's best-times table
+  sits at 0x1000 for that reason (FIXES.md, `best-times`).
 - **Sound ids** used in code or tables (47 of 105): `player_voice_fx[6][16]` (per character:
   power-up, three happy, hit, two random hits, then zero fill); the character select's
   `sel_char_sounds` (on picking) and `sel_char_sounds2` (on moving), in the old slot order Cranky,

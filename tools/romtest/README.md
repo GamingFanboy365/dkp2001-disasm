@@ -21,6 +21,8 @@ romtest ROM FRAMES EVERY [--ppm PREFIX] [FRAME:KEY[:HOLD] ...]
   (signed) away from its resting reading 0x3A0. The sensor shares the save-RAM address range, so
   with `TILT` the cartridge has no save RAM. Example: choose TILT MOTION in Options, then
   `TILT="1:0:0,4700:-80:0"` leans the console from frame 4700 (see `wiki/Options.md`).
+- `SAV_IN=file` loads that save file before the game starts (the file itself isn't written to);
+  with `RAM_SRAM` the save RAM after the run is in the `RAM_OUT` dump.
 - Up to 4096 key presses can be given.
 - The last line, `stores-to-rom N`, counts writes the game made to ROM addresses.
 

@@ -19,6 +19,7 @@
  * accelerometer, as on Nintendo's tilt cartridge) and, from each FRAME on, reads
  * DX, DY (signed) away from mGBA's resting value 0x3A0 on each axis. The sensor
  * shares the save-RAM address range, so the cartridge gets no save RAM.
+ * SAV_IN=path loads that save file first (temporarily: the file isn't written).
  * Build: see tools/romtest/README.md.
  */
 #include <mgba/flags.h>
@@ -169,6 +170,10 @@ int main(int argc, char** argv) {
 		memcpy(ov.id, "RARE", 4);
 		core->setOverride(core, &ov);
 		core->setPeripheral(core, mPERIPH_ROTATION, &tilt_source);
+	}
+	if (getenv("SAV_IN") && !mCoreLoadSaveFile(core, getenv("SAV_IN"), true)) {
+		fprintf(stderr, "cannot load save %s\n", getenv("SAV_IN"));
+		return 1;
 	}
 	core->reset(core);
 
