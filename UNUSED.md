@@ -23,8 +23,14 @@ Sizes are ROM bytes. Asset names are the developers' own (see `maps/assets.txt`)
   `three_castle_tune_008`, listed in `tune_list`. Only the menu theme (`three_menu_tune_004`) is
   ever started; `game_init` stops it and the races are silent. *Never ran.* The fix patch plays
   them (see FIXES.md).
-- **Final-lap speed-up.** `act_hud.c` speeds the music up by 14% when the final-lap banner shows,
+- **Final-lap speed-up.** `act_hud.c` speeds the music up by 14% when the final lap starts (as the HUD changes its lap flag),
   which can't be heard while nothing is playing.
+- **58 of the 105 sound effects are never played.** No code or sound table names them: the
+  announcer's `SFX_GET_READY` and `SFX_GO` (the HUD shows the graphics, silently), every farm, egg,
+  bunny, ghostie and happy-soul sound (although those objects have code), pumpkin, bone,
+  tree-laugh, mushroom and light-switch sounds, and eleven voice clips. `SFX_KROOL_FURIOUS2` and
+  `SFX_SHOOT2` are played only by the unreferenced logo code. *Unreferenced.* The full list is in
+  `wiki/Sound_effects.md`.
 
 ## Intro, logos and Japanese warning
 
@@ -38,6 +44,8 @@ in:
 
 The fix patches boot through the logos and intro to the title, and move the debug menu to L+R.
 `logo_process` loads `introanim4`'s palette but never draws its frames.
+The title screen's `plot_e3_stuff` (fe_title.s) sets up an **E3 logo** sprite (`e3`) and then
+the Rare logo, but calls `sprite_plot` only for the Rare logo, so the E3 logo is never drawn.
 
 ## The old assembly front-end
 
@@ -109,11 +117,11 @@ The game has two front-ends:
 - **Placeholder ground.** 18 courses have no real course: their ground is a plain fill stamped
   with the course's slot in the menus (e.g. Lava Race 2 "R3-2", Flawed Genie'us "S3-4"; all four
   Desert courses but Wasteland Wipe Out). Every code matches the slot. See `COURSES.md`.
-- **No computer-player routes.** Beach 03, Farm 03 (the course loaded by the debug menu's "Farm 02"
-  slot) and Haunted 01 have AI networks with zero routes. 29 other courses have only a stub
+- **No computer-player routes.** Beach 03, Farm 03 and Haunted 01 have AI networks with zero
+  routes. 29 other courses have only a stub
   network with one three-point route.
-- **Six start positions.** The course in the "Farm 02" slot has six start positions for four
-  racers. The original hangs on it; fixed in the patch.
+- **Six start positions.** Farm 03 (Farm Feud, the debug menu's "Farm 03") has six start
+  positions for four racers. The original hangs on it; fixed in the patch.
 - **Course maps.** The race HUD's course map comes from a switch in `init_hud_map`. Lava 01, Lake
   01 and Haunted 02 have finished maps in the sprite table (each matching its course) but no
   case, so they showed none; Snow 01's sprite-table slot pointed at Snow 00's map although its own
@@ -131,6 +139,27 @@ The game has two front-ends:
   - **The pumpkin and the skull** (sprites 26 and 27, `__spr_pumpkin`, `__spr_skull`): no
     object type's `tab_types` entry names them and no code passes them to `obj_setup_sprite`.
     Whisper Woods' five ghosts (type 85) always use sprite 25, the ghost.
+
+## Menus, HUD and items
+
+- **Japanese course names.** `select_strings` holds two sets of names, chosen by
+  `current_language`, which comes from `language`: a constant 0 in ROM. The second set has
+  Japanese names for Bounty Beach, Magma Mainland, Frosty Lake, Chicken Chase and Whisper Woods
+  (English for the rest), drawn in the menus' Japanese font. Never shown.
+- **Award coins.** The course menus always show `handcoin`; `qmarkcoin`, `coingold`,
+  `coinsilver`, `coinbronze`, `coinscroll4` and `coinscroll5` are in the coin table but
+  `state_level_get_award` is a stub.
+- **Whisper Woods' menu picture** (`small_haunted`) is in the picture table for level 30, but no
+  menu lists the course.
+- **Lap banners.** `lap2`, `finallap` and `1st` are in `tab_sprites`, but on a new lap the HUD
+  switches its lap flag (`hud_flaga` / `hud_flagb`) instead.
+- **Clasp Grasp.** Item 10 makes the same object as item 9 (grip grab, type 12). The clasp-grasp
+  object (type 13, `weapon_clasp_grasp`) has stub functions and nothing creates it.
+- **Items 11 to 14 do nothing** when used. 13 and 14 (from the special item balloons) show the
+  pilot's own item icon, which doesn't match the pilot (see `wiki/Items.md`).
+- **Object types that no course places**, although they have code: keep mine (18), turbo pad
+  (31), bouncing bomb (44), the beach hut (47, above) and the bonus item (51). The mine, the bomb
+  and the bonus item do nothing to a plane that touches them.
 
 ## Unused game code
 

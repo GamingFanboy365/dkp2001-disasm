@@ -9,6 +9,9 @@ ELF, and only our tools, our edits to the generated sources (`edits/`), our fixe
 content are here. All of that is dedicated to the public domain under CC0 (see
 [Licence](#licence)).
 
+For the game itself (its characters, courses, modes, items, music and leftovers), see the wiki
+in [`wiki/`](wiki/Home.md), written from the build's own code and data.
+
 ## Patching your game
 
 There are two patches (list in [FIXES.md](FIXES.md)):
@@ -203,6 +206,7 @@ UNUSED.md          everything in the build that normal play can't reach
 COURSES.md         the 41 courses: finished, arenas, and the 18 placeholders with their slot codes
 NOTES.md           working notes: engine facts, decisions, the plan
 FIXES.md           bug fixes in the patch
+wiki/              articles on the build's own content (start at wiki/Home.md)
 ```
 
 ## Status: complete
@@ -367,7 +371,7 @@ Found by playing every track and the front-end in mGBA with `tools/romtest` repo
 emulator-detected faults (illegal instructions, unmapped memory), plus reading the code. Fixed in
 the patch (see [FIXES.md](FIXES.md)):
 
-- **Farm 02 hangs on a black screen.** Its course has six start positions for four racers, and
+- **Farm 03 (Farm Feud) hangs on a black screen.** Its course has six start positions for four racers, and
   the "idx < 4" assert traps.
 - **Failed asserts hang the game** (223 sites). They print through AGBPrint on corrupted stdio
   state, then execute the undefined instruction `0xEFFF`.

@@ -1,0 +1,48 @@
+# Course objects
+
+Every course is a ground map plus a list of **objects**, each with a type, a position and a few bytes of settings. These are the object types the build places or has code for. Types with no code at all are listed at the end.
+
+## Race objects
+
+| Object | What it does |
+|---|---|
+| **Start position** | Where a racer starts. The plane actually begins well behind it and flies in during the countdown, reaching it at GO. |
+| **Start hoop** | The start/finish line. A lap counts when a plane crosses it in the right direction, close enough to the hoop. |
+| **Pylon** | Must be passed in order, on its correct side. Passing on the wrong side, or not at all before the next lap, is a strike; a third strike retires the racer. |
+| **Banana** | Collected for the banana count. |
+| **Item balloon** | Gives an item ([Items](Items.md)); comes back about 1.4 s later. |
+| **Booster** | A speed boost for a plane heading roughly the way it points (within about 56 degrees). |
+| **Ground boost** | The same, but only for a plane flying low. |
+| **Direction-arrow trigger** | An invisible marker that shows a turn arrow on the player's HUD. |
+| **Scenery** | Palm trees, fir trees, snowy trees, farm trees, dead trees, swamp trees and stone pillars; most are solid. |
+| **Lava flame** | Only on [Magma Mainland](Magma_Mainland.md) (seven of them). Flying into one throws the plane upward and cuts its speed. If that would leave the speed below zero, the code means to stop the plane, but it zeroes the flame's own speed field instead. |
+| **Tide** | Animates a course's water. |
+
+## Story and battle objects
+
+| Object | Where | Code |
+|---|---|---|
+| Beach gun | [Beach Barricade](Beach_Barricade.md) | minimal |
+| Chickens, rabbits, jumping vegetables | [Chicken Chase](Chicken_Chase.md) | yes |
+| Egg generators, nests, eggs, egg monitor, egg counter | [Hatch Match](Hatch_Match.md) | yes |
+| Ghosts | [Whisper Woods](Whisper_Woods.md) | basic |
+| Happy-soul generators, happy souls, soul eater, magic well, soul counter | [Hair Raising Rescue](Hair_Raising_Rescue.md), [Ghost Grasp 2](Ghost_Grasp_2.md) | yes |
+| Grub holes, crow points, the royal bird | [Grub Grab](Grub_Grab.md) | stubs |
+| Frog points, swamp gun, lily pad | [Swamp Swoop](Swamp_Swoop.md) | stubs |
+| Target beasts | [Swamp Showdown](Swamp_Showdown.md) | stubs |
+
+## Objects with code that no course places
+
+- **Beach hut**: shows a hut on the beach courses, a wigwam on levels 16–17 and an **igloo** on the snow courses' levels 8–9.
+- **Turbo pad**: a speed boost on touch, whichever way the plane is heading.
+- **Keep mine**: steps through three states on a countdown, but does nothing when a plane touches it.
+- **Bouncing bomb**: falls, bounces lower each time and disappears once it settles; it too ignores planes.
+- **Bonus item**: animates and disappears after a while. Anything that flies into it makes it vanish (with a sound if it is the player), and it gives nothing.
+- **Beacon**: its source file (`act_beacon.c`) survives, but its three functions only check their arguments, and nothing in the build refers to them.
+
+## Objects without code
+
+Dark Tower's six types (21–26), and types 6, 14, 16, 17, 34, 36, 46, 48, 59, 65 and 97 on other courses, are placed but have no code in the build, so the game doesn't create them.
+
+---
+*Categories: Gameplay* · [Home](Home.md)

@@ -9,7 +9,7 @@ base 555e522d8b9fbf68d2fe9b45549c1da42c81398f
 +	.endif
 @@ 27 0 -
 +	.ifdef FIXES
-+	@ FIX "farm-start-slots": the Farm 02 slot's level has six start positions
++	@ FIX "farm-start-slots": Farm 03's level (Farm Feud) has six start positions
 +	@ (slots 0-5) but there are only four racers, so slot 4 failed the
 +	@ "idx < 4" assert and the race hung on a black screen. Skip the extra
 +	@ start positions (just free the object, as the function does at the end).

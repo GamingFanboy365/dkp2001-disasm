@@ -123,6 +123,69 @@ HUD course maps, 121 GO, 122 GET READY, 123 FINISH, 124 RETIRE.
 `krool_text_page_N` text in the small font's encoding (`tools/story_text.py`). Only K. Rool's
 Gold has story data.
 
+## Front-end, HUD and sound tables
+
+These are verified against the code and data. The wiki (`wiki/`) describes them for readers.
+
+- **Debug menu** (`menu.c`): rows `menu_entries` Level / Player / Blend. Level is
+  `level_entries` (40 names), mapped through `level_index`: Haunted 00-03 are levels 30-33, before
+  Jungle 34-37 and Swamp 26-29, and level 25 (Farm Attract) has no entry. Player is `CHAR_SELECTED`
+  0-5, shown as a digit. Blend steps `sys_flags` bits 4-5 (`+= 16, & 63`), whose values are named
+  by `blend_entries` Off/Alpha/Up/Down; the race code uses those bits too. A/B step the value
+  (wrapping), Up/Down pick the row, START calls `game_init`.
+- **Difficulty labels** (`difficulty_strings`): NOVICE, PRO PILOT, VETERAN, ACE, MASTER, picked by
+  the entry's position in the list for modes 0, 2 and 3; Clock Race (mode 4) always prints NOVICE.
+  Headings (`mode_strings`): SELECT WORLD / STORY / DOGFIGHT / BATTLE.
+- **Menu pictures** (`D_084d7920`, by level): 1 crab_beach, 2 fishbeach, 3 beach_barricade,
+  5 magma_mainland, 8 snowballsnapshot (Frosty Lake), 9 dawn_duel, 12 krools_darktower,
+  16 peaceful_passage, 17 focal_feud, 20 chickenrun, 21 hatch_match, 30 small_haunted (Whisper
+  Woods, which no menu lists, so never shown), 31 hair_raising_rescue, 34 grubgrab,
+  35 jungle_dogfight, 38 fly_like_the_wind, 39 wasteland_wipeout; everything else not_used.
+- **Award coins** (`D_084d7af0`): qmark, gold, silver, bronze, scroll4, scroll5, hand. Only hand is
+  shown: `state_level_get_award` is a stub.
+- **Course names in two languages.** `select_strings` is `char*[2][50]`, indexed by
+  `current_language`, which `menu_main` sets from `language`, a ROM constant 0. The second set has
+  Japanese names, in the menus' Japanese font (`menu_bright_text_japanese`), for five levels only:
+  1 ?くわくビーチ (character 0x2e is blank in the font), 5 マグマだいち, 8 ひえびえレイク,
+  20 チキンチェイス, 30 ささやきのもり. The rest repeat the English names.
+- **HUD course maps** (`init_hud_map` cases): levels 1, 2, 3, 5, 8, 9 (Snow 00's map), 12 (a
+  blank), 16, 20, 21, 30, 31.
+- **Title screen:** `plot_e3_stuff` (fe_title.s) sets up `e3_frames` and then `rare_frames`, but
+  calls `sprite_plot` only once, for the Rare logo, so the E3 logo is never drawn.
+  `animate_diddy_plane` cycles `diddytitle0`-`2`. The Options screen (`title_control.s`) loads
+  `tournament_background` (a beach with a START banner); so does the unused `title_levsel.s`.
+- **Lap display:** on a new lap `act_hud_status` sets the HUD flag sprite (22 `hud_flaga`, 23
+  `hud_flagb`) and plays LAP2 / FINAL_LAP; on the final lap it also scales the tempo by 14/16. The
+  `lap2`, `finallap` and `1st` banner sprites in `tab_sprites` are never shown.
+- **Items:** holding B for about 75 frames rotates the three-item stack. A start boost is checked
+  for each of the four planes: A held 1-9 frames when the race starts gives `player_boost(.., 3)`,
+  10-19 frames gives boost 0. Weapons 9 and 10 both make a grip grab (type 12); type 13
+  (`weapon_clasp_grasp`) has stub functions (its act just frees it) and nothing creates it.
+  Weapons 11-14 do nothing; for 13 and 14 the HUD shows the pilot's `tab_character_weapons` icon
+  (Cranky bobl, Diddy bobl, Krunch popi, K. Rool boro, Dixie wiwe, Kong prpa, slot 6 chci).
+- **Object types with no placements** (but code): 18 keep mine (state countdown, react only
+  asserts), 31 turbo (boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
+  frees itself), 47 beach hut, 51 bonus item (animates, times out; on any touch frees itself, with
+  a sound for the player; gives nothing). `act_beacon.c` has no class at all.
+- **Lava flame** (type 64, `react_lava_flame`, only on Lava 00, seven of them): a plane touching it
+  gets +96 in +112 (upward push, added to y and decayed by 16 a frame in `plane.c`) and -80 speed
+  (+104). The clamp for negative speed writes 0 to the *flame's* +104 (`r5`), not the plane's.
+- **Tilt** (`sys_tilt.s`, ARM, in IWRAM): reads a two-axis accelerometer at 0x0E008000 (bytes
+  at +0x200/+0x300 for x, +0x400/+0x500 for y, the high bytes masked to 7 bits), then writes 0x55
+  to +0 and 0xAA to +0x100 to start the next sample. `AgbMain` reads it every frame into
+  `sys_xcnt` / `sys_ycnt`. The Options calibration stores `sys_xmid` / `sys_ymid`. In a race with
+  tilt on (`sys_flags & 8`), Select re-centres, and steering is the offset from the centre / 4
+  (`sys_flags & 0x200` reverses it). Untested: the test harness has no tilt sensor.
+- **Sound ids** used in code or tables (47 of 105): `player_voice_fx[6][16]` (per character:
+  power-up, three happy, hit, two random hits, then zero fill); the character select's
+  `sel_char_sounds` (on picking) and `sel_char_sounds2` (on moving), in the old slot order Cranky,
+  Diddy, Kong, Krash, K. Rool, Dixie; `menu_mode.c`'s two six-entry tables `D_084d7edc` /
+  `D_084d7ee8`; and constants. Never named: GET_READY, GO, all farm, egg, bunny, ghostie,
+  happy-soul, pumpkin, bone, tree and mushroom sounds, and others (58 in all; see
+  `wiki/Sound_effects.md`). KROOL_FURIOUS2 and SHOOT2 are played only by the unused logo code.
+- **Music:** seven songs share one instrument set (`vgroup0`); their first header byte is the
+  track count (8, 6, 7, 7, 5, 6, 6).
+
 ## Patch mechanics
 
 - Fixes go next to the code they replace, under `.ifdef FIXES` (updates: `.ifdef UPDATES`),
