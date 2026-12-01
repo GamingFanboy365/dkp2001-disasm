@@ -16,6 +16,11 @@ romtest ROM FRAMES EVERY [--ppm PREFIX] [FRAME:KEY[:HOLD] ...]
 - `POKE="FRAME:ADDR=VALUE,FRAME:ADDR|VALUE"` writes (`=`) or ORs (`|`) a 32-bit word into memory
   just before that frame (hex address and value). For example `POKE="250:03003398|40"` sets
   `sys_flags` bit 0x40 before a race starts, so the computer flies the player's plane.
+- `TILT="FRAME:DX:DY,..."` gives the cartridge mGBA's tilt sensor (the two-axis accelerometer at
+  0x0E008000, as on Nintendo's tilt cartridge) and, from each `FRAME` on, reports `DX`, `DY`
+  (signed) away from its resting reading 0x3A0. The sensor shares the save-RAM address range, so
+  with `TILT` the cartridge has no save RAM. Example: choose TILT MOTION in Options, then
+  `TILT="1:0:0,4700:-80:0"` leans the console from frame 4700 (see `wiki/Options.md`).
 - Up to 4096 key presses can be given.
 - The last line, `stores-to-rom N`, counts writes the game made to ROM addresses.
 

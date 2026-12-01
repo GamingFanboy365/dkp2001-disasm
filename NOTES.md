@@ -175,7 +175,13 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   to +0 and 0xAA to +0x100 to start the next sample. `AgbMain` reads it every frame into
   `sys_xcnt` / `sys_ycnt`. The Options calibration stores `sys_xmid` / `sys_ymid`. In a race with
   tilt on (`sys_flags & 8`), Select re-centres, and steering is the offset from the centre / 4
-  (`sys_flags & 0x200` reverses it). Untested: the test harness has no tilt sensor.
+  (`sys_flags & 0x200` reverses it). **Tested** in mGBA with its tilt sensor forced on
+  (`TILT=` in `tools/romtest`), in the original ROM: Options > TILT MOTION sets `sys_flags & 8`
+  and the A press stores the centre; in a race the x axis steers (a reading below the centre
+  turns the same way as RIGHT on the pad), the y axis climbs and dives (level: height 43;
+  -80: down to about 4; +80: up to about 69), Select re-centres mid-race, and the D-pad no
+  longer steers. No emulator faults. The sensor shares 0x0E00xxxx with save RAM, so a cartridge
+  with SRAM reads its save data as tilt: see FIXES.md, Known bugs.
 - **Sound ids** used in code or tables (47 of 105): `player_voice_fx[6][16]` (per character:
   power-up, three happy, hit, two random hits, then zero fill); the character select's
   `sel_char_sounds` (on picking) and `sel_char_sounds2` (on moving), in the old slot order Cranky,

@@ -15,11 +15,16 @@
  * POKE="FRAME:ADDR=VALUE,FRAME:ADDR|VALUE,..." writes (=) or ORs (|) a 32-bit
  * word into memory just before that frame runs (hex ADDR and VALUE), e.g. to
  * hand the player's plane to the computer (sys_flags |= 0x40).
+ * TILT="FRAME:DX:DY,..." gives the cartridge a tilt sensor (mGBA's two-axis
+ * accelerometer, as on Nintendo's tilt cartridge) and, from each FRAME on, reads
+ * DX, DY (signed) away from mGBA's resting value 0x3A0 on each axis. The sensor
+ * shares the save-RAM address range, so the cartridge gets no save RAM.
  * Build: see tools/romtest/README.md.
  */
 #include <mgba/flags.h>
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
+#include <mgba/gba/interface.h>
 #include <mgba-util/audio-buffer.h>
 #include <mgba-util/image.h>
 #include <stdio.h>
@@ -40,6 +45,11 @@ static int collect_problems;
 static struct { char msg[96]; uint32_t pc; unsigned count, first_frame; } problems[MAX_PROBLEMS];
 static int nproblems;
 static unsigned cur_frame;
+static int tilt_dx, tilt_dy;
+/* mGBA stores 0x3A0 - (value >> 22) as the sensor reading */
+static int32_t tilt_read_x(struct mRotationSource* s) { (void) s; return (int32_t) ((int64_t) -tilt_dx * (1 << 22)); }
+static int32_t tilt_read_y(struct mRotationSource* s) { (void) s; return (int32_t) ((int64_t) -tilt_dy * (1 << 22)); }
+static struct mRotationSource tilt_source = { .readTiltX = tilt_read_x, .readTiltY = tilt_read_y };
 static void quiet_log(struct mLogger* logger, int category, enum mLogLevel level, const char* format, va_list args) {
 	(void) logger; (void) category;
 	if (strstr(format, "Unimplemented memory Store")) {
@@ -95,6 +105,21 @@ int main(int argc, char** argv) {
 	static struct press presses[4096];
 	static struct { unsigned frame; uint32_t addr, value; char op; } pokes[64];
 	int npoke = 0;
+	static struct { unsigned frame; int dx, dy; } tilts[256];
+	int ntilt = 0;
+	const char* tilt_env = getenv("TILT");
+	while (tilt_env && *tilt_env && ntilt < 256) {
+		int used = 0;
+		if (sscanf(tilt_env, "%u:%d:%d%n", &tilts[ntilt].frame, &tilts[ntilt].dx, &tilts[ntilt].dy, &used) != 3) {
+			fprintf(stderr, "bad TILT '%s'\n", tilt_env);
+			return 2;
+		}
+		++ntilt;
+		tilt_env += used;
+		if (*tilt_env == ',') {
+			++tilt_env;
+		}
+	}
 	const char* poke_env = getenv("POKE");
 	while (poke_env && *poke_env && npoke < 64) {
 		unsigned f; unsigned a, v; char op; int used = 0;
@@ -139,6 +164,12 @@ int main(int argc, char** argv) {
 		fprintf(stderr, "cannot load %s\n", rom);
 		return 1;
 	}
+	if (getenv("TILT")) {
+		struct GBACartridgeOverride ov = { .savetype = GBA_SAVEDATA_FORCE_NONE, .hardware = HW_TILT, .idleLoop = GBA_IDLE_LOOP_NONE };
+		memcpy(ov.id, "RARE", 4);
+		core->setOverride(core, &ov);
+		core->setPeripheral(core, mPERIPH_ROTATION, &tilt_source);
+	}
 	core->reset(core);
 
 	FILE* wav = NULL;
@@ -161,6 +192,12 @@ int main(int argc, char** argv) {
 		}
 		core->setKeys(core, keys);
 		cur_frame = frame;
+		for (int i = 0; i < ntilt; ++i) {
+			if (tilts[i].frame == frame) {
+				tilt_dx = tilts[i].dx;
+				tilt_dy = tilts[i].dy;
+			}
+		}
 		for (int i = 0; i < npoke; ++i) {
 			if (pokes[i].frame == frame) {
 				uint32_t v = pokes[i].value;
