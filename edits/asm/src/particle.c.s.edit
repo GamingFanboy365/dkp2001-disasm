@@ -5,3 +5,9 @@ base 4f9cb6fa5404286061eb512c91a83688ec5c4f0b
 +	.else
 @@ 109 0 -
 +	.endif
+@@ 232 0 -
++	.ifdef FIXES
++	b	fix_ptcl_hit	@ FIX "ptcl-idle": with no particle active, 0 hits at once (same size)
++	.else
+@@ 233 0 -
++	.endif

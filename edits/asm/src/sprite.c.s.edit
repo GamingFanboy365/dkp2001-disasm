@@ -9,6 +9,11 @@ base 3352b2534f5f15028b2bb34319ca5cba3928f62f
 +	.ifdef FIXES
 +fix_assert_L_080083fc:
 +	b	L_080083fc	@ FIX "asserts": skip the failed-assert print and trap, carry on
++fix_ptcl_hit:	@ FIX "ptcl-idle": from ptcl_hit (particle.c), on to the end of the ROM
++	ldr	r1, 1f
+=260
+=181
++1:	.word	fix_ptcl_hit_far + 1
 +	.fill 18 - (. - fix_assert_L_080083fc), 1, 0	@ same size as the original block
 +	.else
 @@ 177 0 -

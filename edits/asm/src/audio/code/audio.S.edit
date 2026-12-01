@@ -98,6 +98,56 @@ base 159596aa41192a0d01d128e32dd01bc793dc87ff
 +	sub	pc, pc, #(. + 8 - pt_end_of_track)	@ 0801526c
 @@ 1041 1 28494864822b
 +	sub	pc, pc, #(. + 8 - next_midi_command)	@ 08015218
+@@ 1283 0 -
++	.ifdef FIXES
++	@ FIX "light-mixing": each voice takes its nearest sample (one ROM read, one multiply)
++	@ instead of interpolating between two; the padding keeps the size
+=1283
+=1288
+=1289
+=1290
+=1291
+=1292
+=1293
+=1294
+=1295
+=1296
+=1297
+=1298
++	.fill 4, 4, 0
++	.else
+@@ 1299 0 -
++	.endif
+@@ 1301 0 -
++	.ifdef FIXES
++	@ FIX "light-mixing": as above, for the voices added on top of the first
+=1301
+=1306
+=1307
+=1308
+=1309
+=1310
+=1292
+=1293
+=1294
+=1295
+=1301
+=1306
+=1307
+=1308
+=1309
+=1310
+=1292
+=1293
+=1294
+=1295
+=1296
+=1281
+=1298
++	.fill 8, 4, 0
++	.else
+@@ 1332 0 -
++	.endif
 @@ 1468 1 a5183471dae4
 +	add	lr, pc, #(L_08015b74 - . - 8)	@ 08015b74
 @@ 1471 0 -
@@ -117,6 +167,12 @@ base 159596aa41192a0d01d128e32dd01bc793dc87ff
 +	.word samplist_x	@ FIX "ram-tables": the copy in RAM with our entries (updates/code/tables.s)
 +	.else
 @@ 1939 0 -
++	.endif
+@@ 1940 0 -
++	.ifdef FIXES
++	.word 0x00002910	@ FIX "light-mixing": mix at 10512 Hz, the driver's lowest rate (was 13379)
++	.else
+@@ 1941 0 -
 +	.endif
 @@ 2859 0 -
 =2857
