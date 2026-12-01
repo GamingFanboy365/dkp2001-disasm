@@ -14,6 +14,9 @@
 @ Called in place of game_init's audio_halt_tune(): starts the course's
 @ theme from race_tunes, or stops the music if the course has none.
 fix_race_music_far:
+	.ifdef TEST_SILENT_RACES
+	b	2f				@ test build only: races silent, as in the original
+	.endif
 	ldr	r0, 1f
 	ldr	r0, [r0, #0]			@ game_level
 	cmp	r0, #RACE_TUNES_COUNT
