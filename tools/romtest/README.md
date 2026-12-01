@@ -68,5 +68,10 @@ ninja -C path/to/mgba/build
 ```
 
 Then build `cover` like romtest, with `cover.c` instead of `romtest.c`, and run it with
-`COVER=coverage.bin`. The hooks are null unless a program sets them, so the patched library
+`COVER=coverage.bin`.
+
+`perf.c` uses the same hooks to profile frames `PERF_FROM`..`PERF_TO`: instructions per frame
+(all, and in the sound driver), I/O register writes by block, and with `PERF_WAIT=080063bc`
+(the main loop's wait for VBlank) the scanlines each frame uses out of 228. `PERF_HIST=file`
+writes the sound driver's executions per address, `PERF_IO=file` the writes per I/O register. The hooks are null unless a program sets them, so the patched library
 behaves exactly like the original.
