@@ -211,8 +211,9 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   screenshots. See `tools/romtest/README.md`.
 - `tools/reloc_test.py tools/romtest/romtest [--fixed|--updated]`: relocation test.
 - The patched builds boot into the logos: scripts written for the debug menu press L+R on the
-  Nintendo logo first and shift everything 100 frames (as `reloc_test.py` does). The boot-time
-  stdio writes to ROM (`std+*`, `__sinit`) are harmless.
+  Nintendo logo first and shift everything 100 frames (as `reloc_test.py` does). The original
+  writes to ROM at boot (AGBPrint's port, newlib's stdio state); the patched builds don't
+  (`no-rom-writes`).
 - `tools/tests/checks.py` holds the regular checks: every track from the debug menu with faults
   reported; the 20 front-end race starts (5 modes x 4); the 32 Clock Race courses; races run to
   the finish with the computer flying (`POKE` `sys_flags |= 0x40` before GO); the character

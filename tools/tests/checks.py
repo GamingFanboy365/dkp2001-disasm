@@ -15,7 +15,7 @@ CHECK is one of:
   all        tracks, frontend, clock, picks, stories
 
 Each run reports emulator faults (illegal instructions, unmapped memory). The
-boot-time stdio writes to ROM are harmless and not reported. Patched ROMs (any
+original's boot-time writes to ROM (AGBPrint, newlib stdio) are not reported. Patched ROMs (any
 ROM other than the original, sha1 6a76def6...) boot into the logos, so their
 scripts press L+R on the Nintendo logo first (opening the debug menu, where the
 original boots) and run everything else 100 frames later.

@@ -1,7 +1,43 @@
 base 391377516dc1a04c625b7449cb0e94048c42fb39
+@@ 7 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": no debugger print; it wrote to the cartridge bus
++	.else
+@@ 8 0 -
++	.endif
 @@ 198 1 8a640efbe99f
 +	.balign 4, 0	@ alignment padding
+@@ 201 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": return at once (same size)
++	.else
+@@ 202 0 -
++	.endif
+@@ 251 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": return at once (same size)
++	.else
+@@ 252 0 -
++	.endif
+@@ 302 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": return at once (same size)
++	.else
+@@ 303 0 -
++	.endif
 @@ 333 1 8a640efbe99f
 +	.balign 4, 0	@ alignment padding
+@@ 450 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": return at once (same size)
++	.else
+@@ 451 0 -
++	.endif
+@@ 459 0 -
++	.ifdef FIXES
++	bx	lr	@ FIX "no-rom-writes": return at once (same size)
++	.else
+@@ 460 0 -
++	.endif
 @@ 485 1 064339cbc7e9
 +	.hword 0xe007	@ b.n	0x1b442

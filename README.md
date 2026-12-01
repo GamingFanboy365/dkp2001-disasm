@@ -373,6 +373,9 @@ the patch (see [FIXES.md](FIXES.md)):
 
 - **Farm 03 (Farm Feud) hangs on a black screen.** Its course has six start positions for four racers, and
   the "idx < 4" assert traps.
+- **Doesn't boot on real hardware.** At boot the debug print code writes to the
+  cartridge bus (Rare's debugger port at 0x09FE2FFE, and newlib's stdio state, which was linked
+  into ROM). A flash chip takes those writes as commands and stops returning the program.
 - **Failed asserts hang the game** (223 sites). They print through AGBPrint on corrupted stdio
   state, then execute the undefined instruction `0xEFFF`.
 - **Grip grab weapon reads through null pointers** once its target or parent is gone.
