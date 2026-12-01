@@ -193,17 +193,18 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Music:** seven songs share one instrument set (`vgroup0`); their first header byte is the
   track count (8, 6, 7, 7, 5, 6, 6).
 
-## Open: slow on DS Lite (GBARunner3)
+## Resolved: slow on DS Lite (GBARunner3), fine on a GBA
 
-Reported by the owner: on a DS Lite running GBARunner3 (from a DSpico), Bounty Beach is slow.
-`light-mixing` and `ptcl-idle` didn't cure it, and a test build with no race music
-(`EXTRA_DEFSYM=TEST_SILENT_RACES`) is still slow, so the music isn't the main cause. At GBA speed the
-silent build uses 133 of 228 scanlines a frame (204 at worst), so a real GBA has room; the
-suspects are the things a GBA does cheaply and a DS-side emulator doesn't. Every race frame has
-229 interrupts (an HBlank IRQ on every line, `irq_hblank_background`), an HBlank DMA rewriting
-64 bytes of display registers (0x04000008-0x04000047) on every line, writes to BLDALPHA on
-every line, and about 210 DMA3 transfers (`tools/romtest/perf.c`, `PERF_IO`). Next: find what
-each of those is for, and whether the same picture can be made with fewer per-line writes.
+The owner found Bounty Beach slow on a DS Lite running GBARunner3 (from a DSpico), and then found
+the game plays fine on a real GBA with an EZ-Flash Omega: the slowness is GBARunner3's, not the
+game's, so nothing more is needed for it. Along the way, `light-mixing` and `ptcl-idle` cut the
+race frame's load at GBA speed (Bounty Beach 171 to 151 scanlines of 228, 224 to 214 at worst).
+For anyone who wants it faster under DS-side emulators: a build with no race music
+(`EXTRA_DEFSYM=TEST_SILENT_RACES`) was still slow there, and every race frame has 229
+interrupts (an HBlank IRQ on every line, `irq_hblank_background`), an HBlank DMA rewriting 64
+bytes of display registers (0x04000008-0x04000047) on every line, writes to BLDALPHA on every
+line, and about 210 DMA3 transfers (`tools/romtest/perf.c`, `PERF_IO`): cheap on a GBA, likely
+costly to emulate.
 
 ## Patch mechanics
 
