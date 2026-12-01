@@ -271,6 +271,26 @@ fix_debug_combo_far:
 2:	bx	r3
 	.ltorg
 
+@ FIX "ptcl-idle": ptcl_hit (particle.c) checks all 64 particle slots for each object that
+@ asks, about 8 scanlines a race frame. With every slot free (ptcl_sp, the free count, is 64)
+@ no slot is active (ptcl_init clears them all, ptcl_process clears one before freeing it), so
+@ the answer is 0 hits: return that at once. Otherwise do what ptcl_hit's first instruction
+@ did (it now branches here) and go on with it.
+	.thumb_func
+fix_ptcl_hit_far:
+	ldr	r1, 3f
+	ldrh	r1, [r1, #0]
+	cmp	r1, #64
+	bne	1f
+	movs	r0, #0
+	bx	lr
+1:	push	{r4, r5, r6, r7, lr}
+	ldr	r1, 4f
+	bx	r1
+	.balign 4
+3:	.word	ptcl_sp
+4:	.word	ptcl_hit + 2 + 1
+
 @ FIX "hud-maps": init_hud_map picks the course map shown in a race with a
 @ switch on game_level. Lava 01, Lake 01 and Haunted 02 have finished maps
 @ in the sprite table (100, 106 and 114, each matching its course's layout)
