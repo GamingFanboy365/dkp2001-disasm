@@ -84,7 +84,21 @@ base fa3eaab69f05d7516d9d3e96efd8d5a604211eec
 +	.hword	CLASS_DT_LIGHT, 0		@ 24: the eight lights
 +	.hword	CLASS_DT_CORE, 0		@ 25: the tower's core
 +	.hword	CLASS_DT_CABLE, 0		@ 26: the four cable ends
-+	.incbin "assets/tables/tab_types.bin", 27 * 4
++	.incbin "assets/tables/tab_types.bin", 27 * 4, 19 * 4
++	.else
++	.ifdef FIXES
++	.incbin "assets/tables/tab_types.bin", 0, 46 * 4
 +	.else
 @@ 2936 0 -
++	.endif
++	.endif
++	.ifdef FIXES
++	@ FIX "huts": the courses place huts as types 46 (OBJ_BEACH_HUT: Bounty Beach, Beach Race 2)
++	@ and 48 (OBJ_LAKE_WIGWAM: Peaceful Passage), and init_beachhut draws the right one for
++	@ each of those levels, but only 47 (OBJ_SNOW_IGLOO, placed nowhere) had the hut's class,
++	@ so none was ever created. 46 and 48 get it too: {CLASS_BEACH_HUT, no sprite}, as 47 has.
++	.hword	12, 0				@ 46
++	.incbin "assets/tables/tab_types.bin", 47 * 4, 4
++	.hword	12, 0				@ 48
++	.incbin "assets/tables/tab_types.bin", 49 * 4
 +	.endif

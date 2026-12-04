@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_diddy` |
 | **Course-menu picture** | `diddysmall1` |
 | **Voice clips** | `WOOHOO`, `HAHA`, `HAPPYCHAT1`, `TRIUMPHANT`, `BIGHIT`, `OW`, `HEY` |
-| **Special-item icon** | Cranky Kong's face (the same icon as Cranky's) |
+| **Special-item icon** | his face, a red-and-white cone and a spark (`wpn_popi`); the build shows Cranky's icon instead ([Items](Items.md)) |
 | **Story** | [King of Kongs](King_of_Kongs.md) |
 
 **Diddy Kong** is the game's title character and one of its six pilots. He is the star of the story [King of Kongs](King_of_Kongs.md).

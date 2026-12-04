@@ -381,6 +381,8 @@ the patch (see [FIXES.md](FIXES.md)):
   GBA from an EZ-Flash Omega.
 - **Pilots are shown each other's special-item icons**: the icon table is in the character
   select's slot order, like the two tables below. Only Cranky had his own.
+- **The huts never appear**: three courses place a hut or a wigwam, and the hut code works, but
+  the type table gives its class to the wrong number. Restored.
 - **A slow plane that touches a lava flame flies backwards**: the code that should stop it at
   zero speed zeroes the flame's speed instead.
 - **Failed asserts hang the game** (223 sites). They print through AGBPrint on corrupted stdio

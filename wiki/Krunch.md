@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_krash` |
 | **Course-menu picture** | `krunchsmall` |
 | **Voice clips** | `HAPPY1`, `HAPPY3`, `HAHAR`, `HAHAR2`, `SAD1`, `BIGHIT`, `HEY` (labelled `KREM`, for Kremling) |
-| **Special-item icon** | Diddy Kong's face |
+| **Special-item icon** | a "10 TON" weight (`wpn_wiwe`); the build shows Diddy's icon instead ([Items](Items.md)) |
 | **Story** | none |
 
 **Krunch** is a Kremling pilot, the only one besides K. Rool. His voice set is labelled `KREM`.

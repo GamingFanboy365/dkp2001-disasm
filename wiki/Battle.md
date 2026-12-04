@@ -9,7 +9,7 @@
 | 3 | [Swamp Showdown](Swamp_Showdown.md) | B-3 | 27 | four target beasts |
 | 4 | [Wasteland Wipe Out](Wasteland_Wipe_Out.md) | B-4 | 39 | nothing |
 
-The arenas were evidently built for party games: collecting eggs, gathering souls, shooting targets. Hatch Match's egg objects have working code and it has an egg HUD of its own. Ghost Grasp 2 is laid out for the soul hunt of [Hair Raising Rescue](Hair_Raising_Rescue.md), whose code works, but starts as an ordinary race without it. Swamp Showdown's target beasts are stubs. Of multiplayer itself the build has only a small link-cable test routine (`multi_test` in `multi.c`), so each arena starts as a one-player race.
+The arenas were evidently built for party games: collecting eggs, gathering souls, shooting targets. Hatch Match has egg objects with code and an egg HUD of its own, though in tests the game didn't respond beyond picking an egg up. Ghost Grasp 2 is laid out for the soul hunt of [Hair Raising Rescue](Hair_Raising_Rescue.md), whose code works, but starts as an ordinary race without it. Swamp Showdown's target beasts are stubs. Of multiplayer itself the build has only a small link-cable test routine (`multi_test` in `multi.c`), so each arena starts as a one-player race.
 
 ---
 *Categories: Modes* · [Home](Home.md)

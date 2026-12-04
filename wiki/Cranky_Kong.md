@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_cranky` |
 | **Course-menu picture** | `crankysmall` |
 | **Voice clips** | `HIT`, `ANGRY`, `ANNOYED`, `THANKYOU`, `LOVELY`, `HAPPY3`, `HAPPY4` |
-| **Special-item icon** | his own face |
+| **Special-item icon** | his face and a bone (`wpn_bobl`), the only one the build shows correctly ([Items](Items.md)) |
 | **Story** | none |
 
 **Cranky Kong** is pilot 0, the first in the race code's tables.

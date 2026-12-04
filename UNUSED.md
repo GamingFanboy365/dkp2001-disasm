@@ -139,6 +139,7 @@ The game has two front-ends:
     `BEACH_HUT`, 47 `SNOW_IGLOO` and 48 `LAKE_WIGWAM`, and the courses do place them: a 46 on
     Bounty Beach, two on Beach Race 2, a 48 on Peaceful Passage. But `tab_types` gives the hut's
     class to 47 alone, which is placed nowhere, so none of the three is ever created or seen.
+    (The fix patches give 46 and 48 the class: `huts`. The igloo stays unplaced.)
   - **The pumpkin and the skull** (sprites 26 and 27, `__spr_pumpkin`, `__spr_skull`): no
     object type's `tab_types` entry names them and no code passes them to `obj_setup_sprite`.
     Whisper Woods' five ghosts (type 85) always use sprite 25, the ghost.

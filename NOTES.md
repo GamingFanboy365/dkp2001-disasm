@@ -170,7 +170,8 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   face), item 14; type 28 no sprite, nothing, never placed. Placements: 82 / 6 / 11.
 - **Object type and class names:** `maps/symbols.txt` has the developers' enum values, `OBJ_*`
   (1-99, `OBJ_NUM` 100) and `CLASS_*` (1-60). `tab_types[type]` = {class, sprite}; a type with
-  class 0 is never created. `wiki/Object_types.md` lists them with placements. The race
+  class 0 is never created (`huts` gives 46 and 48 type 47's class). `wiki/Object_types.md` lists
+  them with placements. The race
   monitor (type 60) makes the HUD (37-43; no 41 on levels 3, 12 and 16); level 21 runs
   `FARM_EGG_MONITOR` (73) and level 31 `HAPPY_SOUL_MONITOR` (78) instead, each with its own HUD.
 - **Happy-soul game** (level 31, works): monitor +84 clock (10800 frames), +88/+89 souls out /

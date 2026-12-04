@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_krool` |
 | **Course-menu picture** | `kroolsmall` |
 | **Voice clips** | `YEAH`, `AHAHA`, `TRIUMPHANT`, `ATTACK`, `FURIOUS2`, `MEDHIT`, `SMLHIT` |
-| **Special-item icon** | a blank green tile |
+| **Special-item icon** | K. Rool with a padlock (`wpn_prpa`); the build shows a blank tile instead ([Items](Items.md)) |
 | **Story** | [K. Rool's Gold](K._Rool's_Gold.md) |
 
 **K. Rool**, the Kremling King, is one of the six pilots and the star of [K. Rool's Gold](K._Rool's_Gold.md), the only story whose text is in the build. The story calls him "the Kremling King".

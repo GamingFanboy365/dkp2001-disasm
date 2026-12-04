@@ -4,14 +4,14 @@ The 2001 build of *Diddy Kong Pilot* has six pilots with planes, voices and race
 
 ## Pilots
 
-| # | Character | Race sprite | Voice clips | Special-item icon shown |
+| # | Character | Race sprite | Voice clips | Special-item icon (and the one the build shows) |
 |---|---|---|---|---|
-| 0 | [Cranky Kong](Cranky_Kong.md) | `crankyframesshort` | `SFX_CRANKY_*` (7) | Cranky's face |
-| 1 | [Diddy Kong](Diddy_Kong.md) | `diddyframesshort` | `SFX_DDR_*` (7) | Cranky's face |
-| 2 | [Krunch](Krunch.md) | `krunchframesshort` | `SFX_KREM_*` (7) | Diddy's face |
-| 3 | [K. Rool](K._Rool.md) | `kroolframesshort` | `SFX_KROOL_*` (7) | a blank green tile |
-| 4 | [Dixie Kong](Dixie_Kong.md) | `dixieyframesshort` | `SFX_DX_*` (7) | a "10 TON" weight |
-| 5 | [Donkey Kong](Donkey_Kong.md) | `kongframesshort` | `SFX_DK_*` (7) | a Kremling with a padlock |
+| 0 | [Cranky Kong](Cranky_Kong.md) | `crankyframesshort` | `SFX_CRANKY_*` (7) | Cranky's face and a bone (shown correctly) |
+| 1 | [Diddy Kong](Diddy_Kong.md) | `diddyframesshort` | `SFX_DDR_*` (7) | Diddy's face (shown Cranky's) |
+| 2 | [Krunch](Krunch.md) | `krunchframesshort` | `SFX_KREM_*` (7) | a "10 TON" weight (shown Diddy's face) |
+| 3 | [K. Rool](K._Rool.md) | `kroolframesshort` | `SFX_KROOL_*` (7) | K. Rool with a padlock (shown a blank tile) |
+| 4 | [Dixie Kong](Dixie_Kong.md) | `dixieyframesshort` | `SFX_DX_*` (7) | Dixie's face and a small bird (shown the weight) |
+| 5 | [Donkey Kong](Donkey_Kong.md) | `kongframesshort` | `SFX_DK_*` (7) | a blank tile, not yet drawn (the table gives K. Rool's) |
 
 The number is the character's index in the race code, used by the [debug menu](Debug_menu.md)'s "Player" setting. Each race sprite shows the plane from 65 angles at three levels of detail. Each pilot also has a head icon for the race HUD (in three sizes), a colour highlight for the [character select](Character_select.md) and a picture for the course menus. The special-item icons don't match their owners; see [Items](Items.md).
 

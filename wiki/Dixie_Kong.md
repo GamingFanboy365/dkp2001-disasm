@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_dixie` |
 | **Course-menu picture** | `dixieysmall` |
 | **Voice clips** | `WAHEY`, `THRILL`, `YEH`, `YEAHEAH`, `MEDHIT`, `SMLHIT`, `HUFFY` |
-| **Special-item icon** | a "10 TON" weight |
+| **Special-item icon** | her face and a small bird (`wpn_chci`); the build shows the "10 TON" weight instead ([Items](Items.md)) |
 | **Story** | [Back to the Light](Back_to_the_Light.md) |
 
 **Dixie Kong** is one of the six pilots and the star of the story [Back to the Light](Back_to_the_Light.md). Her graphics are named with the spelling "dixiey".

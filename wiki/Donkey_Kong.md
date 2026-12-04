@@ -8,7 +8,7 @@
 | **Select highlight** | `clr_kong` |
 | **Course-menu picture** | `kongsmall` |
 | **Voice clips** | `HEY`, `COOL`, `OK`, `YEAH`, `DISGUST1`, `BIGHIT`, `MEDHIT` |
-| **Special-item icon** | a Kremling with a padlock |
+| **Special-item icon** | a blank green tile (`wpn_boro`), not yet drawn; the build's icon table would give him K. Rool's instead ([Items](Items.md)) |
 | **Story** | none |
 
 **Donkey Kong** has a complete plane sprite, voice and graphics, but the 2001 build never lets him fly. His graphics are named "kong" and his head icon "donkey".

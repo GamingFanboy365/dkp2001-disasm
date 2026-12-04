@@ -29,7 +29,7 @@ Objects placed on it:
 ## Notes
 
 - The first Battle arena, built around eggs: its egg generators, nests and eggs have working code, as do an egg monitor and an egg counter for the HUD.
-- It has a HUD of its own: four pilots' heads along the top, each with a number, and a larger counter in the middle. In a 40-second test flight none of the numbers changed.
+- It has a HUD of its own: four pilots' heads along the top, each with a number, and a larger counter in the middle. Three eggs wait in the middle of the arena and a nest sits in each corner. In tests, a plane flying into an egg picked it up (the egg changed state), but taking it to each of the four nests did nothing, and none of the HUD's numbers ever changed. Unlike [Hair Raising Rescue](Hair_Raising_Rescue.md)'s soul hunt, the egg game doesn't yet play.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
