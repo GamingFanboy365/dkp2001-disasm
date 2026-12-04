@@ -217,6 +217,9 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   computer planes get none and start at x 0). The menu picture shows a lake monster, diving
   birds and Diddy; none of those has an object or a sprite. With `huts`, the wigwam now stands
   at its spot on the placeholder water.
+- **Cranky Panky** (level 22, `obj_farm_02` inline in rodata): one `START_POS` at (512, 904),
+  one three-point route, the "S1-4" placeholder; no objects, picture, HUD map or level-specific
+  code. Nothing else in the ROM refers to the task.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,
