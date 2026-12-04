@@ -31,6 +31,23 @@ The ground is the paved courtyard of a ruined jungle temple. Its brown flagstone
 
 Nothing is placed on it but one start position, near the middle of the bottom edge, so the player is alone here: the three computer planes have no start positions and begin at the map's edge.
 
+## The same yard as Jungle Race 2
+
+The courtyard is also the ground of [Jungle Race 2](Jungle_Race_2.md), level 37, in a plainer state. Wherever this arena's map has nothing laid over the paving, the two maps are the same pixel for pixel, 58% of the whole picture, and that includes the maze of worn lines.
+
+| | Jungle Race 2 | Classic Dogfight |
+|---|---|---|
+| Paving and its maze of lines | bare | the same, partly covered |
+| Border of carved spiral stones | whole, apart from a few gaps | broken in more places, with stretches of grey wall |
+| Corners | four blank pale yellow squares | ruined stonework at three, a heap of golden blocks at the fourth |
+| Laid over the paving | nothing | creepers, grass, bushes, golden blocks and two small square ruins |
+
+So one map is the other with the dressing added. The build doesn't say which was made first, but blank squares where the corner ruins stand look like spaces left to be filled in.
+
+## In play
+
+With one start position and no pickups, there is nothing here to fight and nothing to fight with ([Dog Fights](Dog_Fights.md)). The three computer planes begin together at the left-hand edge of the map, fly off along the stub route and soon come down for good, two of them outside the walls. Beyond the walls the ground is plain green.
+
 ## The picture
 
 The menu picture (`jungle_dogfight`) shows K. Rool in his green plane, with its black-and-yellow striped nose, banking through the jungle under hanging creepers. A great carved stone face lies among the roots at the bottom left, glowing lights drift in the air, and a path lined with standing stones winds away below.

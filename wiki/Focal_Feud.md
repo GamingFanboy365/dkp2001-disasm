@@ -44,6 +44,14 @@ So each plane was to start in its own corner with a nest close by, and a fifth n
 
 The start positions are unfinished, as on [Classic Variation](Classic_Variation.md): all four carry the player's number, so the three computer planes get none and begin at the map's edge.
 
+## The map
+
+The HUD course map that the build never shows draws the island in white, with its four lighter stretches of grass in pale grey and the river as a dark line. It marks four spots with a dark dot.
+
+The dots are the four big tree stumps painted on the ground, one on each of the lighter stretches: top left, top right, bottom left, and on the right-hand peninsula below the bridge. No object stands on any of them. The nest points are out by the corners instead. One is 23 units from the top right stump and one 55 from the top left, but the bottom left stump's nearest is 126 units away, and the peninsula's stump has none anywhere near it.
+
+So the map and the object list disagree about where the arena's four points are. The map may record an earlier plan, with a nest on each stump, before the nest points were set beside the starting corners; the build doesn't say.
+
 ## The picture
 
 The menu picture (`focal_feud`) shows Donkey Kong in the foreground, looking up in alarm with shots bursting all around him, while three planes come at him out of the sky: Diddy's, K. Rool's and Krunch's. It is three against one.

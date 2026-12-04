@@ -25,7 +25,8 @@ Objects placed on it:
 
 ## Notes
 
-- The race HUD shows Frosty Lake's course map here: the sprite table's slot for this course points at Frosty Lake's map instead of its own (`__spr_hud_map_snow_01`, which is in the build).
+- The race HUD shows Frosty Lake's course map here: the sprite table's slot for this course points at Frosty Lake's map instead of its own (`__spr_hud_map_snow_01`, which is in the build). Its own map is the lake's three-armed outline in white, with the ice shelves in grey.
+- No plane can fire here, or on any Dog Fights arena: there are no item pickups, and the gun upgrades don't appear ([Dog Fights](Dog_Fights.md)).
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

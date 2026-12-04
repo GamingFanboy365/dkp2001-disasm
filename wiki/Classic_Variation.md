@@ -26,9 +26,11 @@ Classic Variation has a drawn map with 4 start positions and a three-point stub 
 
 ## The arena
 
-The ground is a keep courtyard with a grey floor, under the same ring of castle walls as [Dark Tower](Dark_Tower.md). A stone-banked channel of water runs around it in a loop with squared corners, widening into eight octagonal pools, each with a barred grille in the middle. From the top of the loop one arm runs up to a patch of bare rock at the top edge, and another runs straight down to a round rocky basin in the centre of the map. Six squares of green chequered paving lie inside and below the loop. The layout is symmetrical from left to right.
+The ground is a keep courtyard with a grey floor, under the same ring of castle walls as [Dark Tower](Dark_Tower.md). A stone-banked channel of water runs round three sides of it in a squared arch that is open at the bottom: up the left-hand side, jogging outward and back in on the way, across the top, and down the right-hand side the same way, ending in a short stub below the lowest pool on each side. It widens into eight octagonal pools, two on the top stretch and three down each side, each with a barred grille in the middle. From the middle of the top a branch runs straight down to a ring of water in a round rocky basin at the centre of the map, and above the same point a short dry channel leads up to a patch of bare rock at the top edge. Six squares of green chequered paving lie inside the arch: two large, two small and two of middle size. The layout is symmetrical from left to right.
 
 Four start positions are placed, one at the middle of each edge of the map, at ground level. They are unfinished: all four carry the player's number and the same heading, so the player gets one of them and the three computer planes get none and begin at the map's edge.
+
+In play the three computer planes begin together at the left-hand edge, fly off along the stub route and soon come down for good ([Dog Fights](Dog_Fights.md)).
 
 Nothing else is placed, the course has no menu picture, and its name only says that it is a variation on [Classic Dogfight](Classic_Dogfight_(Jungle_01).md).
 

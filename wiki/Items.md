@@ -25,6 +25,10 @@ The build's icons are named `wpn_` followed by the first two letters of each wor
 
 The green and red versions of the rockets, boosters and magnets pair up as weak and strong, much as *Diddy Kong Racing*'s balloon items levelled up.
 
+## Being hit
+
+Every weapon that hits a plane does the same thing to it. A plane struck by a shot, a rocket of either kind, a melon or a mango is thrown into a tumble, with a burst of stars and a cry from its pilot. A plane that is already tumbling can't be hit by shots until it recovers. Nothing is counted: the build has no damage and no score for hits, which is one reason its [Dog Fights](Dog_Fights.md) have no rules.
+
 ## Where items come from
 
 Items come from pickups floating over the course, of four kinds (object types 27–30):

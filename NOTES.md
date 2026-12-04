@@ -317,6 +317,23 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   `NEST_POINT`s at (912,104) (872,944) (88,848) (176,128), one by each start, and (512,512).
   Lava 01's four are slots 0-3 facing the centre (headings 0, 128, 192, 64). With every start in
   slot 0 the computer planes get none (`dogfight-opponents` in FIXES.md).
+- **Dog Fights in play (original build).** No arena has a pickup (types 27-30), and
+  `move_player` (plane.c:506) skips the fire button while `+140` (weapon count) is 0, so
+  nothing can be fired. Hits elsewhere: `player_crash` (from `react_player`, types 1 and 2)
+  quarters `+104` and pushes the planes apart; `ptcl_hit` in `move_player` (skipped in state
+  `+120` == 6) and the melon, mango and both rockets call `player_tumble` (state 6, the
+  pilot's voice, a burst of particles). Nothing counts hits. On Jungle 01, Keep 01 and Lake 01
+  the computer planes start at (0, 4, 209), follow the stub route and by frame 2400 are all
+  at speed 0 on the ground with `+80` bit 0 set, e.g. (138,1,578) (-196,1,-246) (-292,1,28).
+- **Jungle 01 and Jungle 03 are one courtyard**: 58% of the two level maps' pixels are
+  identical, everywhere Jungle 01 has no decoration, maze lines included. Jungle 03 has blank
+  squares at the corners and no overgrowth, ruins or gold blocks.
+- **Keep 01's channel** is an arch open at the bottom, not a loop: eight pools (two on the top
+  stretch, three down each side), a branch from the top's middle down to a ring pool in the
+  central basin, and a dry stem up to the rock at the top edge.
+- **Lake 01's HUD map** (`__spr_hud_map_lake_01`, sprite 106, never set): dots at map pixels
+  (55,7) (13,9) (51,29) (12,51), which are the four big painted stumps at (913,127) (228,147)
+  (833,468) (212,827), not the `NEST_POINT`s (nearest 23, 55, 478 and 126 units away).
 - **Battle arenas' data.** Farm 01: starts at x 88-112 (slots 1, 2, 3, 0), z 920, heading 248,
   over the bottom-left nest; `FARM_NESTPOINT` data byte 0 at (952,952), 1 (72,72), 2 (952,64),
   3 (72,952), unread (`init_farm_nestpoint` sets `+0` to 1; act and react are empty); egg

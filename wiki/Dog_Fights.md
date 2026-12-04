@@ -26,6 +26,17 @@ The build has no dogfight rules. Picking an arena starts an ordinary race there,
 
 The arenas' labels follow the same difficulty tiers as the Racing worlds (NOVICE, PRO PILOT, VETERAN, ACE).
 
+**Nothing can be fired.** A plane has no gun of its own. The fire button only uses [items](Items.md), and does nothing while none is carried. Items come from pickups, and not one of the four arenas has a pickup on it. So in a dogfight, as the build stands, no plane can shoot at another. The only things on any arena to do with guns are Dawn Duel's three gun upgrades, and those never appear.
+
+**What planes can do to each other** is in the game all the same, and works on the races, where item balloons are placed:
+
+- Two planes that touch are pushed apart, and the bump cuts a plane's speed to a quarter.
+- A plane hit by a shot, a rocket, a melon or a mango is thrown into a tumble, with a burst of stars and a cry from its pilot.
+
+Nothing counts either of them. There is no damage, no score and no way to be shot down.
+
+**The computer planes** give the player little to fight. On Dawn Duel they have start positions and a lap, and keep circling the lake. On the other three arenas they have neither. They begin in a heap at the left-hand edge of the map and scatter along the stub route, and in a test run all three had come down and stopped within about forty seconds, one inside the arena and two beyond its edge. They never took off again.
+
 ## The older Dog Fights screen
 
 The older, assembly-language front-end still has its own screen for this mode (`title_dogfight.s`), which nothing reaches any more: the mode menu's "go to dogfight mode" step now leads to the character select and the newer lists. The screen served both Dog Fights and [Battle](Battle.md). It shows six square icons in two rows of three over the character select's backdrop, with the highlighted one's name in the big font, and its text table has six names for each mode:
