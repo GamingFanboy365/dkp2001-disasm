@@ -27,7 +27,7 @@ Objects placed on it:
 
 ## Notes
 
-- A Battle version of Hair Raising Rescue's soul hunt.
+- A Battle arena laid out for [Hair Raising Rescue](Hair_Raising_Rescue.md)'s soul hunt: it has the soul points and a magic well, but no [soul eater](Soul_eater.md). The soul game isn't set up here: the arena starts with the ordinary race HUD, with no scores and no clock.
 - A HUD course map for it, the arena's outline with its centre marked, is in the sprite table, but the HUD code has no case for it.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.

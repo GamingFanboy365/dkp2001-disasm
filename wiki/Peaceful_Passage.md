@@ -23,7 +23,7 @@ Objects placed on it:
 - 6 item balloons
 - 5 pieces of scenery
 - 1 animated tide
-- 2 objects of types with no code (34, 48)
+- 1 lake gun (`LAKE_GUN`) and 1 wigwam (`LAKE_WIGWAM`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

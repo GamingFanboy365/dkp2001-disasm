@@ -26,14 +26,14 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 | Chickens, rabbits, jumping vegetables | [Chicken Chase](Chicken_Chase.md) | yes |
 | Egg generators, nests, eggs, egg monitor, egg counter | [Hatch Match](Hatch_Match.md) | yes |
 | Ghosts | [Whisper Woods](Whisper_Woods.md) | basic |
-| Happy-soul generators, happy souls, soul eater, magic well, soul counter | [Hair Raising Rescue](Hair_Raising_Rescue.md), [Ghost Grasp 2](Ghost_Grasp_2.md) | yes |
+| Happy-soul generators, happy souls, the [soul eater](Soul_eater.md), magic well, soul counter | [Hair Raising Rescue](Hair_Raising_Rescue.md) (a working game), [Ghost Grasp 2](Ghost_Grasp_2.md) (placed only) | yes |
 | Grub holes, crow points, the royal bird | [Grub Grab](Grub_Grab.md) | stubs |
 | Frog points, swamp gun, lily pad | [Swamp Swoop](Swamp_Swoop.md) | stubs |
 | Target beasts | [Swamp Showdown](Swamp_Showdown.md) | stubs |
 
 ## Objects with code that no course places
 
-- **Beach hut**: shows a hut on the beach courses, a wigwam on levels 16–17 and an **igloo** on the snow courses' levels 8–9.
+- **Beach hut**: shows a hut on the two beach races, a wigwam on the first two lake courses and an **igloo** on the first two snow courses. Huts and a wigwam *are* placed, but under type numbers the type table gives no class, so they never appear ([Object types](Object_types.md)).
 - **Turbo star** (the developers' `turbo`): a spinning gold star. Touching it gives a speed boost, whichever way the plane is heading, with a "star collect" sound.
 - **Keep mine**: steps through three states on a countdown, but does nothing when a plane touches it.
 - **Bouncing bomb**: falls, bounces lower each time and disappears once it settles; it too ignores planes.
@@ -42,7 +42,7 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 
 ## Objects without code
 
-Dark Tower's six types (21–26), and types 6, 14, 16, 17, 34, 36, 46, 48, 59, 65 and 97 on other courses, are placed but have no code in the build, so the game doesn't create them.
+Seventeen types are placed on courses but have no class in the build, so the game never creates them: Dark Tower's six (flames, pillars and the parts of a "K mecha-head"), prize points, gun upgrades, crate points, a nasty bird, a lake gun, nest points, challenge coins, fireball arcs, hoop points, and the beach hut and wigwam. The developers' names for all 99 types, with where each is placed, are on [Object types](Object_types.md).
 
 ---
 *Categories: Gameplay* · [Home](Home.md)

@@ -28,7 +28,7 @@ Objects placed on it:
 - 9 direction-arrow triggers
 - 9 pieces of scenery
 - 1 animated tide
-- 2 objects of a type with no code (46)
+- 2 beach huts (`BEACH_HUT`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

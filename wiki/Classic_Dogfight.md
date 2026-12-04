@@ -20,7 +20,7 @@ Classic Dogfight has a drawn map with 4 start positions and a one-point stub rou
 
 Objects placed on it:
 
-- 9 objects of types with no code (6, 14, 65)
+- 1 prize point (`PRIZE_POINT`), 4 gun upgrades (`GUN_UPGRADE_1`) and 4 fireball arcs (`LAVA_FIREBALL_ARC`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

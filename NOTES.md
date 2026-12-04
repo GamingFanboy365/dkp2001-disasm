@@ -168,6 +168,16 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Pickups** (`init_powerup` / `react_powerup`): type 27 sprite 86 `ballon` (blue "?"), random
   item 1-10; type 29 sprite 85 `dkbubble` (red DK ball), item 13; type 30 sprite 84 `chance` (green
   face), item 14; type 28 no sprite, nothing, never placed. Placements: 82 / 6 / 11.
+- **Object type and class names:** `maps/symbols.txt` has the developers' enum values, `OBJ_*`
+  (1-99, `OBJ_NUM` 100) and `CLASS_*` (1-60). `tab_types[type]` = {class, sprite}; a type with
+  class 0 is never created. `wiki/Object_types.md` lists them with placements. The race
+  monitor (type 60) makes the HUD (37-43; no 41 on levels 3, 12 and 16); level 21 runs
+  `FARM_EGG_MONITOR` (73) and level 31 `HAPPY_SOUL_MONITOR` (78) instead, each with its own HUD.
+- **Happy-soul game** (level 31, works): monitor +84 clock (10800 frames), +88/+89 souls out /
+  max (10), +90/+91 carried / max (5), +92 the ghost's score, +94 the player's. A soul
+  (`act_happy_soul`): states 0 appearing, 1 waiting, 2 circling its carrier, 3 flying into
+  the well or the soul eater. The soul eater (82) hunts waiting souls. The clock stops at 0
+  and nothing ends the game. Level 32 has the soul points and a well but starts as a race.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

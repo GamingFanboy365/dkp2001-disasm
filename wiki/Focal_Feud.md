@@ -22,7 +22,7 @@ Objects placed on it:
 
 - 4 pieces of scenery
 - 1 animated tide
-- 5 objects of a type with no code (36)
+- 5 nest points (`NEST_POINT`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

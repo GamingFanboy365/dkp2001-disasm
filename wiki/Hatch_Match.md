@@ -29,6 +29,7 @@ Objects placed on it:
 ## Notes
 
 - The first Battle arena, built around eggs: its egg generators, nests and eggs have working code, as do an egg monitor and an egg counter for the HUD.
+- It has a HUD of its own: four pilots' heads along the top, each with a number, and a larger counter in the middle. In a 40-second test flight none of the numbers changed.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

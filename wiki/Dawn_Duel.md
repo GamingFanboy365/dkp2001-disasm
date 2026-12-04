@@ -21,7 +21,7 @@ Dawn Duel has a drawn map with 4 start positions and five 18-point routes (the o
 Objects placed on it:
 
 - 11 pieces of scenery
-- 3 objects of a type with no code (14)
+- 3 gun upgrades (`GUN_UPGRADE_1`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

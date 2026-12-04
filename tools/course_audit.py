@@ -37,6 +37,8 @@ def symbols():
 
 
 SYM, ADDR = symbols()
+# the developers' enum names for the object types (OBJ_PLAYER = 1 ... OBJ_NUM = 100)
+OBJ = {a: n[4:] for n, a in SYM.items() if n.startswith("OBJ_") and 0 < a < 100}
 
 
 class Rom:
@@ -56,7 +58,7 @@ class Rom:
 def class_name(rom, typ):
     cls = rom.u16(SYM["tab_types"] + 4 * typ)
     init = rom.u32(SYM["tab_classes"] + 16 * cls)
-    name = ADDR.get(init & ~1, f"class{cls}") if init else f"type{typ}(no init)"
+    name = ADDR.get(init & ~1, f"class{cls}") if init else f"{OBJ.get(typ, 'type' + str(typ))}(no class)"
     return name[5:] if name.startswith("init_") else name
 
 

@@ -26,7 +26,7 @@ Objects placed on it:
 - 1 booster
 - 4 item balloons
 - 17 pieces of scenery
-- 1 object of a type with no code (6)
+- 1 prize point (`PRIZE_POINT`): placed, but the build never creates it ([Object types](Object_types.md))
 
 ## Notes
 

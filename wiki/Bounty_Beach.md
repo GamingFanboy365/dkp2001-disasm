@@ -28,7 +28,7 @@ Objects placed on it:
 - 6 direction-arrow triggers
 - 10 pieces of scenery
 - 1 animated tide
-- 7 objects of types with no code (46, 59)
+- 1 beach hut (`BEACH_HUT`) and 6 challenge coins (`CHALLENGE_COIN`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

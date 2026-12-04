@@ -15,7 +15,7 @@ Everything here is written for this repository and dedicated to the public domai
 - [Characters](Characters.md) (overview)
 - Pilots: [Diddy Kong](Diddy_Kong.md) · [Dixie Kong](Dixie_Kong.md) · [Donkey Kong](Donkey_Kong.md) · [Cranky Kong](Cranky_Kong.md) · [Krunch](Krunch.md) · [K. Rool](K._Rool.md)
 - Left out or cut: [Candy Kong](Candy_Kong.md) · [Redneck Kong](Redneck_Kong.md) · [Funky Kong](Funky_Kong.md) · [Super Mario characters](Super_Mario_characters.md)
-- Story characters: [Guardians of the Gate](Guardians_of_the_Gate.md)
+- Story characters: [Guardians of the Gate](Guardians_of_the_Gate.md) · [Soul eater](Soul_eater.md)
 
 ## Modes
 
@@ -30,7 +30,7 @@ Everything here is written for this repository and dedicated to the public domai
 
 ## Gameplay
 
-- [Items](Items.md) · [Course objects](Course_objects.md)
+- [Items](Items.md) · [Course objects](Course_objects.md) · [Object types](Object_types.md)
 
 ## Sound
 

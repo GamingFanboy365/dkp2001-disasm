@@ -134,9 +134,11 @@ The game has two front-ends:
   unreferenced. The game uses the `__pal_grad_sky_*` gradients instead.
 - **Level sprites never shown.** Some of the in-game sprites are in the sprite table but no
   course shows them:
-  - **The igloo** (sprite 19, `__spr_igloo`): `init_beachhut` gives the hut object (type 47)
-    the igloo on levels 8 and 9 (snow), the wigwam on 16 and 17 and the hut on 1 and 2, but no
-    course's object list places a type 47, so none of the three huts is ever seen.
+  - **The hut, the wigwam and the igloo** (sprites 9, 20 and 19): `init_beachhut` draws the hut
+    on levels 1 and 2, the wigwam on 16 and 17 and the igloo on 8 and 9. The types are 46
+    `BEACH_HUT`, 47 `SNOW_IGLOO` and 48 `LAKE_WIGWAM`, and the courses do place them: a 46 on
+    Bounty Beach, two on Beach Race 2, a 48 on Peaceful Passage. But `tab_types` gives the hut's
+    class to 47 alone, which is placed nowhere, so none of the three is ever created or seen.
   - **The pumpkin and the skull** (sprites 26 and 27, `__spr_pumpkin`, `__spr_skull`): no
     object type's `tab_types` entry names them and no code passes them to `obj_setup_sprite`.
     Whisper Woods' five ghosts (type 85) always use sprite 25, the ghost.
@@ -166,6 +168,14 @@ The game has two front-ends:
   pickups) show the pilot's special-item icon; the icon table is in the wrong order, so most
   pilots saw another's (fixed: `special-icons`). Twelve item icons belong to no item:
   `wpn_chance`, `wpn_blbo`, `wpn_babu`, `wpn_swsw` and eight blanks.
+- **Planned objects.** The debug symbols name all 99 object types (`OBJ_*`). Seventeen are
+  placed on courses but have no class, so they are names and positions only: Dark Tower's six
+  (`KEEP_K_MECHAHEAD`, `KEEP_K_MISSILE`, `KEEP_K_SWITCH`, `KEEP_K_POWERPOINT`, `KEEP_FLAME`,
+  `KEEP_PILLAR`), `PRIZE_POINT` (one on each of five story tasks), `GUN_UPGRADE_1`,
+  `CHALLENGE_COIN` (six on Bounty Beach), `BEACH_CRATE_POINT`, `BEACH_NASTYBIRD`, `LAKE_GUN`,
+  `NEST_POINT`, `LAVA_FIREBALL_ARC`, `SWAMP_HOOP_POINT`, and the hut and wigwam above. Three
+  more (`KEEP_GRILL`, `KEEP_KEYHOLE`, `BEACH_ROCK`) are names alone. The full table is
+  `wiki/Object_types.md`.
 - **Object types that no course places**, although they have code: keep mine (18), turbo star
   (31, a gold star that gives a boost), bouncing bomb (44), the beach hut (47, above) and the
   bonus item (51, the same star). No code creates them either. The mine, the bomb and the

@@ -23,7 +23,7 @@ Objects placed on it:
 - 1 beach gun
 - 11 pieces of scenery
 - 1 animated tide
-- 6 objects of types with no code (6, 16, 17)
+- 1 prize point (`PRIZE_POINT`), 4 crate points (`BEACH_CRATE_POINT`) and 1 nasty bird (`BEACH_NASTYBIRD`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

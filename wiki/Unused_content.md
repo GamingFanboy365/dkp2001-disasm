@@ -27,7 +27,8 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 - **[Whisper Woods](Whisper_Woods.md)**, a finished race in no menu slot.
 - **Course maps** for Classic Dogfight, Focal Feud and Ghost Grasp 2 that the HUD never shows; Dawn Duel shows Frosty Lake's map instead of its own.
 - **A menu picture**: `small_haunted`, Whisper Woods' picture, which no menu shows because no menu lists the course ([Course list](Course_list.md)).
-- **Objects**: a beach hut that would show a hut, a wigwam or an **igloo**, depending on the course; a keep mine, a bouncing bomb, two kinds of collectable gold star (the bonus item and the turbo star) and a beacon ([Course objects](Course_objects.md)).
+- **Planned objects** that exist only as names and placements: Dark Tower's "K mecha-head" with its missiles, switches and power points, challenge coins on Bounty Beach, a nasty bird and crates on Beach Barricade, gun upgrades, prize points, fireball arcs and hoops ([Object types](Object_types.md)).
+- **Objects**: a beach hut that would show a hut, a wigwam or an **igloo**, depending on the course (four are placed, but never created); a keep mine, a bouncing bomb, two kinds of collectable gold star (the bonus item and the turbo star) and a beacon ([Course objects](Course_objects.md)).
 - **Sprites nothing shows**: a pumpkin and a skull, a frog hanging by its arms and the target beast's "hit" animation (for the swamp tasks, whose code is only stubs), and a spinning coin with Rare's "R" logo (`logocoin`).
 - **Palettes** for a test level, a test sky and a "valley" world that doesn't exist, and a sky palette for each of the ten themes, unused in favour of gradient skies.
 

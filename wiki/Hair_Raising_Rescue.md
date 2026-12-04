@@ -22,15 +22,16 @@ Objects placed on it:
 
 - 41 happy soul generators
 - 1 magic well
-- 1 soul eater
+- 1 [soul eater](Soul_eater.md)
 - 2 item balloons
 - 14 pieces of scenery
-- 1 object of a type with no code (6)
+- 1 prize point (`PRIZE_POINT`): placed, but the build never creates it ([Object types](Object_types.md))
 
 ## Notes
 
-- The best-developed story task: its happy souls, their generators, the soul eater, the magic well and a soul counter for the HUD all have working code, unlike the other tasks' objects.
-- Its HUD is its own: the player's head and score at the top left, a green ghost's head and a second score at the top right, and a clock counting down from 3:00 between them. The ghost's score rises during the task without the player doing anything.
+- The one story task whose rules work. Up to ten happy souls wait around the course at a time, appearing at 41 marked points. The player collects them by flying into them, carries up to five at once (they circle the plane) and scores by taking them to the magic well. The [soul eater](Soul_eater.md) hunts the same souls, and every one it reaches is a point for the ghost.
+- Its HUD is its own: the player's head and score at the top left, a ghost's head and score at the top right, and a clock counting down from 3:00 between them.
+- The task has no ending. At 0:00 the clock stops, no result is shown, and play carries on.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

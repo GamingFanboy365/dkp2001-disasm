@@ -21,7 +21,7 @@ Farm Feud has a drawn map with 6 start positions and no AI routes at all.
 Objects placed on it:
 
 - 8 pieces of scenery
-- 2 objects of types with no code (6, 14)
+- 1 prize point (`PRIZE_POINT`) and 1 gun upgrade (`GUN_UPGRADE_1`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 

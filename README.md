@@ -201,6 +201,7 @@ tools/course_audit.py what each course contains: map, slot, objects, AI routes (
 tools/course_build.py builds a course's objects and AI routes from a description (updates/courses/)
 tools/song_build.py   builds a tune for the sound driver from a description (updates/music/)
 tools/reachability.py static reachability: what can never run or be shown (UNUSED.md)
+tools/const_args.py  which sound effects are ever played, which sprites are ever set (UNUSED.md)
 tools/make_ips.py  IPS patch create/apply
 UNUSED.md          everything in the build that normal play can't reach
 COURSES.md         the 41 courses: finished, arenas, and the 18 placeholders with their slot codes

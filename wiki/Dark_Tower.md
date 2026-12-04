@@ -20,11 +20,12 @@ Dark Tower has a drawn map with 1 start position and a one-point stub route.
 
 Objects placed on it:
 
-- 25 objects of six types with no code (4 each of types 21, 22, 23 and 26, 8 of type 24 and 1 of type 25)
+- 4 flames (`KEEP_FLAME`), 4 K power points (`KEEP_K_POWERPOINT`), 4 K switches (`KEEP_K_SWITCH`), 8 K missiles (`KEEP_K_MISSILE`), 1 K mecha-head (`KEEP_K_MECHAHEAD`) and 4 pillars (`KEEP_PILLAR`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 
 - The last task of [Back to the Light](Back_to_the_Light.md). The arena is a square machine-like courtyard: circuit-board plating, red cables running to a large central machine, hazard-striped pads and a ring of stone path. Its 25 objects sit on spots drawn for them, but none of their types has code, so the game doesn't even create them.
+- The developers' names for those objects say what the task was to be: a `KEEP_K_MECHAHEAD` at the centre, with four `KEEP_K_POWERPOINT`s, four `KEEP_K_SWITCH`es, eight `KEEP_K_MISSILE`s, four `KEEP_FLAME`s and four `KEEP_PILLAR`s around it. Going by them, it was a fight against a mechanical head of K. Rool ([Object types](Object_types.md)).
 - Its menu picture's asset is named `krools_darktower` ("K. Rool's Dark Tower").
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.

@@ -22,7 +22,7 @@ Objects placed on it:
 
 - 4 target beasts
 - 16 pieces of scenery
-- 8 objects of a type with no code (97)
+- 8 hoop points (`SWAMP_HOOP_POINT`): placed, but the build never creates them ([Object types](Object_types.md))
 
 ## Notes
 
