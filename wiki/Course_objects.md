@@ -24,7 +24,7 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 |---|---|---|
 | Beach gun | [Beach Barricade](Beach_Barricade.md) | minimal |
 | Chickens, rabbits, jumping vegetables | [Chicken Chase](Chicken_Chase.md) | yes |
-| Egg generators, nests, eggs, egg monitor, egg counter | [Hatch Match](Hatch_Match.md) | yes |
+| Egg generators, nests, eggs, egg monitor, egg HUD | [Hatch Match](Hatch_Match.md) | eggs: yes (pick up, carry, drop); nests and HUD: none |
 | Ghosts | [Whisper Woods](Whisper_Woods.md) | basic |
 | Happy-soul generators, happy souls, the [soul eater](Soul_eater.md), magic well, soul counter | [Hair Raising Rescue](Hair_Raising_Rescue.md) (a working game), [Ghost Grasp 2](Ghost_Grasp_2.md) (placed only) | yes |
 | Grub holes, crow points, the royal bird | [Grub Grab](Grub_Grab.md) | stubs |

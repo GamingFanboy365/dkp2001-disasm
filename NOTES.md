@@ -179,6 +179,14 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   (`act_happy_soul`): states 0 appearing, 1 waiting, 2 circling its carrier, 3 flying into
   the well or the soul eater. The soul eater (82) hunts waiting souls. The clock stops at 0
   and nothing ends the game. Level 32 has the soul points and a well but starts as a race.
+- **Egg game** (level 21, partial): `init_farm_egg_monitor` makes HUD parts 38, 37 and 74 and
+  holds play for 160 frames (`+84`), then sets the racing bits in `sys_flags`; `+88`/`+89` eggs
+  out / max (7). Three generators (71) make one egg (72) each. `react_farm_egg`: the human
+  player (type 1 only) without bit 19 (0x80000) in `+80` takes the egg (state 1, `+84` carrier,
+  bit 19 set). `act_farm_egg`: state 1 follows the carrier while bit 19 is set, else state 2
+  (falls, lands at y 0x500, state 0, hittable again). `move_player` (plane.c:538): a short B
+  press while carrying clears bit 19 (drops the egg) instead of firing. Nest points (70) and
+  `act_farm_egg_hud` are empty; the HUD's digits are constants (4 2 / 2 4 1 3).
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

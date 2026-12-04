@@ -28,8 +28,21 @@ Objects placed on it:
 
 ## Notes
 
-- The first Battle arena, built around eggs: its egg generators, nests and eggs have working code, as do an egg monitor and an egg counter for the HUD.
-- It has a HUD of its own: four pilots' heads along the top, each with a number, and a larger counter in the middle. Three eggs wait in the middle of the arena and a nest sits in each corner. In tests, a plane flying into an egg picked it up (the egg changed state), but taking it to each of the four nests did nothing, and none of the HUD's numbers ever changed. Unlike [Hair Raising Rescue](Hair_Raising_Rescue.md)'s soul hunt, the egg game doesn't yet play.
+- The first Battle arena, built around eggs. The developers' names for its objects are egg generators, eggs and "nest points", with an egg monitor and an egg HUD.
+
+## The egg game
+
+Part of an egg game is here, enough to see how it was meant to go:
+
+- **Eggs.** Three eggs are made when the arena starts, in the middle of the map, one at each of three generators.
+- **Carrying.** The player picks an egg up by flying into it, one at a time, and it then trails the plane. Only the player can: the three computer pilots ignore the eggs.
+- **Dropping.** A tap of B drops the egg instead of using an item. It falls, settles on the ground where it lands and can be picked up again.
+- **Nests.** One nest sits in each corner of the arena, four in all, as many as there are pilots. They have no code: nothing happens when an egg is brought to one.
+- **The HUD** shows four pilots' heads with a number beside each and a larger "42" in the middle. None of them is a live count or a clock: they are fixed digits placed when the HUD is set up (2, 4, 1 and 3 beside the heads), and the HUD's update routine is empty. It is a mock-up of a scoreboard.
+- **Chickens.** Six chickens hop about near their home spots and are solid to planes. They have nothing to do with the eggs.
+- **The start.** Play begins 160 frames after the arena loads, with no GET READY or GO, and nothing ever ends it.
+
+So eggs can be carried about and put down, but not scored. Five sound effects that nothing plays hint at the rest: `EGG_SET`, `EGG_SAFE`, `EGG_SWIPE`, `EGG_LAND_CRINKLE` and `EGGSPLODE` ([Sound effects](Sound_effects.md)). Going by those names, eggs were to be set safely in a nest, swiped from other pilots, and to crack or burst on landing. Gaps in the source line numbers where the egg lands show code taken out there.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
