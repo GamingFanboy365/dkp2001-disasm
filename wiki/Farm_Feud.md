@@ -16,18 +16,35 @@
 
 ## Overview
 
-Farm Feud has a drawn map with 6 start positions and no AI routes at all.
+Farm Feud has a drawn map, six start positions and no routes at all for computer racers.
 
 Objects placed on it:
 
-- 8 pieces of scenery
+- 6 start positions
+- 8 farm trees
 - 1 prize point (`PRIZE_POINT`) and 1 gun upgrade (`GUN_UPGRADE_1`): placed, but the build never creates them ([Object types](Object_types.md))
+
+## The planned task
+
+The second task of [Back to the Light](Back_to_the_Light.md), whose pilot is [Dixie Kong](Dixie_Kong.md). It has no menu picture and no code of its own, but its layout says a good deal.
+
+**The map** is a patchwork of farmland: large crop fields in yellow, red, orange and magenta, a ploughed plot inside a stone wall, a vegetable garden, and dirt tracks meeting at a small pond in the middle.
+
+**The start positions** are for one plane against five:
+
+| Racer slot | Where | Height |
+|---|---|---|
+| 0 (the player) | alone, at the far end of the vegetable garden | on the ground |
+| 1, 2, 3, 4 and 5 | together in a tight formation over the yellow field, in the opposite corner, all pointing at the middle of the map | 20 units up |
+
+**The centre** of the map, over the pond, has the task's prize point, with a gun upgrade directly above it. Gun upgrades are placed on only two other courses, [Classic Dogfight](Classic_Dogfight.md) and [Dawn Duel](Dawn_Duel.md).
+
+A lone plane, five opponents starting together in the air, a gun upgrade to fight over, and no race routes: with the name, it reads as a dogfight of one against five. The game only ever has four planes, though, so the layout was made for something the race code can't do.
 
 ## Notes
 
-- It has six start positions, but a race has only four racers: the start-position code checks for that, and starting the course traps the original build on a black screen.
-- The sprite table has a HUD map for it, but it is a placeholder (Chicken Chase's map with "1/3" stamped on it) and the HUD code has no case for this course.
-
+- **It hangs the build.** The start-position code checks that a slot is one of the four racers', and the fifth start position fails that check, so starting the course traps the original build on a black screen.
+- The sprite table has a HUD map under this course's name, but it is [Chicken Chase](Chicken_Chase.md)'s map with "1/3" stamped in the middle, and the HUD code has no case for this course. It looks like a mock-up of a lap counter shown inside the course map, which screenshots from Space World 2001 are said to have had ([Development history](Development_history.md)).
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation

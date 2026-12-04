@@ -27,6 +27,8 @@ In this build the hillbilly Kong has been replaced by Candy Kong on the select b
 
 At Space World in August 2001 the game was said to be about 65% complete. Screenshots from the show have the current lap shown inside the course icon, and a chained barrel item and a weaker one-exhaust boost that the 2001 build doesn't have.
 
+**In the 2001 build:** an unused HUD map graphic looks like a mock-up of that lap display: [Chicken Chase](Chicken_Chase.md)'s course map with "1/3" stamped in the middle of it, filed under [Farm Feud](Farm_Feud.md)'s name.
+
 ## Planned release and cancellation
 
 Release lists from October 2001 gave Japan February 2002 and North America 4 March 2002. In early 2002 Nintendo declined to publish the game; a criticism later recalled by Rare staff was that flying up and down over flat levels added little. Some at Rare felt the decision was coloured by the company's coming sale. The game was not shown at E3 2002.

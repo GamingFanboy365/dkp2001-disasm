@@ -220,6 +220,11 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Cranky Panky** (level 22, `obj_farm_02` inline in rodata): one `START_POS` at (512, 904),
   one three-point route, the "S1-4" placeholder; no objects, picture, HUD map or level-specific
   code. Nothing else in the ROM refers to the task.
+- **Farm Feud** (level 23, `obj_farm_03`): `START_POS` slot 0 at (768, 0, 960) heading 0; slots
+  1-5 at (144, 144), (96, 128), (128, 96), (48, 112), (112, 48), all y 20 and heading byte
+  0x60 (0x2000, towards the centre): one against five. `PRIZE_POINT` at (512, 5, 512) and
+  `GUN_UPGRADE_1` at (512, 15, 512), over the pond; eight `FARM_TREE`s; a network with zero
+  routes. `__spr_hud_map_farm_03` is farm_00's map with "1/3" on it (no `init_hud_map` case).
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,
