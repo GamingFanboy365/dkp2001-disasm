@@ -295,6 +295,29 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   `fly_like_the_wind` shows a Kremling's plane racing a goggled bird past an air booster.
   Level 14's ground carries a different arrangement of Dark Tower's arena pieces.
 
+- **The old front-end's own course screens** (unreached; `english_table` in `data/data.s`, big-font
+  codes 0-25 A-Z, 0xfe space, 0x25 hyphen). `title_levsel.s`: heading text 19 SELECT LEVEL,
+  small-font "Free Fly" over text 20 ICY OUTPOST, "Pylon racing" over 21-24 BOUNTY BEACH,
+  FROSTY LAKE, MAGMA MAINLAND, CRISS-CROSS COVE; level table `L_0800511c` = 9, 1, 8, 5, 2; then
+  `init_controlsel`. `title_dogfight.s` serves `GAME_MODE` 2 and 3: six 50x50 icons
+  (`fight_frames` / `battle_frames`, 3x2 at `icon_rest_poss`), names at text 7+n (DEADLY
+  DOGFIGHT, FOCAL FEUD, then 0x23 placeholders) or 13+n (BASE BATTLE, SWAMP SHOWDOWN, HATCH
+  MATCH, placeholders); A/START scatters the icons, a second press starts `game_level` 3.
+  `go_to_dogfight_mode` (fe_title.s) now calls `init_charsel`, and a dead `bl init_levsel` sits
+  after `start_game` in title_charsel.s.
+- **Dog Fights arenas' data.** Jungle 01: one `START_POS` (488, 0, 920), inline list. Snow 01:
+  slots 0-3 at (744,20,728) (760,15,712) (776,10,696) (792,15,680), heading byte 224; gun
+  upgrades at (496,8,840) (824,8,344) (248,8,240), each midway between two `SNOW_TREE_B`; five
+  18-point routes, one clockwise lap of the lake. Keep 01: four `START_POS` at the edge
+  midpoints, all slot 0 heading 0. Lake 01: four at the corners, all slot 0 heading 0;
+  `NEST_POINT`s at (912,104) (872,944) (88,848) (176,128), one by each start, and (512,512).
+  Lava 01's four are slots 0-3 facing the centre (headings 0, 128, 192, 64). With every start in
+  slot 0 the computer planes get none (`dogfight-opponents` in FIXES.md).
+- **Pilots' planes in the menu pictures**: K. Rool's is green with a black-and-yellow striped
+  nose, Krunch's yellow, Diddy's blue and red, DK's white and blue. `jungle_dogfight` K. Rool;
+  `dawn_duel` Diddy over K. Rool's and Krunch's wrecks; `focal_feud` DK attacked by the other
+  three; `fly_like_the_wind` K. Rool racing a bird.
+
 ## Resolved: slow on DS Lite (GBARunner3), fine on a GBA
 
 The owner found Bounty Beach slow on a DS Lite running GBARunner3 (from a DSpico), and then found

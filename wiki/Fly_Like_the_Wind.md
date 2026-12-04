@@ -26,7 +26,7 @@ Fly Like the Wind has no real course. Its ground is a placeholder: a plain fill 
 
 ## The picture
 
-The course has a finished menu picture (`fly_like_the_wind`), the only clue to what the task was. Against streaming yellow speed lines, a Kremling in a green plane with a striped nose and painted teeth flies neck and neck with a big brown bird of prey wearing flying goggles. Behind the plane is a red and yellow ring, drawn like the game's air boosters, as if the plane had just shot through it. With the name, it looks like a race against the bird.
+The course has a finished menu picture (`fly_like_the_wind`), the only clue to what the task was. Against streaming yellow speed lines, K. Rool, the story's pilot, in his green plane with its striped nose and painted teeth, flies neck and neck with a big brown bird of prey wearing flying goggles. Behind the plane is a red and yellow ring, drawn like the game's air boosters, as if the plane had just shot through it. With the name, it looks like a race against the bird.
 
 ## In the story
 

@@ -61,8 +61,8 @@ The game has two front-ends:
 | State | Code |
 |---|---|
 | Story mode, with map, path and cut scenes | `title_story.s`: `story_mode`, `init_story`, `init_map`, `plot_cut_scene`, … (1.4 KB) |
-| Level select ("FREE FLY" / "PYLON RACING") | `title_levsel.s`: `level_select`, `init_levsel`, … (0.6 KB) |
-| Dogfight select | `title_dogfight.s`: `dogfight_select`, `init_dogfight`, … (0.7 KB) |
+| Level select: "Free Fly" (Icy Outpost, now Dawn Duel's level) and "Pylon Racing" (Bounty Beach, Frosty Lake, Magma Mainland, Criss-Cross Cove, now Beach Race 2) | `title_levsel.s`: `level_select`, `init_levsel`, … (0.6 KB) |
+| Dog Fights and Battle select: six icons each, named Deadly Dogfight, Focal Feud / Base Battle, Swamp Showdown, Hatch Match, the rest question marks | `title_dogfight.s`: `dogfight_select`, `init_dogfight`, … (0.7 KB) |
 | Small-font text renderer | `smallfont.s`: `plot_small_text`, … |
 
 **Unreferenced:** `init_story`, `init_dogfight`, `start_game` (title_charsel.s),

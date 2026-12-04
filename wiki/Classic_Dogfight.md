@@ -35,12 +35,12 @@ The ground is a wide ring of dark rock around a lake of lava, with more lava out
 
 | Object | Where |
 |---|---|
-| 4 start positions | on the ring at its four compass points, 15 units up |
+| 4 start positions | at the top, bottom, left and right of the ring, 15 units up, numbered for four planes, each facing the middle |
 | 4 gun upgrades (`GUN_UPGRADE_1`) | at the ring's four outer corners, each over the strip of lava between the ring and a small islet of rock |
 | 4 fireball arcs (`LAVA_FIREBALL_ARC`) | on the same four spots as the gun upgrades, at ground level |
 | 1 prize point (`PRIZE_POINT`) | on a small island of its own in the lake |
 
-So each gun upgrade was to hang over a gap that fireballs leap across, and the prize waits in the middle. None of these three types has any code, so the build creates none of them: the course starts like a race between four planes with nothing to race for.
+So the four planes start facing one another across the lake, each gun upgrade was to hang over a gap that fireballs leap across, and the prize waits in the middle. None of these three types has any code, so the build creates none of them: the course starts like a race between four planes with nothing to race for.
 
 ## In the story
 

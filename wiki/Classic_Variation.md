@@ -20,9 +20,17 @@ Classic Variation has a drawn map with 4 start positions and a one-point stub ro
 
 ## Notes
 
-- A drawn arena with four start positions and nothing else.
+- A drawn arena with four start positions and nothing else (below).
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+
+## The arena
+
+The ground is a keep courtyard with a grey floor, under the same ring of castle walls as [Dark Tower](Dark_Tower.md). A stone-banked channel of water runs around it in a loop with squared corners, widening into eight octagonal pools, each with a barred grille in the middle. From the top of the loop one arm runs up to a patch of bare rock at the top edge, and another runs straight down to a round rocky basin in the centre of the map. Six squares of green chequered paving lie inside and below the loop. The layout is symmetrical from left to right.
+
+Four start positions are placed, one at the middle of each edge of the map, at ground level. They are unfinished: all four carry the player's number and the same heading, so the player gets one of them and the three computer planes get none and begin at the map's edge.
+
+Nothing else is placed, the course has no menu picture, and its name only says that it is a variation on [Classic Dogfight](Classic_Dogfight_(Jungle_01).md).
 
 ## Navigation
 

@@ -42,7 +42,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 33 | `LAKE_TREE` | `STATIC` | 5 on [Peaceful Passage](Peaceful_Passage.md), 4 on [Focal Feud](Focal_Feud.md) | scenery (fir trees) |
 | 34 | `LAKE_GUN` | *none* | 1 on [Peaceful Passage](Peaceful_Passage.md) | on the spot the HUD map marks with a cross |
 | 35 | `GUN_POINT` | `START_POS` | nowhere | borrows the start position's code; placed nowhere |
-| 36 | `NEST_POINT` | *none* | 5 on [Focal Feud](Focal_Feud.md) |  |
+| 36 | `NEST_POINT` | *none* | 5 on [Focal Feud](Focal_Feud.md) | one beside each start corner and one in the centre |
 | 37 | `HUD_MAP` | `HUD_MAP` | by the game | HUD: course map |
 | 38 | `HUD_WEAPON` | `HUD_WEAPON` | by the game | HUD: item icons |
 | 39 | `HUD_COUNTER` | `HUD_COUNTER` | by the game | HUD: counter |
@@ -112,7 +112,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 - **Dark Tower's boss.** Types 21 to 26 are all placed on [Dark Tower](Dark_Tower.md) and nowhere else: four flames, four "K power points", four "K switches", eight "K missiles", four pillars and one `KEEP_K_MECHAHEAD`. Going by the names, the last task of [Back to the Light](Back_to_the_Light.md) was to be a fight against a mechanical head of K. Rool, with missiles, switches and power points. The course's menu picture, `krools_darktower`, shows exactly that: a giant mechanical K. Rool head between pillars, firing missiles. None of the six has any code or graphics.
 - **Crackpot Keep's keys.** The other Keep types are a mine (with code and a graphic, placed nowhere), a grill and a keyhole (names only). They match the first test of [K. Rool's Gold](K._Rool's_Gold.md), which the story's text sets in [Crackpot Keep](Crackpot_Keep.md): four keys to collect among mines, for a stone locked under a grille.
 - **Prize points.** One `PRIZE_POINT` is placed on each of five story tasks (Beach Barricade, Farm Feud, Hair Raising Rescue, Grub Grab and Classic Dogfight) and on nothing else.
-- **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud.
+- **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud. On [Dawn Duel](Dawn_Duel.md) each hangs in the gap between two trees, and on [Classic Dogfight](Classic_Dogfight.md) each is over a fireball arc.
 - **Challenge coins.** Bounty Beach, the first race, has six `CHALLENGE_COIN`s around it, the only ones in the build. (*Diddy Kong Racing* had a Silver Coin Challenge, in which a racer had to collect eight coins around a course and win.)
 - **Beach Barricade** was to have crates and a "nasty bird"; **Classic Dogfight** arcs of fireballs; **Swamp Showdown** hoops; **Peaceful Passage** a gun, on an island its HUD map still shows.
 - **Whisper Woods' leftovers.** `HAUNTED_MUSHROOM` and `HAUNTED_JUMPING_TREE` match sound effects nothing plays (a mushroom being hit, a tree wobbling and laughing). The mushroom has a sprite but is placed nowhere; the jumping tree is in the build only as ordinary scenery.

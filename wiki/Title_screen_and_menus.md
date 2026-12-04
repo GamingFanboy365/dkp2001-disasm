@@ -29,7 +29,25 @@ The coin is always the thumbs-up "hand" coin. The build also has a question-mark
 
 ## Options screen
 
-"CHOOSE CONTROL METHOD" offers D-PAD and TILT MOTION. Its backdrop is a beach with a banner reading "START" strung between two palms (`tournament_background`), so START shows through behind the menu text. The same backdrop is loaded by an older level-select screen that is never used.
+"CHOOSE CONTROL METHOD" offers D-PAD and TILT MOTION. Its backdrop is a beach with a banner reading "START" strung between two palms (`tournament_background`), so START shows through behind the menu text. The same backdrop is loaded by an older level-select screen that is never used (below).
+
+## The older screens
+
+Before the C front-end's lists, the assembly front-end had screens of its own for choosing a course. Their code and text are still in the ROM, but nothing reaches them: the steps that led to them now lead to the newer lists.
+
+**Level select** (`title_levsel.s`). Under the heading "SELECT LEVEL" it lists five courses in two groups, and then goes on to the control-method screen:
+
+| Group | Name | Starts |
+|---|---|---|
+| Free Fly | ICY OUTPOST | level 9, now the arena [Dawn Duel](Dawn_Duel.md) |
+| Pylon Racing | BOUNTY BEACH | level 1, [Bounty Beach](Bounty_Beach.md) |
+| Pylon Racing | FROSTY LAKE | level 8, [Frosty Lake](Frosty_Lake.md) |
+| Pylon Racing | MAGMA MAINLAND | level 5, [Magma Mainland](Magma_Mainland.md) |
+| Pylon Racing | CRISS-CROSS COVE | level 2, now [Beach Race 2](Beach_Race_2.md) |
+
+Two of the names are found nowhere else in the build. Icy Outpost is the snow course that became a dogfight arena, and Criss-Cross Cove is the second beach course, whose pylons do lay out a figure of eight; in the newer menus it has only the placeholder name "BEACH RACE 2".
+
+**Dog Fights and Battle select** (`title_dogfight.s`). Six icons in two rows of three, with names for two dogfights (Deadly Dogfight, Focal Feud) and three battles (Base Battle, Swamp Showdown, Hatch Match) and question marks for the rest. See [Dog Fights](Dog_Fights.md).
 
 ## Pause menu
 

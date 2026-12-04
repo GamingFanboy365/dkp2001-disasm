@@ -30,6 +30,28 @@ Objects placed on it:
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
+## The arena
+
+The ground is a green island in a blue sea, nearly cut in two by a river that winds in from the right-hand side, with a wooden bridge across the river's mouth. Four big tree stumps and a scattering of small ones, bushes and stones are painted on the grass.
+
+| Object | Where |
+|---|---|
+| 4 start positions | over the sea at the four corners of the map |
+| 5 nest points (`NEST_POINT`) | one close to each of the four start positions, and one at the exact centre of the map |
+| 4 trees (`LAKE_TREE`), 1 tide | around the shore |
+
+So each plane was to start in its own corner with a nest close by, and a fifth nest stood in the middle. The nest point is a type with no code, and it is placed nowhere else, so what the nests were for isn't recorded. (On [Hatch Match](Hatch_Match.md), a farm course, nests are where eggs are to be delivered, but those are a different type.)
+
+The start positions are unfinished, as on [Classic Variation](Classic_Variation.md): all four carry the player's number, so the three computer planes get none and begin at the map's edge.
+
+## The picture
+
+The menu picture (`focal_feud`) shows Donkey Kong in the foreground, looking up in alarm with shots bursting all around him, while three planes come at him out of the sky: Diddy's, K. Rool's and Krunch's. It is three against one.
+
+## The name
+
+The name goes back to the older Dog Fights screen, which nothing reaches ([Dog Fights](Dog_Fights.md)): it is one of only two dogfights named there, and its icon there is a plane's black silhouette in the middle of a red and white target. With the picture, that suggests a fight in which everyone goes for one plane, though the nest in the middle of the map is a focal point of another kind.
+
 ## Navigation
 
 | Previous | Dog Fights | Next |

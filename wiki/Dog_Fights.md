@@ -9,11 +9,37 @@
 | 3 | [Classic Variation](Classic_Variation.md) | D-3 | 13 |
 | 4 | [Focal Feud](Focal_Feud.md) | D-4 | 17 |
 
+## The arenas
+
+| Arena | Ground | Start positions | Placed on it | Menu picture |
+|---|---|---|---|---|
+| [Classic Dogfight (Jungle 01)](Classic_Dogfight_(Jungle_01).md) | a ruined temple courtyard | 1 | nothing | K. Rool flying through jungle ruins |
+| [Dawn Duel](Dawn_Duel.md) | snow around a three-lobed lake | 4, in a row, numbered for four planes | 11 trees; 3 gun upgrades, each between two trees | Diddy flying over K. Rool's and Krunch's crashed planes |
+| [Classic Variation](Classic_Variation.md) | a keep courtyard with water channels | 4, one at the middle of each edge, none assigned | nothing | question mark |
+| [Focal Feud](Focal_Feud.md) | a green island with a river and a bridge | 4, one in each corner, none assigned | 5 nest points, 4 trees, a tide | Donkey Kong under fire from three planes |
+
+Only Dawn Duel is set up for four planes. On Classic Variation and Focal Feud all four start positions carry the player's number, so the three computer planes get none and begin at the map's edge. Gun upgrades and nest points are types with no code ([Object types](Object_types.md)), so nothing an arena places beyond scenery ever appears.
+
 ## In the build
 
-The build has no dogfight rules. Picking an arena starts an ordinary race there; with no start hoop or pylons it never ends, and the computer planes have no start positions on most arenas and fly their stub routes along the ground. Most of the arenas also hang the original build when started from the menus, as they have no camera fly-in path. Only Dawn Duel has routes for computer planes (five 18-point routes).
+The build has no dogfight rules. Picking an arena starts an ordinary race there, with "GET READY", a place indicator and the pylon counter; with no start hoop or pylons it never ends. Most of the arenas also hang the original build when started from the menus, as they have no camera fly-in path. Only Dawn Duel has routes for computer planes (five 18-point routes, all the same lap around its lake); on the others they follow a one-point stub along the ground.
 
 The arenas' labels follow the same difficulty tiers as the Racing worlds (NOVICE, PRO PILOT, VETERAN, ACE).
+
+## The older Dog Fights screen
+
+The older, assembly-language front-end still has its own screen for this mode (`title_dogfight.s`), which nothing reaches any more: the mode menu's "go to dogfight mode" step now leads to the character select and the newer lists. The screen served both Dog Fights and [Battle](Battle.md). It shows six square icons in two rows of three over the character select's backdrop, with the highlighted one's name in the big font, and its text table has six names for each mode:
+
+| | Dog Fights | Icon | Battle | Icon |
+|---|---|---|---|---|
+| 1 | DEADLY DOGFIGHT | a pilot in a red flying helmet and goggles, in a yellow plane, with planes silhouetted against the clouds | BASE BATTLE | a green cannon firing up at two planes |
+| 2 | FOCAL FEUD | a plane's black silhouette in the middle of a red and white target | SWAMP SHOWDOWN | the swamp's red, pop-eyed target beast, with planes silhouetted in the sky |
+| 3 | *(placeholder)* | question mark | HATCH MATCH | three coloured eggs in a nest |
+| 4–6 | *(placeholder)* | question mark | *(placeholder)* | question mark |
+
+So when that screen was made, six dogfights and six battles were planned and only two and three had been named. Focal Feud, Swamp Showdown and Hatch Match are still in the menus. "Deadly Dogfight" and "Base Battle" are in no other list; the menus' first dogfight is called Classic Dogfight.
+
+Choosing anything on the old screen starts level 3 (a placeholder: every icon leads to the same course).
 
 ---
 *Categories: Modes* · [Home](Home.md)
