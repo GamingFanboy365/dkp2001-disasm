@@ -23,7 +23,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 14 | `GUN_UPGRADE_1` | *none* | 8 on 3 courses | on three arenas |
 | 15 | `BEACH_PALMTREE` | `TREE` | 30 on 3 courses | scenery |
 | 16 | `BEACH_CRATE_POINT` | *none* | 4 on [Beach Barricade](Beach_Barricade.md) |  |
-| 17 | `BEACH_NASTYBIRD` | *none* | 1 on [Beach Barricade](Beach_Barricade.md) |  |
+| 17 | `BEACH_NASTYBIRD` | *none* | 1 on [Beach Barricade](Beach_Barricade.md) | placed 10 units off the ground |
 | 18 | `KEEP_MINE` | `MINE` | nowhere | a mine with a countdown; ignores planes |
 | 19 | `KEEP_GRILL` | *none* | nowhere | a name only |
 | 20 | `KEEP_KEYHOLE` | *none* | nowhere | a name only |
@@ -51,7 +51,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 42 | `HUD_STATUS` | `HUD_STATUS` | by the game | HUD: banners |
 | 43 | `HUD_BANANA` | `HUD_BANANA` | by the game | HUD: banana count |
 | 44 | `BOUNCING_BOMB` | `BOUNCING_BOMB` | nowhere | a bomb that bounces to a stop; ignores planes |
-| 45 | `BEACH_GUN` | `BEACH_GUN` | 1 on [Beach Barricade](Beach_Barricade.md) | a gun on Beach Barricade; minimal code |
+| 45 | `BEACH_GUN` | `BEACH_GUN` | 1 on [Beach Barricade](Beach_Barricade.md) | drawn (a gun hut), but does nothing |
 | 46 | `BEACH_HUT` | *none* | 2 on [Beach Race 2](Beach_Race_2.md), 1 on [Bounty Beach](Bounty_Beach.md) | placed on both beach races, but the type has no class: see below |
 | 47 | `SNOW_IGLOO` | `BEACH_HUT` | nowhere | has the hut's code, but is placed nowhere: see below |
 | 48 | `LAKE_WIGWAM` | *none* | 1 on [Peaceful Passage](Peaceful_Passage.md) | placed on Peaceful Passage, but the type has no class: see below |

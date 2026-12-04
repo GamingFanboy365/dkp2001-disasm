@@ -195,6 +195,11 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   royal bird 30 (`evilghost`, borrowed). Unused: 38 `swamp_frog_hanging`, 41
   `swamp_target_mon_hit`. Grub Grab's menu picture shows the plan (grub, big bird, crowned
   chick in a nest, Dixie).
+- **Beach Barricade** (level 3; `act_beach.c`, the same template): the beach gun (45, class
+  6 with no act: `act_beach_gun` is unreferenced) gets sprite 8 `gunhut` (16 facings), scale 60
+  and a hit cylinder; its react is empty. It stands at (512, 512), the prize point at
+  (512, 5, 420), crate points at (152, 152), (824, 664), (376, 936), (624, 392), the nasty bird
+  at (512, 10, 48). `init_race_monitor` leaves HUD_POSITION (41) out on levels 3, 12 and 16.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

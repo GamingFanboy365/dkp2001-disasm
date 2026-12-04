@@ -22,7 +22,7 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 
 | Object | Where | Code |
 |---|---|---|
-| Beach gun | [Beach Barricade](Beach_Barricade.md) | minimal |
+| Beach gun | [Beach Barricade](Beach_Barricade.md) | drawn only (a gun hut) |
 | Chickens, rabbits, jumping vegetables | [Chicken Chase](Chicken_Chase.md) | yes |
 | Egg generators, nests, eggs, egg monitor, egg HUD | [Hatch Match](Hatch_Match.md) | eggs: yes (pick up, carry, drop); nests and HUD: none |
 | Ghosts | [Whisper Woods](Whisper_Woods.md) | basic |
