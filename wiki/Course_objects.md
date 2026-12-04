@@ -35,7 +35,7 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 
 - **Beach hut**: shows a hut on the two beach races, a wigwam on the first two lake courses and an **igloo** on the first two snow courses. Huts and a wigwam *are* placed, but under type numbers the type table gives no class, so they never appear ([Object types](Object_types.md)).
 - **Turbo star** (the developers' `turbo`): a spinning gold star. Touching it gives a speed boost, whichever way the plane is heading, with a "star collect" sound.
-- **Keep mine**: steps through three states on a countdown, but does nothing when a plane touches it.
+- **Keep mine**: a grey ball with red eyes and blue spikes. It waits a moment, rises 20 units out of the ground and stays there, and does nothing when a plane touches it. It belongs to the key test of [K. Rool's Gold](K._Rool's_Gold.md) ([Crackpot Keep](Crackpot_Keep.md)).
 - **Bouncing bomb**: falls, bounces lower each time and disappears once it settles; it too ignores planes.
 - **Bonus item**: the same gold star (on [Peaceful Passage](Peaceful_Passage.md)'s level, the green face of the special-item pickup instead), rising from where it starts and gone after a moment. Anything that flies into it makes it vanish, with the "star collect" sound if it is the player, and it gives nothing.
 - **Beacon**: its source file (`act_beacon.c`) survives, but its three functions only check their arguments, and nothing in the build refers to them.

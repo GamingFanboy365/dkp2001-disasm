@@ -35,6 +35,8 @@ Objects placed on it:
 - The first course of the first world, and one of the build's six finished races.
 - Its Japanese name in the build's second name table reads ?くわくビーチ: the first character uses a code the menu font leaves blank, so it was almost certainly meant to read わくわくビーチ (roughly "Exciting Beach").
 
+- [K. Rool's Gold](K._Rool's_Gold.md)'s story text sets its fourth test here: finding and shooting the real lamp of "the Ultimate Magic Man", with huts to shoot for extras. The course does have one hut placed on it, which the build never creates. In the Stories menu the fourth course is [Flawed Genie'us](Flawed_Genie'us.md) instead.
+
 ## Navigation
 
 | Previous | Sleepy Shores | Next |

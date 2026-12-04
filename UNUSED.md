@@ -88,7 +88,11 @@ The game has two front-ends:
   Nakaka, Nukuku and Nokoko) each set him a test to win one of the magic stones that open the
   doors; the first is collecting four keys among mines in Crackpot Keep. It ends with the doors
   opening on a sea of gold. Print it from your ROM with `python3 tools/story_text.py baserom.gba`.
-- **Story map pieces:** `beach_grow`, `keep_grow`, `haunted_woods_02`, `genie_lamp_anim`.
+- **Story map pieces:** `keep_grow`, `haunted_woods_02`, `beach_grow`, `genie_lamp_anim`: the four
+  places on the story's map (a keep, a haunted tree, a palm island and a genie's lamp), each
+  growing as its test is given. They follow the story's text, not the four courses the Stories
+  menu lists (`wiki/K._Rool's_Gold.md`).
+- **A second mine palette**, `mine2` (palette 29): no sprite uses it.
 - **Old title and menu art:** `KroolBG` (Krool's Gold background, 21 KB), `CharSelect` (a
   full-screen 16-bit sky, sea and hills backdrop, 97 KB), `twit_bunch`, `bamboobarrel`, `cloudburst`,
   `blast1`, `backok`, the `Heads` palette.

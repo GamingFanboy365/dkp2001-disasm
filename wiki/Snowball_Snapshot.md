@@ -20,9 +20,17 @@ Snowball Snapshot has no real course. Its ground is a placeholder: a plain fill 
 
 ## Notes
 
-- Its name suggests a photography task. The picture named `snowballsnapshot` exists but is used for [Frosty Lake](Frosty_Lake.md).
+- The picture named `snowballsnapshot` exists but is used for [Frosty Lake](Frosty_Lake.md) (below).
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+
+## The picture
+
+A picture named after this course exists (`snowballsnapshot`), but the menus show it for [Frosty Lake](Frosty_Lake.md) and give this course the question mark. It shows Cranky Kong in a blue plane with orange wings, flying low over a frozen lake between giant snowballs, with snowy fir trees and a "START" banner behind him. There is no camera in it, and nothing else in the build says what the "snapshot" was.
+
+## In the story
+
+The menu lists this as the third course of [K. Rool's Gold](K._Rool's_Gold.md). The story's third test, set by the Guardian Nukuku for the Ice Stone, is a fight: destroy all the "allies" guarding the prize. Its text names the place "Crystal Coast", which is no course in the build, but one of its tips says that snow mounds hide power-ups, so it was a snow course like this one. If "snapshot" meant a quick shot, the name fits the test.
 
 ## Navigation
 

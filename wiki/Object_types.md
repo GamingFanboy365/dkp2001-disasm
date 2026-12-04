@@ -24,7 +24,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 15 | `BEACH_PALMTREE` | `TREE` | 30 on 3 courses | scenery |
 | 16 | `BEACH_CRATE_POINT` | *none* | 4 on [Beach Barricade](Beach_Barricade.md) |  |
 | 17 | `BEACH_NASTYBIRD` | *none* | 1 on [Beach Barricade](Beach_Barricade.md) | placed 10 units off the ground |
-| 18 | `KEEP_MINE` | `MINE` | nowhere | a mine with a countdown; ignores planes |
+| 18 | `KEEP_MINE` | `MINE` | nowhere | a spiked mine that rises out of the ground; ignores planes |
 | 19 | `KEEP_GRILL` | *none* | nowhere | a name only |
 | 20 | `KEEP_KEYHOLE` | *none* | nowhere | a name only |
 | 21 | `KEEP_FLAME` | *none* | 4 on [Dark Tower](Dark_Tower.md) |  |
@@ -110,7 +110,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 ## What the names show
 
 - **Dark Tower's boss.** Types 21 to 26 are all placed on [Dark Tower](Dark_Tower.md) and nowhere else: four flames, four "K power points", four "K switches", eight "K missiles", four pillars and one `KEEP_K_MECHAHEAD`. Going by the names, the last task of [Back to the Light](Back_to_the_Light.md) was to be a fight against a mechanical head of K. Rool, with missiles, switches and power points. The course's menu picture, `krools_darktower`, shows exactly that: a giant mechanical K. Rool head between pillars, firing missiles. None of the six has any code or graphics.
-- **Crackpot Keep's keys.** The other Keep types are a mine (with code, placed nowhere), a grill and a keyhole (names only). [K. Rool's Gold](K._Rool's_Gold.md)'s story text sets its first test in Crackpot Keep: collecting four keys among mines.
+- **Crackpot Keep's keys.** The other Keep types are a mine (with code and a graphic, placed nowhere), a grill and a keyhole (names only). They match the first test of [K. Rool's Gold](K._Rool's_Gold.md), which the story's text sets in [Crackpot Keep](Crackpot_Keep.md): four keys to collect among mines, for a stone locked under a grille.
 - **Prize points.** One `PRIZE_POINT` is placed on each of five story tasks (Beach Barricade, Farm Feud, Hair Raising Rescue, Grub Grab and Classic Dogfight) and on nothing else.
 - **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud.
 - **Challenge coins.** Bounty Beach, the first race, has six `CHALLENGE_COIN`s around it, the only ones in the build. (*Diddy Kong Racing* had a Silver Coin Challenge, in which a racer had to collect eight coins around a course and win.)
@@ -123,6 +123,8 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 Types 46, 47 and 48 are `BEACH_HUT`, `SNOW_IGLOO` and `LAKE_WIGWAM`. The hut's code draws the right one for the course it is on: a hut on the two beach races, a wigwam on the first two lake courses, an igloo on the first two snow courses. The courses' object lists agree with it: a beach hut is placed on [Bounty Beach](Bounty_Beach.md), two on [Beach Race 2](Beach_Race_2.md), and a wigwam on [Peaceful Passage](Peaceful_Passage.md).
 
 But the type table gives the hut's class only to type 47, the igloo, which no course places. Types 46 and 48 have no class, so the four huts that are placed are never created, and none of the three is ever seen.
+
+The hut's code checks whether it has been shot and, if so, marks it as shot; about twenty lines of the source after that produce no code (they were commented out or switched off), so nothing more happens. The animation table has an animation for each of the three (`hut_shot`, `wigwam`, `igloo`), in which the building squashes and stretches; each of the three is drawn with a pair of eyes. [K. Rool's Gold](K._Rool's_Gold.md)'s story text has tips about shooting huts for extras and about snow mounds hiding power-ups.
 
 ## See also
 

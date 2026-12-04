@@ -20,9 +20,17 @@ Fly Like the Wind has no real course. Its ground is a placeholder: a plain fill 
 
 ## Notes
 
-- A placeholder course that nevertheless has a finished menu picture.
+- A placeholder course that nevertheless has a finished menu picture (below).
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+
+## The picture
+
+The course has a finished menu picture (`fly_like_the_wind`), the only clue to what the task was. Against streaming yellow speed lines, a Kremling in a green plane with a striped nose and painted teeth flies neck and neck with a big brown bird of prey wearing flying goggles. Behind the plane is a red and yellow ring, drawn like the game's air boosters, as if the plane had just shot through it. With the name, it looks like a race against the bird.
+
+## In the story
+
+The menu lists this as the second course of [K. Rool's Gold](K._Rool's_Gold.md), but the story's text describes nothing like it: its second test is a rescue in [Whisper Woods](Whisper_Woods.md), and none of its four tests is a race. The desert suits that test's prize, the Earth Stone.
 
 ## Navigation
 

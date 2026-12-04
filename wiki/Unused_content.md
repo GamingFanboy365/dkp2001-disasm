@@ -19,7 +19,9 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 ## Stories
 
 - **The whole of [K. Rool's Gold](K._Rool's_Gold.md)**: about 2,200 words of story text, with its cut-scene pictures, the four [Guardians of the Gate](Guardians_of_the_Gate.md) and their podiums, and a story-mode engine with maps and paths. None of it is shown: [Stories](Stories.md) just starts a course.
-- Pictures for story maps: `beach_grow`, `keep_grow`, `haunted_woods_02` and a genie's lamp animation.
+- The story's map: a keep, a haunted tree, a palm-tree island and a genie's lamp (`keep_grow`, `haunted_woods_02`, `beach_grow`, `genie_lamp_anim`), each growing as its test is given, joined by a dashed red path. They don't match the four courses the Stories menu lists.
+- The story's backdrop (`KroolBG`), with the only genie drawn in the build.
+- A second mine palette (`mine2`) that no sprite uses.
 
 ## Courses
 

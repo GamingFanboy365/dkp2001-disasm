@@ -265,6 +265,36 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Music:** seven songs share one instrument set (`vgroup0`); their first header byte is the
   track count (8, 6, 7, 7, 5, 6, 6).
 
+- **K. Rool's Gold's story script** (`title_story.s`, `data/data.s`). `STORY_STAGE` indexes
+  4-byte entries from `krool_stage0`, and the later parts simply follow it in ROM, each part
+  followed by its three fail scenes: `krool_stage1` at 50, `krool_stage2` 77, `krool_stage3` 105,
+  `krool_end_stage` 133. An
+  entry is a text word (bit 0 clear text, bit 1 keep it, else page = high byte) and a scene word:
+  bit 0 set = cut scene (bits 1-5 picture from `krool_frames`, 9-13 overlay, 6-8 transition flags), clear =
+  map (bits 1-4 which places are already grown, 5-7 action: 1 extend the path, 2-5 grow place
+  0-3, 0 wait for A; bits 8-10 path already drawn, through `krool_path_len` 3/5/7). `0xFFFF`
+  starts a game, always with `game_level` 1. Every test's part ends that way; the three fail
+  scenes per test (text pages 0x19-0x1e, 0x2b-0x30, 0x3e-0x43, 0x51-0x56) are reached by
+  nothing. Guardian pictures by part: red (12), green (11), blue (8), yellow (14) for Nikiki,
+  Nakaka, Nukuku, Nokoko.
+- **The story's map**: `krool_loc_sprs` = `keep_grow`, `haunted_woods_02`, `beach_grow`,
+  `genie_lamp_anim` (12 frames each) at `krool_locations` (134,8) (180,8) (160,42) (200,42);
+  `krool_path` is seven 4-byte pieces (frame, flip, x, y) drawn with `line_frames`. The last two
+  sprites have an opaque blue background. Seen by poking `STORY_STAGE` (0x020000e8) to 36, 63, 91
+  and 119 in the fixed build's story and pressing A.
+- **Three plans for the four tests.** Map: keep, haunted tree, palm island, lamp. Text: Crackpot
+  Keep (keys, mines, grille; Fire Stone), Whisper Woods (rescue Keepers from Giant Ghosts; Earth),
+  "Crystal Coast" (destroy the allies, snow mounds; Ice), Bounty Beach (the Magic Man's lamps,
+  huts; Sun). Menu: Lava 01, Desert 00, Snow 02, Beach 03, which are the four stones' elements
+  in order. Pieces that exist: `KEEP_MINE` (sprite 93 `mine`, waits 90 ticks, rises 64/256 a tick
+  for 80, then idles; empty react; `PAL_MINE2` used by nothing and not in the sprite's colour
+  order), the names `KEEP_GRILL` / `KEEP_KEYHOLE`; Lava 01's four start positions, four
+  `GUN_UPGRADE_1` over `LAVA_FIREBALL_ARC`s at the corners and a `PRIZE_POINT` on the lake's
+  island; the hut's shot check (`act_beachhut`: `ptcl_hit` sets state 1, then source lines 73-93
+  produce no code) and `ANI_HUT_SHOT` / `ANI_WIGWAM` / `ANI_IGLOO`; the genie on `KroolBG`.
+  `fly_like_the_wind` shows a Kremling's plane racing a goggled bird past an air booster.
+  Level 14's ground carries a different arrangement of Dark Tower's arena pieces.
+
 ## Resolved: slow on DS Lite (GBARunner3), fine on a GBA
 
 The owner found Bounty Beach slow on a DS Lite running GBARunner3 (from a DSpico), and then found

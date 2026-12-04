@@ -30,6 +30,7 @@ Objects placed on it:
 ## Notes
 
 - One of the six finished races, but it has no place in the menus' course table, so only the debug menu reaches it. It has a finished menu picture (`small_haunted`) that never appears.
+- [K. Rool's Gold](K._Rool's_Gold.md)'s story text sets its second test here, and a haunted tree is the second place on that story's map. The test is a rescue: the "Keepers of the Stone" who live in the woods are being attacked by Giant Ghosts, and the player lands to pick them up, three at a time, stunning ghosts with gunfire. No Keepers exist in the build, and nothing on this course can be rescued. The nearest thing is the soul game on [Hair Raising Rescue](Hair_Raising_Rescue.md).
 - Five ghosts haunt the course; their behaviour is very basic. Its Japanese name is ささやきのもり ("Whispering Forest").
 
 ## See also

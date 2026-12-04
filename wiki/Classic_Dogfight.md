@@ -29,6 +29,23 @@ Objects placed on it:
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
+## The arena
+
+The ground is a wide ring of dark rock around a lake of lava, with more lava outside it and glowing hot spots dotted over the rock. Everything on it is laid out evenly around the ring:
+
+| Object | Where |
+|---|---|
+| 4 start positions | on the ring at its four compass points, 15 units up |
+| 4 gun upgrades (`GUN_UPGRADE_1`) | at the ring's four outer corners, each over the strip of lava between the ring and a small islet of rock |
+| 4 fireball arcs (`LAVA_FIREBALL_ARC`) | on the same four spots as the gun upgrades, at ground level |
+| 1 prize point (`PRIZE_POINT`) | on a small island of its own in the lake |
+
+So each gun upgrade was to hang over a gap that fireballs leap across, and the prize waits in the middle. None of these three types has any code, so the build creates none of them: the course starts like a race between four planes with nothing to race for.
+
+## In the story
+
+This is the first course the menu lists for [K. Rool's Gold](K._Rool's_Gold.md), but the story's text puts its first test somewhere else, collecting keys in [Crackpot Keep](Crackpot_Keep.md). A fight is the story's *third* test, set by the Guardian Nukuku: destroy every one of the "allies" who guard the prize, to find out where the prize really is. That is the kind of task this arena is laid out for (four planes, gun upgrades, and a prize point out of reach in the lake), although the text gives that test a snowy setting. The lava suits the first test's prize, the Fire Stone.
+
 ## Navigation
 
 | Previous | K. Rool's Gold | Next |
