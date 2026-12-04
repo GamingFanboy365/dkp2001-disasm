@@ -24,9 +24,36 @@ Objects placed on it:
 
 ## Notes
 
-- The last task of [Back to the Light](Back_to_the_Light.md). The arena is a square machine-like courtyard: circuit-board plating, red cables running to a large central machine, hazard-striped pads and a ring of stone path. Its 25 objects sit on spots drawn for them, but none of their types has code, so the game doesn't even create them.
-- The developers' names for those objects say what the task was to be: a `KEEP_K_MECHAHEAD` at the centre, with four `KEEP_K_POWERPOINT`s, four `KEEP_K_SWITCH`es, eight `KEEP_K_MISSILE`s, four `KEEP_FLAME`s and four `KEEP_PILLAR`s around it. Going by them, it was a fight against a mechanical head of K. Rool ([Object types](Object_types.md)).
-- Its menu picture's asset is named `krools_darktower` ("K. Rool's Dark Tower").
+- The last task of [Back to the Light](Back_to_the_Light.md), whose pilot is [Dixie Kong](Dixie_Kong.md).
+- None of the task's six object types has any code, and no graphics were made for them, so the game creates nothing: the course is an empty castle courtyard that starts like a race with nothing to race for. Its HUD has no place indicator and its course map is a blank.
+
+## The planned fight
+
+Three things in the build agree on what Dark Tower was to be.
+
+**The picture.** The menu picture (`krools_darktower`, "K. Rool's Dark Tower") shows a giant mechanical head of K. Rool, with goggles on top, set between tall blue pillars in a dark hall. Red-and-yellow missiles fly out from it, and a small red plane flies below.
+
+**The names.** The developers' names for the 25 objects are a `KEEP_K_MECHAHEAD`, four `KEEP_PILLAR`s, eight `KEEP_K_MISSILE`s, four `KEEP_FLAME`s, four `KEEP_K_SWITCH`es and four `KEEP_K_POWERPOINT`s ([Object types](Object_types.md)).
+
+**The ground.** Every object sits on a feature painted into the map for it, in a layout that is symmetrical about the centre:
+
+| Object | Where | What is painted there |
+|---|---|---|
+| The K mecha-head | the exact centre, 15 units off the ground | a large machine platform with a hazard-striped edge and red cables around it |
+| 4 pillars | the platform's four corners | a brown block at each corner |
+| 8 K missiles | a ring around the platform | a green pad with a round hole, like a launch tube |
+| 4 flames | the middle of each edge of the arena | a brown grille |
+| 4 K switches | set in from each corner, where the stone path turns | a blue hazard-striped pad with a burst sign |
+| 4 K power points | the four far corners | a red gem in a gold hexagon, with a red cable running from it across the corner block |
+
+A square stone path joins the four switch pads, and the single start position is on open floor to one side.
+
+Put together, it looks as though the head was to sit in the middle between its pillars with missiles launching from the eight tubes and flames at the edges of the arena, and the switches and power points in the corners were presumably the player's way of fighting back. How it was to play isn't recorded: there is no code, and no text for this story. One sound effect that nothing plays is named `LIGHT_ON_OFF`, which may belong here, given the story's name.
+
+## Other notes
+
+- The sky is a ring of castle walls with flags marked "K".
+- The Keep theme has its own tune, `three_castle_tune_008`, which the build never plays ([Music](Music.md)).
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

@@ -200,6 +200,15 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   and a hit cylinder; its react is empty. It stands at (512, 512), the prize point at
   (512, 5, 420), crate points at (152, 152), (824, 664), (376, 936), (624, 392), the nasty bird
   at (512, 10, 48). `init_race_monitor` leaves HUD_POSITION (41) out on levels 3, 12 and 16.
+- **Dark Tower as Rare laid it out** (level 12, `obj_keep_00`; no classes, no sprites): records
+  are a type only. `KEEP_K_MECHAHEAD` at (512, 15, 512) on the central machine platform;
+  `KEEP_PILLAR` at (400|624, 400|624), the platform's corner blocks; `KEEP_K_MISSILE` at
+  (252, 404), (252, 620), (404, 252), (404, 772), (620, 252), (620, 772), (772, 404),
+  (772, 620), the green tube pads; `KEEP_FLAME` at (64|960, 512) and (512, 64|960), the
+  grilles; `KEEP_K_SWITCH` at (152|872, 152|872), the blue burst pads; `KEEP_K_POWERPOINT` at
+  (24|1000, 24|1000), the red gems with cables; start at (624, 928). The menu picture
+  `krools_darktower` shows the mecha head between pillars firing missiles. Our Dark Tower
+  (updates) reuses these spots for its own objects.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

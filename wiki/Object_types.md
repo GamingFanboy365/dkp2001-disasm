@@ -109,7 +109,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 
 ## What the names show
 
-- **Dark Tower's boss.** Types 21 to 26 are all placed on [Dark Tower](Dark_Tower.md) and nowhere else: four flames, four "K power points", four "K switches", eight "K missiles", four pillars and one `KEEP_K_MECHAHEAD`. Going by the names, the last task of [Back to the Light](Back_to_the_Light.md) was to be a fight against a mechanical head of K. Rool, with missiles, switches and power points. (The course's menu picture is named `krools_darktower`.) None of the six has any code.
+- **Dark Tower's boss.** Types 21 to 26 are all placed on [Dark Tower](Dark_Tower.md) and nowhere else: four flames, four "K power points", four "K switches", eight "K missiles", four pillars and one `KEEP_K_MECHAHEAD`. Going by the names, the last task of [Back to the Light](Back_to_the_Light.md) was to be a fight against a mechanical head of K. Rool, with missiles, switches and power points. The course's menu picture, `krools_darktower`, shows exactly that: a giant mechanical K. Rool head between pillars, firing missiles. None of the six has any code or graphics.
 - **Crackpot Keep's keys.** The other Keep types are a mine (with code, placed nowhere), a grill and a keyhole (names only). [K. Rool's Gold](K._Rool's_Gold.md)'s story text sets its first test in Crackpot Keep: collecting four keys among mines.
 - **Prize points.** One `PRIZE_POINT` is placed on each of five story tasks (Beach Barricade, Farm Feud, Hair Raising Rescue, Grub Grab and Classic Dogfight) and on nothing else.
 - **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud.
