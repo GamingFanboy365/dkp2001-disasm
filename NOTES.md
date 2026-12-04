@@ -209,6 +209,14 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   (24|1000, 24|1000), the red gems with cables; start at (624, 928). The menu picture
   `krools_darktower` shows the mecha head between pillars firing missiles. Our Dark Tower
   (updates) reuses these spots for its own objects.
+- **Peaceful Passage** (level 16, `obj_lake_00`): placeholder ground ("S1-3"), but the objects
+  fit `__spr_hud_map_lake_00` (three islands, a cross on the long one), which `init_hud_map`
+  shows: `LAKE_GUN` (34, no class) at (512, 864) on the cross, five `LAKE_TREE`s around it,
+  `LAKE_WIGWAM` (48) at (784, 144) on the round island, six pickups on the islands, three
+  `START_POS` at (38, 549), (992, 64), (992, 864), all slot 0 (the player uses the first; the
+  computer planes get none and start at x 0). The menu picture shows a lake monster, diving
+  birds and Diddy; none of those has an object or a sprite. With `huts`, the wigwam now stands
+  at its spot on the placeholder water.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

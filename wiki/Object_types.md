@@ -40,7 +40,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 31 | `BONUS_STAR` | `AIR_TURBO` | nowhere | a gold star that gives a speed boost |
 | 32 | `BONUS_BANANA` | `BANANA` | 80 on 6 courses | a banana |
 | 33 | `LAKE_TREE` | `STATIC` | 5 on [Peaceful Passage](Peaceful_Passage.md), 4 on [Focal Feud](Focal_Feud.md) | scenery (fir trees) |
-| 34 | `LAKE_GUN` | *none* | 1 on [Peaceful Passage](Peaceful_Passage.md) |  |
+| 34 | `LAKE_GUN` | *none* | 1 on [Peaceful Passage](Peaceful_Passage.md) | on the spot the HUD map marks with a cross |
 | 35 | `GUN_POINT` | `START_POS` | nowhere | borrows the start position's code; placed nowhere |
 | 36 | `NEST_POINT` | *none* | 5 on [Focal Feud](Focal_Feud.md) |  |
 | 37 | `HUD_MAP` | `HUD_MAP` | by the game | HUD: course map |
@@ -114,7 +114,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 - **Prize points.** One `PRIZE_POINT` is placed on each of five story tasks (Beach Barricade, Farm Feud, Hair Raising Rescue, Grub Grab and Classic Dogfight) and on nothing else.
 - **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud.
 - **Challenge coins.** Bounty Beach, the first race, has six `CHALLENGE_COIN`s around it, the only ones in the build. (*Diddy Kong Racing* had a Silver Coin Challenge, in which a racer had to collect eight coins around a course and win.)
-- **Beach Barricade** was to have crates and a "nasty bird"; **Classic Dogfight** arcs of fireballs; **Swamp Showdown** hoops; **Peaceful Passage** a gun.
+- **Beach Barricade** was to have crates and a "nasty bird"; **Classic Dogfight** arcs of fireballs; **Swamp Showdown** hoops; **Peaceful Passage** a gun, on an island its HUD map still shows.
 - **Whisper Woods' leftovers.** `HAUNTED_MUSHROOM` and `HAUNTED_JUMPING_TREE` match sound effects nothing plays (a mushroom being hit, a tree wobbling and laughing). The mushroom has a sprite but is placed nowhere; the jumping tree is in the build only as ordinary scenery.
 - **Three kinds of pickup.** The developers called the common balloon `POWER_GENERAL`, the red DK ball `POWER_CHARACTER` and the green face `POWER_CHANCE` ([Items](Items.md)).
 

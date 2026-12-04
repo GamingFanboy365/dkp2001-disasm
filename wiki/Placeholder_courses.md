@@ -2,7 +2,7 @@
 
 Eighteen of the build's 41 courses have no real course. Each one's level map is a plain fill in its world's colours with a code painted across it in big letters, built from only 26 to 188 different metatiles (the drawn maps use 269 to 1,008). Every painted code is that course's slot in the menus: "R" for a Racing world or "S" for a story, then the world or story number and the course's position in it. Lava Race 2 reads "R3-2" and is the second course of the third world, Western Wastes; Flawed Genie'us reads "S3-4" and is the fourth task of the third story, K. Rool's Gold. All eighteen match, so the build records where each unfinished course was meant to go.
 
-They have one start position and a stub route for computer racers (one three-point route, or none). Only [Peaceful Passage](Peaceful_Passage.md) has anything more: three start positions, item balloons and some scenery. [Crackpot Keep](Crackpot_Keep.md)'s placeholder also has a drawing of Dark Tower's keep in the middle.
+They have one start position and a stub route for computer racers (one three-point route, or none). Only [Peaceful Passage](Peaceful_Passage.md) has anything more: three start positions, pickups, a few trees, and a HUD course map showing the three islands its objects were placed on. [Crackpot Keep](Crackpot_Keep.md)'s placeholder also has a drawing of Dark Tower's keep in the middle.
 
 | Level | Course | Painted code | Metatiles |
 |---|---|---|---|
