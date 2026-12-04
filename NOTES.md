@@ -187,6 +187,14 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   (falls, lands at y 0x500, state 0, hittable again). `move_player` (plane.c:538): a short B
   press while carrying clears bit 19 (drops the egg) instead of firing. Nest points (70) and
   `act_farm_egg_hud` are empty; the HUD's digits are constants (4 2 / 2 4 1 3).
+- **Swamp and jungle tasks** (`act_swamp.c`, `act_jungle.c`: one template, same line numbers):
+  each init sets a sprite, a scale and a hit cylinder; every act and react is empty, so the
+  objects are drawn and inert. Sprites: frog point 39 `swamp_frog_on_pad`, gun 40
+  `swamp_goo_gun_mon` (many facings), target beast 42 `swamp_target_mon_jump`, lily pad none;
+  grub hole 44 `jungel_worm_jump` (animates), crow point 25 (`ghost`, borrowed, at height 20),
+  royal bird 30 (`evilghost`, borrowed). Unused: 38 `swamp_frog_hanging`, 41
+  `swamp_target_mon_hit`. Grub Grab's menu picture shows the plan (grub, big bird, crowned
+  chick in a nest, Dixie).
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
   asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
   frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,

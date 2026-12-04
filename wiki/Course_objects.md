@@ -27,9 +27,9 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 | Egg generators, nests, eggs, egg monitor, egg HUD | [Hatch Match](Hatch_Match.md) | eggs: yes (pick up, carry, drop); nests and HUD: none |
 | Ghosts | [Whisper Woods](Whisper_Woods.md) | basic |
 | Happy-soul generators, happy souls, the [soul eater](Soul_eater.md), magic well, soul counter | [Hair Raising Rescue](Hair_Raising_Rescue.md) (a working game), [Ghost Grasp 2](Ghost_Grasp_2.md) (placed only) | yes |
-| Grub holes, crow points, the royal bird | [Grub Grab](Grub_Grab.md) | stubs |
-| Frog points, swamp gun, lily pad | [Swamp Swoop](Swamp_Swoop.md) | stubs |
-| Target beasts | [Swamp Showdown](Swamp_Showdown.md) | stubs |
+| Grub holes, crow points, the royal bird | [Grub Grab](Grub_Grab.md) | drawn only (the crow and royal bird with borrowed ghost graphics) |
+| Frog points, swamp gun, lily pad | [Swamp Swoop](Swamp_Swoop.md) | drawn only (the lily pad not even that) |
+| Target beasts | [Swamp Showdown](Swamp_Showdown.md) | drawn only |
 
 ## Objects with code that no course places
 

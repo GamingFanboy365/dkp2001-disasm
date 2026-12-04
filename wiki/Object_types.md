@@ -97,15 +97,15 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 88 | `HAUNTED_TREE` | `TREE` | 40 on 3 courses | scenery |
 | 89 | `JUNGLE_TREE` | `TREE` | 13 on [Grub Grab](Grub_Grab.md) | scenery |
 | 90 | `JUNGLE_STONEPILLAR` | `TREE` | 4 on [Grub Grab](Grub_Grab.md) | scenery |
-| 91 | `JUNGLE_GRUBHOLE` | `JUNGLE_GRUBHOLE` | 14 on [Grub Grab](Grub_Grab.md) | Grub Grab; stub code |
-| 92 | `JUNGLE_CROW_POINT` | `JUNGLE_CROWPOINT` | 13 on [Grub Grab](Grub_Grab.md) | Grub Grab; stub code |
-| 93 | `JUNGLE_ROYAL_BIRD` | `JUNGLE_ROYALBIRD` | 1 on [Grub Grab](Grub_Grab.md) | Grub Grab; stub code |
+| 91 | `JUNGLE_GRUBHOLE` | `JUNGLE_GRUBHOLE` | 14 on [Grub Grab](Grub_Grab.md) | drawn (a worm popping up), but does nothing |
+| 92 | `JUNGLE_CROW_POINT` | `JUNGLE_CROWPOINT` | 13 on [Grub Grab](Grub_Grab.md) | drawn with a borrowed ghost graphic; does nothing |
+| 93 | `JUNGLE_ROYAL_BIRD` | `JUNGLE_ROYALBIRD` | 1 on [Grub Grab](Grub_Grab.md) | drawn with the soul eater's graphic; does nothing |
 | 94 | `SWAMP_TREE` | `TREE` | 16 on [Swamp Swoop](Swamp_Swoop.md), 16 on [Swamp Showdown](Swamp_Showdown.md) | scenery |
-| 95 | `SWAMP_FROG_POINT` | `SWAMP_FROGPOINT` | 25 on [Swamp Swoop](Swamp_Swoop.md) | Swamp Swoop; stub code |
-| 96 | `SWAMP_GUN` | `SWAMP_GUN` | 1 on [Swamp Swoop](Swamp_Swoop.md) | Swamp Swoop; stub code |
+| 95 | `SWAMP_FROG_POINT` | `SWAMP_FROGPOINT` | 25 on [Swamp Swoop](Swamp_Swoop.md) | drawn (a frog on a lily pad), but does nothing |
+| 96 | `SWAMP_GUN` | `SWAMP_GUN` | 1 on [Swamp Swoop](Swamp_Swoop.md) | drawn (a "goo gun" monster), but does nothing |
 | 97 | `SWAMP_HOOP_POINT` | *none* | 8 on [Swamp Showdown](Swamp_Showdown.md) |  |
-| 98 | `SWAMP_TARGET_BEAST` | `SWAMP_TARGETBEAST` | 4 on [Swamp Showdown](Swamp_Showdown.md) | Swamp Showdown; stub code |
-| 99 | `SWAMP_LILLIEPAD` | `SWAMP_LILLIEPAD` | 1 on [Swamp Swoop](Swamp_Swoop.md) | Swamp Swoop; stub code |
+| 98 | `SWAMP_TARGET_BEAST` | `SWAMP_TARGETBEAST` | 4 on [Swamp Showdown](Swamp_Showdown.md) | drawn, but does nothing |
+| 99 | `SWAMP_LILLIEPAD` | `SWAMP_LILLIEPAD` | 1 on [Swamp Swoop](Swamp_Swoop.md) | no graphic; does nothing |
 
 ## What the names show
 

@@ -26,7 +26,8 @@ Objects placed on it:
 
 ## Notes
 
-- A Battle arena with four target beasts, whose code is only a stub.
+- A Battle arena with four **target beasts**: red creatures with antennae and a target painted on the belly (`swamp_target_mon_jump`). They stand in a tight row at one edge of the arena, are drawn, and do nothing: their routines for acting and for being touched are empty.
+- A second set of graphics for them that nothing uses shows one being hit and bowled over (`swamp_target_mon_hit`), so they were to be shot at. The eight hoop points spread around the arena have no code at all.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

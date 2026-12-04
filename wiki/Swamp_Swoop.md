@@ -27,7 +27,12 @@ Objects placed on it:
 
 ## Notes
 
-- A story task about the swamp's frogs: 25 frog points, a swamp gun and a lily pad. Their code is only a stub.
+- The third task of [Back to the Light](Back_to_the_Light.md), about the swamp's frogs.
+- **What is there.** The objects are set up and drawn, and none does anything: their routines for acting and for being touched are empty, so planes fly straight through them.
+  - The 25 **frog points** each show a green frog sitting (`swamp_frog_on_pad`). The ground map has lily pads painted on it, and the frog looked at for this page sits on one.
+  - The **swamp gun** is a green swamp monster with a trumpet-shaped snout (`swamp_goo_gun_mon`, a "goo gun"), on a mud island in the middle of the map. It is drawn from many angles, as if to turn and aim, but it never moves.
+  - The **lily pad** object, near one end of the map, has no graphic at all.
+- A second frog graphic that nothing uses, a frog hanging by its arms (`swamp_frog_hanging`), suggests frogs were to be picked up and carried, which would fit the name: swoop down for a frog, perhaps to bring it to the lily pad while the goo gun fires. No rules exist: the course starts as an ordinary race with one start position.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
