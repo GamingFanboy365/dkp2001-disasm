@@ -28,7 +28,7 @@ Objects placed on it:
 
 - A finished HUD course map for it is in the sprite table, but the HUD code has no case for this course.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## The arena
 

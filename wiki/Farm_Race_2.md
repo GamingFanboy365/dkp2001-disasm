@@ -20,7 +20,7 @@ Farm Race 2 has no real course. Its ground is a placeholder: a plain fill in the
 
 - **Left on the ground.** Pieces of farm scenery are parked at the top of the placeholder, flat on the ground among the painted codes: a skyline with a red-roofed farmhouse, a wind pump, fenced fields and a scarecrow under white clouds, and two strips of grass with small apple trees. They are drawn side-on, as a horizon is, and the skyline shows the same farmhouse and wind pump as the farm courses' sky.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 17 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

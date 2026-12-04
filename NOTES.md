@@ -455,6 +455,19 @@ costly to emulate.
   course name (`plot_big_text(buf, 120, 136)` via `__ptr_plot_big_text`, game.c:157-165;
   big font: A-Z 0-25, digits 41-50, space 254, end 255; no `/`). A/Start: game.c:326 clears
   0x100 and calls `game_init` again = the race. B: back to the menu.
+- **The preview's camera path** (`campan_load2`, camera_pan.c:142): `network + (u16 at +12)` is
+  taken as a path: s16 count, then count + 3 records of 12 bytes (3, x, y, z, pitch, yaw) copied
+  into `pts` (0x0200c4c8, 32 x 28 bytes; `num_pts` follows it at 0x0200c848), `looping` = 1. Real
+  paths end with their first three records again. +12 is the sixth route's offset only on the six
+  six-route networks (levels 1, 5, 8, 20, 25, 30: counts 13, 12, 11, 11, 14, 12). On a one-route
+  network it is the first point's z, on a five-route one (Beach 01, Snow 01) the first route's
+  point count, on an empty one 0. Tested on the original from the menus (32 courses can be
+  started): 5 real; 11 garbage paths that play and then start normally on A (`num_pts`: Beach
+  Barricade 23, Hair Raising Rescue 3, Peaceful Passage 11, Cranky Panky 17, Jet Set Jungle 3,
+  Swamp Race 2 4, Lake Race 2 18, Farm Race 2 17, Dawn Duel 8, Swamp Showdown 4, and Hatch Match,
+  which reads 183 and overruns `pts` but carried on); 16 hang (all read more than 32). Beach
+  Barricade's z is 768: 0x25dd50 + 768 = 0x25e050, offset 576 into Magma Mainland's network
+  (0x25de10), inside its racer routes.
 - Racing plays only the world's first course (`menu_mode_get_level`, menu_mode.c:503).
 - End: state 4/5, +140 = 384 frames, then `act_fader` (object 75) sets `sys_flags` bit 1,
   `game_process` (game.c:342-357) calls `bg_done` and `init_title` (carousel, GAME_MODE 0).

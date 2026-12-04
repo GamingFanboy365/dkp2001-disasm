@@ -20,7 +20,7 @@ Keep Race 2 has no real course. Its ground is a placeholder: a plain fill in the
 
 - **Left on the ground.** Two pieces of scenery are parked in the middle of the placeholder, flat on the ground among the painted codes: green hills under a bank of cloud, and a pale castle wall with towers and flags. They are drawn side-on, as a horizon is, so they look like artwork for the keep's sky kept here for the time being.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## Navigation
 

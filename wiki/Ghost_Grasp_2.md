@@ -49,7 +49,7 @@ The soul points are Hair Raising Rescue's, lightly edited. Twenty of the 38 are 
 
 None of it runs. The game chooses a course's rules by its level number, and only Hair Raising Rescue's gets the soul game. Ghost Grasp 2 gets the ordinary race, so no souls ever appear and the well has nothing to take in. Its route for computer planes is the three-point stub that the unfinished courses share.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## Navigation
 

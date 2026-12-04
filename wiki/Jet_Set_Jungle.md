@@ -20,7 +20,7 @@ Jet Set Jungle has no real course. Its ground is a placeholder: a plain fill in 
 
 - **Left on the ground.** The painted code is built from grey stone blocks, and a strip of rough brown and orange ground runs down part of the right-hand edge, the only piece of drawn ground on the placeholder.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 3 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

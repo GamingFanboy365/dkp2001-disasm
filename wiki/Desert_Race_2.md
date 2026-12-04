@@ -18,7 +18,7 @@
 
 Desert Race 2 has no real course. Its ground is a placeholder: a plain fill in the desert world's colours with its menu slot, "R5-3", painted across it in large letters. Like the 17 other placeholder courses, it has a single start position and a stub route for computer racers, so nothing can be done here but fly around.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## Navigation
 

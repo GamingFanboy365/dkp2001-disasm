@@ -73,7 +73,7 @@ Part of an egg game is here, enough to see how it was meant to go:
 
 So eggs can be carried about and put down, but not scored. Five sound effects that nothing plays hint at the rest: `EGG_SET`, `EGG_SAFE`, `EGG_SWIPE`, `EGG_LAND_CRINKLE` and `EGGSPLODE` ([Sound effects](Sound_effects.md)). Going by those names, eggs were to be set safely in a nest, swiped from other pilots, and to crack or burst on landing. Gaps in the source line numbers where the egg lands show code taken out there.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one: 183 camera stops, far more than the 32 its list can hold. On most courses that hangs the game; here, in a test, it carried on, the camera moving between meaningless positions until A or Start began play, which then started normally.
 
 ## Navigation
 

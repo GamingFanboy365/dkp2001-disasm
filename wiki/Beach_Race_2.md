@@ -34,9 +34,8 @@ Objects placed on it:
 
 - Its eleven pylons lay out a figure-of-eight course across the island and its bridges, but the computer racers' route is an unrelated loop round the outside that doesn't start at the start hoop, so the course was never finished for computer racers.
 - The older front-end's unused level select lists this course, under "Pylon Racing", as **Criss-Cross Cove**, a name that fits its figure of eight ([Title screen and menus](Title_screen_and_menus.md)). The newer menus have only the placeholder "BEACH RACE 2".
-- It has no camera fly-in path, so starting it from the front-end menus hangs the original build.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## The course
 

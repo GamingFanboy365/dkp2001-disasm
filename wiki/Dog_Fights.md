@@ -22,7 +22,7 @@ Only Dawn Duel is set up for four planes. On Classic Variation and Focal Feud al
 
 ## In the build
 
-The build has no dogfight rules. Picking an arena starts an ordinary race there, with "GET READY", a place indicator and the pylon counter; with no start hoop or pylons it never ends. Most of the arenas also hang the original build when started from the menus, as they have no camera fly-in path. Only Dawn Duel has routes for computer planes (five 18-point routes, all the same lap around its lake); the others have only the three-point stub route of the unfinished courses.
+The build has no dogfight rules. Picking an arena starts an ordinary race there, with "GET READY", a place indicator and the pylon counter; with no start hoop or pylons it never ends. None of the arenas has a camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview): started from the menus, three of them hang the original build, and Dawn Duel shows a nonsense tour and then starts normally. Only Dawn Duel has routes for computer planes (five 18-point routes, all the same lap around its lake); the others have only the three-point stub route of the unfinished courses.
 
 The arenas' labels follow the same difficulty tiers as the Racing worlds (NOVICE, PRO PILOT, VETERAN, ACE).
 

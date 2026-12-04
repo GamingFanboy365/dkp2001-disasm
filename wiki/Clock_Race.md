@@ -36,7 +36,7 @@ A finished race is three laps for four planes round a start hoop and six to elev
 - The difficulty label shows **NOVICE** on every course: the code prints the first of the five labels regardless of the world.
 - The coin is always the thumbs-up "hand" coin. The build also has a question-mark coin, gold, silver and bronze cups and two scrolls numbered 4 and 5, which look like awards for first to fifth place, but the function that should return a course's award is a stub ([Title screen and menus](Title_screen_and_menus.md)).
 - There is no clock: races show no timer. (The build can draw a minutes-and-seconds timer, but only the soul game of [Hair Raising Rescue](Hair_Raising_Rescue.md) uses it.)
-- Courses with no camera fly-in path often hang the original build when started from here. Of the 24 that can be reached, only Bounty Beach, Farm Attract, Magma Mainland, Chicken Chase and Frosty Lake have one.
+- A course picked here is first shown as an [overview](Title_screen_and_menus.md#course-overview), a camera tour that few courses have. Of the 24 that can be reached, Bounty Beach, Farm Attract, Magma Mainland, Chicken Chase and Frosty Lake have one. Eight more show a nonsense tour and then start normally (Jet Set Jungle, Swamp Race 2, Lake Race 2, Farm Race 2 and the four tasks of King of Kongs), and the other eleven hang the original build.
 - After a race the game returns to the title screen, not to the list.
 
 ---

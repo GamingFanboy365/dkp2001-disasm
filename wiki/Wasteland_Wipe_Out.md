@@ -34,7 +34,7 @@ No object type is named for the desert at all ([Object types](Object_types.md)),
 
 The menu picture (`wasteland_wipeout`) shows a cluster of round clay huts with brown domed roofs in the dunes. Big curved horns stick out of the huts like gun barrels, with rings of smoke at their mouths. A swarm of dark specks fills the sky under the sun, and a horned animal skull lies in the sand in the foreground. None of it is on the map.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## Navigation
 

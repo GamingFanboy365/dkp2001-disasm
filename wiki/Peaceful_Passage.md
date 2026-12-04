@@ -50,7 +50,7 @@ So the task was designed against a real map of three islands, with a gun emplace
 - The next lake course, [Focal Feud](Focal_Feud.md), has five "nest points" (`NEST_POINT`) with no code, which may belong with the picture's birds.
 - Two objects have looks of their own on this level: the hut's code draws a wigwam here, and the unused bonus item would be the green "chance" ball instead of a star ([Course objects](Course_objects.md)).
 - **Left on the ground.** Pieces of scenery are parked in the bottom right corner of the placeholder, flat on the ground: a skyline of blue mountains under white cloud, two green headlands, and thin strips of the same shoreline. They are drawn side-on, as a horizon is, so they look like artwork for the lake's sky kept here for the time being.
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 11 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

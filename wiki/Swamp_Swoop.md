@@ -34,7 +34,7 @@ Objects placed on it:
   - The **lily pad** object, near one end of the map, has no graphic at all.
 - A second frog graphic that nothing uses, a frog hanging by its arms (`swamp_frog_hanging`), suggests frogs were to be picked up and carried, which would fit the name: swoop down for a frog, perhaps to bring it to the lily pad while the goo gun fires. No rules exist: the course starts as an ordinary race with one start position.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- The menus of the original build can't start this course: the Stories and Clock Race lists both hang at Back to the Light, before reaching it ([Stories](Stories.md)). It has no camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview).
 
 ## Navigation
 

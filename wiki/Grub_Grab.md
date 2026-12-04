@@ -38,7 +38,7 @@ Objects placed on it:
   - The **royal bird** stands on the paving of a stone temple, and borrows the graphic of the [soul eater](Soul_eater.md). The course's prize point is placed just in front of it.
 - Going by the picture and the names, the task was to grab grubs for the royal chick before the crows got them, but no rules exist: the course starts as an ordinary race with one start position.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- The menus of the original build can't start this course: the Stories and Clock Race lists both hang at Back to the Light, before reaching it ([Stories](Stories.md)). It has no camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview).
 
 ## Navigation
 

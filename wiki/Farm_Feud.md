@@ -45,7 +45,7 @@ A lone plane, five opponents starting together in the air, a gun upgrade to figh
 
 - **It hangs the build.** The start-position code checks that a slot is one of the four racers', and the fifth start position fails that check, so starting the course traps the original build on a black screen.
 - The sprite table has a HUD map under this course's name, but it is [Chicken Chase](Chicken_Chase.md)'s map with "1/3" stamped in the middle, and the HUD code has no case for this course. It looks like a mock-up of a lap counter shown inside the course map, which screenshots from Space World 2001 are said to have had ([Development history](Development_history.md)).
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- The menus of the original build can't start this course: the Stories and Clock Race lists both hang at Back to the Light, before reaching it ([Stories](Stories.md)). It has no camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview).
 
 ## Navigation
 

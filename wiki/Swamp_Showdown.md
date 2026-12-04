@@ -48,7 +48,7 @@ The name "hoop point" suggests hoops to fly through, like a race's start hoop, b
 
 In the build the arena starts as an ordinary race, with "GET READY" and a place indicator. Its route for computer planes is the three-point stub that the unfinished courses share.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 4 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

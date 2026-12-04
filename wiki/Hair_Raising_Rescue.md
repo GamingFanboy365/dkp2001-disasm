@@ -33,7 +33,7 @@ Objects placed on it:
 - Its HUD is its own: the player's head and score at the top left, a ghost's head and score at the top right, and a clock counting down from 3:00 between them.
 - The task ends without a result. The clock flashes through its last seconds and disappears at 0:00. Play carries on for five more seconds, souls still counting, and then the screen fades out and the game goes back to the main menu. No winner is declared.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 3 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

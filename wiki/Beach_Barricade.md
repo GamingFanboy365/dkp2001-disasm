@@ -36,7 +36,7 @@ Objects placed on it:
 - The HUD has no place indicator here, as on [Dark Tower](Dark_Tower.md) and [Peaceful Passage](Peaceful_Passage.md): the race set-up leaves it out on these three story tasks. Otherwise the course starts and plays as a race with nothing to race for.
 - The name, the picture and the objects point to a gun defending the island, with crates and a hostile bird involved somehow. What the player had to do isn't recorded anywhere in the build, and no rules exist.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- **The overview is nonsense.** Started from the menus, a course is first shown from a touring camera, under its name, until A or Start begins play ([overview](Title_screen_and_menus.md#course-overview)). Beach Barricade has no tour, and the game doesn't check. Its route data has one route where a finished race has six lists, so the place where the game looks for the tour holds a coordinate of the route's first point, 768. Followed as if it pointed to a tour, that lands in the middle of [Magma Mainland](Magma_Mainland.md)'s racing routes, which come next in the ROM, and the game reads 23 camera stops out of them. The camera moves between them for as long as the screen is up: the sea drawn as bands of stripes, a flat blue screen, sky with no ground, and now and then a real view of the islands and the gun hut. Pressing A or Start then starts the course normally. This is the one overview the Stories menu of the original build can show, as King of Kongs is the only story that can be picked ([Stories](Stories.md)).
 
 ## Navigation
 

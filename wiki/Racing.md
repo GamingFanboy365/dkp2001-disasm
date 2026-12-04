@@ -19,7 +19,7 @@ A race is three laps for four planes. Each lap starts at the start hoop and pass
 ## In the build
 
 - Races are silent: the menu music is stopped and no course theme is started ([Music](Music.md)).
-- Started from these menus, most courses hang the original build at the start: the front-end start plays a camera fly-in path that only six courses have.
+- A course picked from these menus is first shown as an [overview](Title_screen_and_menus.md#course-overview), a camera tour that only six courses have. Racing starts the first course of the chosen world: Bounty Beach and Frosty Lake have a tour, and Swoop Swamp, Lake Race 1 and Vulture Valley hang the original build.
 - A row of stars and circles along the bottom of the screen is the developers' CPU-time meter.
 
 ---

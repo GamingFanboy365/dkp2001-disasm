@@ -27,7 +27,7 @@ Objects placed on it:
 - The first task of [K. Rool's Gold](K._Rool's_Gold.md). It shares its name with the first Dog Fights arena ([Classic Dogfight (Jungle 01)](Classic_Dogfight_(Jungle_01).md)).
 - A finished HUD course map for it is in the sprite table, but the HUD code has no case for this course, so no map is shown.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- The menus of the original build can't start this course: the Stories and Clock Race lists both hang at Back to the Light, before reaching it ([Stories](Stories.md)). It has no camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview).
 
 ## The arena
 

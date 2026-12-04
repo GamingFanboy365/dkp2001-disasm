@@ -25,7 +25,7 @@ Cranky Panky has no real course. Its ground is a placeholder: a plain fill in th
 - **What isn't:** objects of any kind, a menu picture (it shows the question-mark placeholder), a HUD course map, any code that treats this level specially, and any story text. [Cranky Kong](Cranky_Kong.md) himself has no graphics in the build beyond his pilot's set.
 - So the build records only that the story was to end on the farm with something involving Cranky Kong. The name plays on "hanky-panky", and with the story's title it hints at Diddy and Cranky settling who is king of the Kongs, but that is a guess from two names.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build shows a nonsense [overview](Title_screen_and_menus.md#course-overview) here. The course has no camera tour, so the game reads other data as one, 17 camera stops' worth, and the camera moves between meaningless positions until A or Start begins play, which then starts normally.
 
 ## Navigation
 

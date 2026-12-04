@@ -24,7 +24,7 @@ Jungle Race 2 has a drawn map with 1 start position and a three-point stub route
 - It is the courtyard of [Classic Dogfight](Classic_Dogfight_(Jungle_01).md), the first Dog Fights arena, in a plainer state: the same paving and the same maze, pixel for pixel, without that arena's ruins, creepers and golden blocks.
 - The ground is a square yard of mottled brown and gold paving, marked with a maze of darker lines. A border of carved spiral stones runs round it, with gaps, and each corner is a blank pale yellow square. A plain green block sits in the middle of the top edge.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## Navigation
 

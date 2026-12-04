@@ -24,6 +24,8 @@ The first three are each laid out for four planes, and all three number their st
 
 Only Hatch Match has rules of its own running, and a route made for its computer planes. The other three start as an ordinary race, with "GET READY" and a place indicator, and have only the three-point stub route of the unfinished courses.
 
+None of the four has a camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview). Started from the menus of the original build, Hatch Match and Swamp Showdown show a nonsense tour and then start normally, and Ghost Grasp 2 and Wasteland Wipe Out hang.
+
 ## The older Battle screen
 
 The older front-end's unused Dog Fights screen also served Battle ([Dog Fights](Dog_Fights.md)). It had room for six battles, of which three were named and drawn: **Base Battle** (a green cannon firing up at two planes), **Swamp Showdown** (the swamp's red, pop-eyed target beast, with planes silhouetted in the sky) and **Hatch Match** (three coloured eggs in a nest). The other three were question marks. Base Battle is in no other list. Its cannon recalls the gun hut of [Beach Barricade](Beach_Barricade.md) and the "lake gun" placed on [Peaceful Passage](Peaceful_Passage.md), but nothing says which course it was.

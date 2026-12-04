@@ -23,7 +23,7 @@ Classic Dogfight (Jungle 01) has a drawn map with 1 start position and a three-p
 - The first Dog Fights arena, the most detailed map in the build (1,008 different metatiles), with one start position and nothing else.
 - Its name is shared with [Classic Dogfight](Classic_Dogfight.md), K. Rool's Gold's first task.
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- Started from the menus, the original build hangs here. A menu start first shows an [overview](Title_screen_and_menus.md#course-overview) of the course from a touring camera, and this course has no tour: the game reads other data as one, more than its list of camera stops can hold, and overwrites its own memory.
 
 ## The arena
 

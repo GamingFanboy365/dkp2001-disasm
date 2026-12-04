@@ -22,7 +22,7 @@ Snowball Snapshot has no real course. Its ground is a placeholder: a plain fill 
 
 - The picture named `snowballsnapshot` exists but is used for [Frosty Lake](Frosty_Lake.md) (below).
 
-- Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
+- The menus of the original build can't start this course: the Stories and Clock Race lists both hang at Back to the Light, before reaching it ([Stories](Stories.md)). It has no camera tour for the menus' [overview](Title_screen_and_menus.md#course-overview).
 
 ## The picture
 

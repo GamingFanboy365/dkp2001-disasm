@@ -60,6 +60,35 @@ Three cups and scrolls numbered 4 and 5 make five places, with the question mark
 
 **The list font has no digits.** Names that end in a number lose it: "BEACH RACE 2" is listed as BEACH RACE, and "LAKE RACE 1" and "LAKE RACE 2" are both LAKE RACE. Most of the names affected are the placeholders in [Clock Race](Clock_Race.md)'s list, but the Battle list has one too: [Ghost Grasp 2](Ghost_Grasp_2.md) is listed as GHOST GRASP.
 
+## Course overview
+
+Picking a course from a list doesn't start play at once. The game first loads the course as an **overview**: a camera tours it along a path of its own while the course's name stands across the bottom of the screen in the big font. The tour repeats until a button is pressed: A or Start begins play, and B goes back to the list.
+
+The tour is a list of camera stops, each a position and two angles, kept as the sixth list in the course's route data, normally after the five computer racers' routes. It ends with its first three stops again, so that the tour joins up, and the game reads three more stops than the list's count says. Only six courses have one:
+
+| Course | Stops (before the repeats) |
+|---|---|
+| [Bounty Beach](Bounty_Beach.md) | 13 |
+| [Magma Mainland](Magma_Mainland.md) | 12 |
+| [Frosty Lake](Frosty_Lake.md) | 11 |
+| [Chicken Chase](Chicken_Chase.md) | 11 |
+| [Farm Attract](Farm_Attract.md) | 14 |
+| [Whisper Woods](Whisper_Woods.md) | 12 |
+
+Whisper Woods is in none of the lists, so its tour is never shown. [Farm Attract](Farm_Attract.md)'s is the one tour shown without the course's name.
+
+**Every other course's overview is broken.** The game never checks that a course has a tour. Where the route data has fewer than six lists, the place in its header that would point to the sixth is part of the first route instead (its number of points, or a coordinate of its first point), and the game follows that number to whatever data lies there and reads it as camera stops. The stops go into a list with room for 32. Tested on the original build, the 32 courses the menus can start divide like this:
+
+| What happens | Courses |
+|---|---|
+| A real overview (5) | Bounty Beach, Magma Mainland, Frosty Lake, Chicken Chase, Farm Attract |
+| A nonsense overview (11): the camera moves between meaningless positions and angles until A or Start begins play, which then starts normally | [Beach Barricade](Beach_Barricade.md), [Hair Raising Rescue](Hair_Raising_Rescue.md), [Peaceful Passage](Peaceful_Passage.md), [Cranky Panky](Cranky_Panky.md), [Jet Set Jungle](Jet_Set_Jungle.md), [Swamp Race 2](Swamp_Race_2.md), [Lake Race 2](Lake_Race_2.md), [Farm Race 2](Farm_Race_2.md), [Dawn Duel](Dawn_Duel.md), [Swamp Showdown](Swamp_Showdown.md), [Hatch Match](Hatch_Match.md) |
+| The game hangs (16): more than 32 stops are read, and the extra ones overwrite the game's own memory | [Beach Race 2](Beach_Race_2.md), [Swoop Swamp](Swoop_Swamp.md), [Jungle Race 2](Jungle_Race_2.md), [Haunted Race 2](Haunted_Race_2.md), [Lake Race 1](Lake_Race_1.md), [Lava Race 2](Lava_Race_2.md), [Crackpot Keep](Crackpot_Keep.md), [Vulture Valley](Vulture_Valley.md), [Keep Race 2](Keep_Race_2.md), [Desert Race 2](Desert_Race_2.md), [Snow Race 2](Snow_Race_2.md), [Classic Dogfight (Jungle 01)](Classic_Dogfight_(Jungle_01).md), [Classic Variation](Classic_Variation.md), [Focal Feud](Focal_Feud.md), [Ghost Grasp 2](Ghost_Grasp_2.md), [Wasteland Wipe Out](Wasteland_Wipe_Out.md) |
+
+Hatch Match is the odd one of the middle group: it reads 183 stops, far more than the list holds, yet in a test the game carried on. The other ten read between 3 and 23 stops.
+
+[Beach Barricade](Beach_Barricade.md) shows what a nonsense overview looks like. Its route data has one route, whose first point has the coordinate 768. Taken as a place to look, that lands in the middle of Magma Mainland's racing routes, which come next in the ROM, and 23 stops are read from them. The camera moves through sea drawn as bands of stripes, a flat blue screen and sky with no ground, with a real view of the islands now and then.
+
 ## Options screen
 
 "CHOOSE CONTROL METHOD" offers D-PAD and TILT MOTION. Its backdrop is a beach with a banner reading "START" strung between two palms (`tournament_background`), so START shows through behind the menu text. The same backdrop is loaded by an older level-select screen that is never used (below).
