@@ -27,7 +27,31 @@ The green and red versions of the rockets, boosters and magnets pair up as weak 
 
 ## Where items come from
 
-Item balloons come in four kinds (object types 27–30). The common kind gives a random item from 1 to 10; one gives nothing; and two give items 13 and 14, the **special items**. Those show a per-pilot icon on the HUD, but using one does nothing. The icons don't match their pilots: Cranky and Diddy both get Cranky's face, Krunch gets Diddy's face, K. Rool a blank green tile, Dixie a "10 TON" weight, Donkey Kong a Kremling with a padlock, and a seventh slot (no pilot) Dixie's face. A balloon comes back about 1.4 seconds after it's taken.
+Items come from pickups floating over the course, of four kinds (object types 27–30):
+
+| Pickup | Gives | Placed |
+|---|---|---|
+| a blue balloon with a "?" | a random item from 1 to 10 | 82, on eleven courses |
+| a red ball marked "DK" | item 13, a special item | one on each of the six finished races |
+| a green ball with a face (`chance`) | item 14, a special item | 11, on seven courses |
+| nothing visible (no graphic) | nothing | never placed |
+
+A pickup comes back about 1.4 seconds after it's taken.
+
+## Special items
+
+Items 13 and 14 are the pilots' **special items**. Each pilot has an icon for one, and the HUD shows it when the item is in front, but using it does nothing in this build.
+
+| Pilot | Icon | Shows |
+|---|---|---|
+| [Cranky Kong](Cranky_Kong.md) | `wpn_bobl` | Cranky's face and a bone |
+| [Diddy Kong](Diddy_Kong.md) | `wpn_popi` | Diddy's face, a red-and-white cone and a spark |
+| [Krunch](Krunch.md) | `wpn_wiwe` | a "10 TON" weight |
+| [K. Rool](K._Rool.md) | `wpn_prpa` | K. Rool with a padlock |
+| [Dixie Kong](Dixie_Kong.md) | `wpn_chci` | Dixie's face and a small bird |
+| [Donkey Kong](Donkey_Kong.md) | `wpn_boro` | a blank green tile, not yet drawn |
+
+In the build as it stands, most pilots are shown the wrong icon. The icon table has seven entries in the order of the [character select](Character_select.md)'s seven slots (Cranky, the cut pilot's slot, Diddy, Donkey Kong, Krunch, K. Rool, Dixie), where it should follow the game's own numbering of its six pilots. So Diddy gets Cranky's face, Krunch gets Diddy's, K. Rool the blank tile, Dixie the weight and Donkey Kong K. Rool's padlock; only Cranky gets his own. The cut pilot's slot simply repeats Cranky's icon.
 
 ## Unused icons
 

@@ -30,6 +30,7 @@ Objects placed on it:
 ## Notes
 
 - The best-developed story task: its happy souls, their generators, the soul eater, the magic well and a soul counter for the HUD all have working code, unlike the other tasks' objects.
+- Its HUD is its own: the player's head and score at the top left, a green ghost's head and a second score at the top right, and a clock counting down from 3:00 between them. The ghost's score rises during the task without the player doing anything.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

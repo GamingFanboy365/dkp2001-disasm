@@ -1,4 +1,19 @@
 base 326371a7a4a53292a265e54ceb25bbf01749d831
+@@ 12598 0 -
++	.ifdef FIXES
++	@ FIX "special-icons": the pilots' special-item icons (sprites) were in the character
++	@ select's slot order (Cranky, Redneck, Diddy, Kong, Krash, K. Rool, Dixie), but the HUD
++	@ indexes by character number (Cranky, Diddy, Krunch, K. Rool, Dixie, Kong), so Diddy
++	@ showed Cranky's face, Krunch Diddy's, Dixie the 10-ton weight... The same seven, in
++	@ character order: bobl, popi, wiwe, prpa, chci, boro, then Redneck's spare (bobl).
++	.ifdef UPDATES
++	.hword	0x37, 0x35, 0x3f, 0x39, 0x36, 0x3a, 0x3a	@ 6 is Rusty (ours): the blank tile, as Kong has
++	.else
++	.hword	0x37, 0x35, 0x3f, 0x39, 0x36, 0x3a, 0x37
++	.endif
++	.else
+@@ 12599 0 -
++	.endif
 @@ 15648 0 -
 +	.ifdef UPDATES
 +	.word temple_tangle_tiles	@ FIX "temple-tangle": our picture for level 37 (updates/art/temple_tangle)

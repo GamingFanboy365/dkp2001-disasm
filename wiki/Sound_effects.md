@@ -31,17 +31,19 @@ In a race, each pilot has seven voice slots: one for picking up an item, three h
 
 ## Sounds no code plays
 
-Only 47 of the 105 effects are named anywhere in the build's code or sound tables. The other **58 are never played**, including:
+49 of the 105 effects are named somewhere in the build's code or sound tables. The other **56 are never played**:
 
-- the **announcer's GET_READY and GO**, although the HUD shows GET READY and GO graphics at every start (LAP2, FINAL_LAP and FINISH are played);
-- every **farm sound**, although [Chicken Chase](Chicken_Chase.md)'s chickens, rabbits and vegetables and [Hatch Match](Hatch_Match.md)'s eggs have code;
+- every **farm sound** (chickens, bunnies, vegetables, the farm tree, eggs), although [Chicken Chase](Chicken_Chase.md)'s chickens, rabbits and vegetables and [Hatch Match](Hatch_Match.md)'s eggs have code;
 - the **happy souls'** "wee", "help" and "thank you", although [Hair Raising Rescue](Hair_Raising_Rescue.md)'s happy souls have code, and the ghosts' own sounds (only EVIL_LAUGH, from [Whisper Woods](Whisper_Woods.md)' ghosts, is used);
-- **pumpkin**, **bone**, **tree-laugh**, **mushroom** and **light switch** sounds for objects the build doesn't have: compare the unused pumpkin and skull sprites ([Unused content](Unused_content.md));
-- some voice clips: DK_OK, DK_DISGUST1, DX_YEAHEAH, DDR_TRIUMPHANT, DDR_BIGHIT, KREM_HAHAR2, KREM_SAD1, KREM_HEY, KROOL_ATTACK, CRANKY_HAPPY3 and CRANKY_HAPPY4.
+- **pumpkin**, **bone**, **tree** (a wobble and three laughs), **mushroom** and **light switch** sounds for objects the build doesn't have: compare the unused pumpkin and skull sprites ([Unused content](Unused_content.md));
+- race and weapon sounds: NEW_LAP, POSGAIN_LOSS, PWRUP, CREATE_PWRUP, BLAST_BOOST, SHOOT1, FIRE, CMDY_IMPACT, FRAZZLE, CHAIN_RATTLE, LOCK_CLUNK, PLANE_LOOP, PLANE_SPUTTER, BOUNCE, CHEW and the placeholder UNUSED;
+- eleven voice clips: DK_OK, DK_DISGUST1, DX_YEAHEAH, DDR_TRIUMPHANT, DDR_BIGHIT, KREM_HAHAR2, KREM_SAD1, KREM_HEY, KROOL_ATTACK, CRANKY_HAPPY3 and CRANKY_HAPPY4.
 
-Some of the 47 are played only from code that never runs, such as the unused Rare logo screen (KROOL_FURIOUS2 and SHOOT2 are heard nowhere else).
+All five announcer calls are played: GET_READY and GO with their graphics at the start, LAP2 and FINAL_LAP as the laps turn over, and FINISH at the end.
 
-Boosters play SPEED_BOOST3. The unused turbo pad and [bonus item](Course_objects.md) play STAR_COLLECT, although the build has no stars to collect.
+Two of the 49, KROOL_FURIOUS2 and SHOOT2, are played only by the unused Rare logo screen, so they are never heard either.
+
+Boosters play SPEED_BOOST3. STAR_COLLECT belongs to the two star objects that no course places, the turbo star and the bonus item ([Course objects](Course_objects.md)).
 
 ## See also
 

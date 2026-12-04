@@ -161,15 +161,29 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   for each of the four planes: A held 1-9 frames when the race starts gives `player_boost(.., 3)`,
   10-19 frames gives boost 0. Weapons 9 and 10 both make a grip grab (type 12); type 13
   (`weapon_clasp_grasp`) has stub functions (its act just frees it) and nothing creates it.
-  Weapons 11-14 do nothing; for 13 and 14 the HUD shows the pilot's `tab_character_weapons` icon
-  (Cranky bobl, Diddy bobl, Krunch popi, K. Rool boro, Dixie wiwe, Kong prpa, slot 6 chci).
+  Weapons 11-14 do nothing; for 13 and 14 the HUD shows `tab_character_weapons[character]`. The
+  original's table is in character-select slot order (bobl, bobl, popi, boro, wiwe, prpa, chci
+  for Cranky, Redneck, Diddy, Kong, Krash, K. Rool, Dixie), so by character number only Cranky
+  got his own; `special-icons` reorders it (bobl, popi, wiwe, prpa, chci, boro, bobl).
+- **Pickups** (`init_powerup` / `react_powerup`): type 27 sprite 86 `ballon` (blue "?"), random
+  item 1-10; type 29 sprite 85 `dkbubble` (red DK ball), item 13; type 30 sprite 84 `chance` (green
+  face), item 14; type 28 no sprite, nothing, never placed. Placements: 82 / 6 / 11.
 - **Object types with no placements** (but code): 18 keep mine (state countdown, react only
-  asserts), 31 turbo (boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
-  frees itself), 47 beach hut, 51 bonus item (animates, times out; on any touch frees itself, with
-  a sound for the player; gives nothing). `act_beacon.c` has no class at all.
+  asserts), 31 turbo (sprite 89, the star; boost on touch, plays STAR_COLLECT), 44 bouncing bomb (falls, damped bounce,
+  frees itself), 47 beach hut, 51 bonus item (the star too, or sprite 84 on level 16; rises,
+  times out; on any touch frees itself, with a sound for the player; gives nothing). Code
+  (`obj_new`) creates only types 7-12, 37-43, 72, 74, 75, 77, 79 and 81, none of these.
+  `act_beacon.c` has no class at all.
 - **Lava flame** (type 64, `react_lava_flame`, only on Lava 00, seven of them): a plane touching it
   gets +96 in +112 (upward push, added to y and decayed by 16 a frame in `plane.c`) and -80 speed
-  (+104). The clamp for negative speed writes 0 to the *flame's* +104 (`r5`), not the plane's.
+  (+104). The clamp for negative speed writes 0 to the *flame's* +104 (`r5`), not the plane's, so
+  a plane slower than 80 goes backwards (fixed: `flame-clamp`).
+- **Sprite-table entries nothing sets** (25 of 125; `tools/const_args.py sprites`): 26 pumpkin,
+  27 skull, 38 swamp_frog_hanging, 41 swamp_target_mon_hit, 45 candy_head, twelve item icons
+  (56 swsw, 59 hiha, 60 flfl, 61 lodo, 62 wiwo, 76 blbo, 77 crco, 78 shdi, 79 babu, 80 rodr,
+  81 rere, 82 chance), 95 1st, 96 finallap, 97 logocoin, 98 lap2, and the HUD maps 100, 106,
+  111 and 114. Sprite 50 `ghost_head` is used: the happy-soul HUD shows it opposite the
+  player's head.
 - **Tilt** (`sys_tilt.s`, ARM, in IWRAM): reads a two-axis accelerometer at 0x0E008000 (bytes
   at +0x200/+0x300 for x, +0x400/+0x500 for y, the high bytes masked to 7 bits), then writes 0x55
   to +0 and 0xAA to +0x100 to start the next sample. `AgbMain` reads it every frame into
@@ -183,12 +197,13 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   longer steers. No emulator faults. The sensor shares 0x0E00xxxx with save RAM, so a cartridge
   with SRAM reads its save data at 0x200-0x500 as tilt; the updates patch's best-times table
   sits at 0x1000 for that reason (FIXES.md, `best-times`).
-- **Sound ids** used in code or tables (47 of 105): `player_voice_fx[6][16]` (per character:
+- **Sound ids** used in code or tables (49 of 105; `tools/const_args.py sfx`): `player_voice_fx[6][16]` (per character:
   power-up, three happy, hit, two random hits, then zero fill); the character select's
   `sel_char_sounds` (on picking) and `sel_char_sounds2` (on moving), in the old slot order Cranky,
   Diddy, Kong, Krash, K. Rool, Dixie; `menu_mode.c`'s two six-entry tables `D_084d7edc` /
-  `D_084d7ee8`; and constants. Never named: GET_READY, GO, all farm, egg, bunny, ghostie,
-  happy-soul, pumpkin, bone, tree and mushroom sounds, and others (58 in all; see
+  `D_084d7ee8`; and 21 constants (the HUD's GET_READY, GO, LAP2, FINAL_LAP and FINISH set the id
+  and branch to one shared call). Never named: all farm, egg, bunny, ghostie, happy-soul,
+  pumpkin, bone, tree and mushroom sounds, and others (56 in all; see
   `wiki/Sound_effects.md`). KROOL_FURIOUS2 and SHOOT2 are played only by the unused logo code.
 - **Music:** seven songs share one instrument set (`vgroup0`); their first header byte is the
   track count (8, 6, 7, 7, 5, 6, 6).

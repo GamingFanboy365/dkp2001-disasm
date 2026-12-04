@@ -373,9 +373,15 @@ the patch (see [FIXES.md](FIXES.md)):
 
 - **Farm 03 (Farm Feud) hangs on a black screen.** Its course has six start positions for four racers, and
   the "idx < 4" assert traps.
-- **Doesn't boot on real hardware.** At boot the debug print code writes to the
-  cartridge bus (Rare's debugger port at 0x09FE2FFE, and newlib's stdio state, which was linked
-  into ROM). A flash chip takes those writes as commands and stops returning the program.
+- **Doesn't start outside an emulator** (reported on a DS Lite under GBARunner3). At boot the
+  debug print code writes to the cartridge bus (Rare's debugger port at 0x09FE2FFE, and
+  newlib's stdio state, which was linked into ROM). Emulators and mask ROMs ignore those writes;
+  flash chips take them as commands. The fixed ROM makes none, starts there, and plays on a real
+  GBA from an EZ-Flash Omega.
+- **Pilots are shown each other's special-item icons**: the icon table is in the character
+  select's slot order, like the two tables below. Only Cranky had his own.
+- **A slow plane that touches a lava flame flies backwards**: the code that should stop it at
+  zero speed zeroes the flame's speed instead.
 - **Failed asserts hang the game** (223 sites). They print through AGBPrint on corrupted stdio
   state, then execute the undefined instruction `0xEFFF`.
 - **Grip grab weapon reads through null pointers** once its target or parent is gone.

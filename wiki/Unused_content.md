@@ -14,7 +14,7 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 - **[Funky Kong](Funky_Kong.md)**: a rotating plane and portrait, and a pencil group sketch (`twit_bunch`) with him and his surfboard.
 - **[Redneck Kong](Redneck_Kong.md)**: his colour cut-out is still on the [character select](Character_select.md), over the figure of [Candy Kong](Candy_Kong.md), whose head picture (`candy_head`) is also unused.
 - **[Donkey Kong](Donkey_Kong.md)** has a complete set of race sprites, voices and items, but can't be picked from the select screen and flies as Cranky Kong.
-- **Pilots' special items**: each pilot has an icon for a personal item, and two kinds of item balloon give them, but the items do nothing ([Items](Items.md)).
+- **Pilots' special items**: each pilot has an icon for a personal item, and two kinds of pickup give them, but the items do nothing, and the icon table is in the wrong order, so most pilots are shown another pilot's icon ([Items](Items.md)).
 
 ## Stories
 
@@ -27,7 +27,8 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 - **[Whisper Woods](Whisper_Woods.md)**, a finished race in no menu slot.
 - **Course maps** for Classic Dogfight, Focal Feud and Ghost Grasp 2 that the HUD never shows; Dawn Duel shows Frosty Lake's map instead of its own.
 - **A menu picture**: `small_haunted`, Whisper Woods' picture, which no menu shows because no menu lists the course ([Course list](Course_list.md)).
-- **Objects**: a beach hut that would show a hut, a wigwam or an **igloo**, depending on the course; a keep mine, a bouncing bomb, a bonus item, a turbo pad and a beacon; and pumpkin and skull sprites with no object at all ([Course objects](Course_objects.md)).
+- **Objects**: a beach hut that would show a hut, a wigwam or an **igloo**, depending on the course; a keep mine, a bouncing bomb, two kinds of collectable gold star (the bonus item and the turbo star) and a beacon ([Course objects](Course_objects.md)).
+- **Sprites nothing shows**: a pumpkin and a skull, a frog hanging by its arms and the target beast's "hit" animation (for the swamp tasks, whose code is only stubs), and a spinning coin with Rare's "R" logo (`logocoin`).
 - **Palettes** for a test level, a test sky and a "valley" world that doesn't exist, and a sky palette for each of the ten themes, unused in favour of gradient skies.
 
 ## Items
@@ -43,7 +44,7 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 ## Sound
 
 - **Six of the seven tunes** are never played: races are silent ([Music](Music.md)).
-- **58 of the 105 sound effects** are never played, including the announcer's "get ready" and "go" and every farm and happy-soul sound ([Sound effects](Sound_effects.md)).
+- **56 of the 105 sound effects** are never played, including every farm and happy-soul sound ([Sound effects](Sound_effects.md)).
 
 ## Code
 

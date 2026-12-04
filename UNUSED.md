@@ -25,12 +25,13 @@ Sizes are ROM bytes. Asset names are the developers' own (see `maps/assets.txt`)
   them (see FIXES.md).
 - **Final-lap speed-up.** `act_hud.c` speeds the music up by 14% when the final lap starts (as the HUD changes its lap flag),
   which can't be heard while nothing is playing.
-- **58 of the 105 sound effects are never played.** No code or sound table names them: the
-  announcer's `SFX_GET_READY` and `SFX_GO` (the HUD shows the graphics, silently), every farm, egg,
-  bunny, ghostie and happy-soul sound (although those objects have code), pumpkin, bone,
-  tree-laugh, mushroom and light-switch sounds, and eleven voice clips. `SFX_KROOL_FURIOUS2` and
-  `SFX_SHOOT2` are played only by the unreferenced logo code. *Unreferenced.* The full list is in
-  `wiki/Sound_effects.md`.
+- **56 of the 105 sound effects are never played.** No code or sound table names them: every
+  farm, egg, bunny, ghostie and happy-soul sound (although those objects have code), pumpkin,
+  bone, tree, mushroom and light-switch sounds, sixteen race and weapon sounds (`SFX_NEW_LAP`,
+  `SFX_PWRUP`, `SFX_FIRE`, ...) and eleven voice clips. `SFX_KROOL_FURIOUS2` and `SFX_SHOOT2`
+  are played only by the unreferenced logo code. (The announcer's five calls are all played.)
+  *Unreferenced*, by `tools/const_args.py sfx`, which follows each sound call back to the
+  constant or table its id comes from. The full list is in `wiki/Sound_effects.md`.
 
 ## Intro, logos and Japanese warning
 
@@ -139,6 +140,12 @@ The game has two front-ends:
   - **The pumpkin and the skull** (sprites 26 and 27, `__spr_pumpkin`, `__spr_skull`): no
     object type's `tab_types` entry names them and no code passes them to `obj_setup_sprite`.
     Whisper Woods' five ghosts (type 85) always use sprite 25, the ghost.
+  - **Others nothing sets**: a frog hanging by its arms (38, `swamp_frog_hanging`) and the
+    target beast's "hit" animation (41, `swamp_target_mon_hit`), for the swamp tasks whose code
+    is stubs; a spinning coin with Rare's logo (97, `logocoin`); Candy Kong's head (45); twelve
+    item icons (below); and the lap banners and HUD maps (below).
+  - The whole list, 25 of the table's 125 entries, comes from `tools/const_args.py sprites`,
+    which follows every sprite number the code sets back to its constant or table.
 
 ## Menus, HUD and items
 
@@ -155,11 +162,14 @@ The game has two front-ends:
   switches its lap flag (`hud_flaga` / `hud_flagb`) instead.
 - **Clasp Grasp.** Item 10 makes the same object as item 9 (grip grab, type 12). The clasp-grasp
   object (type 13, `weapon_clasp_grasp`) has stub functions and nothing creates it.
-- **Items 11 to 14 do nothing** when used. 13 and 14 (from the special item balloons) show the
-  pilot's own item icon, which doesn't match the pilot (see `wiki/Items.md`).
-- **Object types that no course places**, although they have code: keep mine (18), turbo pad
-  (31), bouncing bomb (44), the beach hut (47, above) and the bonus item (51). The mine, the bomb
-  and the bonus item do nothing to a plane that touches them.
+- **Items 11 to 14 do nothing** when used. 13 and 14 (from the red DK ball and the green face
+  pickups) show the pilot's special-item icon; the icon table is in the wrong order, so most
+  pilots saw another's (fixed: `special-icons`). Twelve item icons belong to no item:
+  `wpn_chance`, `wpn_blbo`, `wpn_babu`, `wpn_swsw` and eight blanks.
+- **Object types that no course places**, although they have code: keep mine (18), turbo star
+  (31, a gold star that gives a boost), bouncing bomb (44), the beach hut (47, above) and the
+  bonus item (51, the same star). No code creates them either. The mine, the bomb and the
+  bonus item do nothing to a plane that touches them.
 
 ## Unused game code
 

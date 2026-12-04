@@ -20,7 +20,7 @@ The number is the character's index in the race code, used by the [debug menu](D
 - **[Candy Kong](Candy_Kong.md)**: in the character select's group picture and has a head icon, but no plane.
 - **[Redneck Kong](Redneck_Kong.md)** (a fan name): a cut pilot whose character-select highlight remains.
 - **[Funky Kong](Funky_Kong.md)** and the **[Super Mario characters](Super_Mario_characters.md)**: from the earlier twelve-strong cast, in leftover character-select graphics.
-- **A ghost**: a head icon (`ghost_head`) in the racers' style, a green ghost, with no other trace of a ghost pilot. Ghosts also appear as course objects in [Whisper Woods](Whisper_Woods.md).
+- **A ghost**: a head icon (`ghost_head`) in the racers' style, a green ghost. It isn't a pilot: [Hair Raising Rescue](Hair_Raising_Rescue.md)'s HUD shows it opposite the player's head, each with a score. Ghosts also appear as course objects in [Whisper Woods](Whisper_Woods.md).
 - **[Guardians of the Gate](Guardians_of_the_Gate.md)**: Nikiki, Nakaka, Nukuku and Nokoko, from the [K. Rool's Gold](K._Rool's_Gold.md) story.
 
 ---

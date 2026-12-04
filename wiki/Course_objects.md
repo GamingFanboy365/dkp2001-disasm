@@ -10,7 +10,7 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 | **Start hoop** | The start/finish line. A lap counts when a plane crosses it in the right direction, close enough to the hoop. |
 | **Pylon** | Must be passed in order, on its correct side. Passing on the wrong side, or not at all before the next lap, is a strike; a third strike retires the racer. |
 | **Banana** | Collected for the banana count. |
-| **Item balloon** | Gives an item ([Items](Items.md)); comes back about 1.4 s later. |
+| **Item pickup** | A blue "?" balloon gives a random item; a red "DK" ball and a green ball with a face give a pilot's special item ([Items](Items.md)). Each comes back about 1.4 s later. |
 | **Booster** | A speed boost for a plane heading roughly the way it points (within about 56 degrees). |
 | **Ground boost** | The same, but only for a plane flying low. |
 | **Direction-arrow trigger** | An invisible marker that shows a turn arrow on the player's HUD. |
@@ -34,10 +34,10 @@ Every course is a ground map plus a list of **objects**, each with a type, a pos
 ## Objects with code that no course places
 
 - **Beach hut**: shows a hut on the beach courses, a wigwam on levels 16–17 and an **igloo** on the snow courses' levels 8–9.
-- **Turbo pad**: a speed boost on touch, whichever way the plane is heading.
+- **Turbo star** (the developers' `turbo`): a spinning gold star. Touching it gives a speed boost, whichever way the plane is heading, with a "star collect" sound.
 - **Keep mine**: steps through three states on a countdown, but does nothing when a plane touches it.
 - **Bouncing bomb**: falls, bounces lower each time and disappears once it settles; it too ignores planes.
-- **Bonus item**: animates and disappears after a while. Anything that flies into it makes it vanish (with a sound if it is the player), and it gives nothing.
+- **Bonus item**: the same gold star (on [Peaceful Passage](Peaceful_Passage.md)'s level, the green face of the special-item pickup instead), rising from where it starts and gone after a moment. Anything that flies into it makes it vanish, with the "star collect" sound if it is the player, and it gives nothing.
 - **Beacon**: its source file (`act_beacon.c`) survives, but its three functions only check their arguments, and nothing in the build refers to them.
 
 ## Objects without code

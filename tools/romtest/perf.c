@@ -1,7 +1,7 @@
 /* romtest + a profile of the sound driver: for frames PERF_FROM..PERF_TO it counts the
  * instructions executed (all, and inside the sound driver: audio.S in ROM and its copy in
  * IWRAM) and the stores to I/O registers by block (sound, DMA, timers, the rest), then
- * prints the averages per frame. Build like cover.c (needs the trace hooks, README.md). */
+ * prints the averages per frame. PERF_SFX=file logs every sound effect started (frame, id). Build like cover.c (needs the trace hooks, README.md). */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,6 +26,7 @@ static uint32_t vol_pc;				/* PERF_VOL: a pc where r4 holds a voice's volume, r7
 static unsigned long long vol_zero, vol_n;
 static unsigned vol_hist[9];
 static int32_t reg(const char* name);
+static FILE* sfx_log;				/* PERF_SFX: "frame id" for each audio_new_fx[_with_dur] call */
 static int in_audio(uint32_t pc);
 static uint8_t rom_pages_audio[0x02000000 / 4096], rom_pages_other[0x02000000 / 4096];
 static unsigned long long rom_reads_audio;
@@ -44,6 +45,7 @@ static int in_audio(uint32_t pc) {
 static void ex(uint32_t pc, int thumb) {
 	(void) thumb;
 	unsigned f = perf_frame();
+	if (sfx_log && (pc == 0x08016230 || pc == 0x08016234)) fprintf(sfx_log, "%u %d\n", f, reg("r0"));
 	if (f < perf_from || f > perf_to) return;
 	++n_all;
 	if (all_rom) {
@@ -103,6 +105,7 @@ int main(int argc, char** argv) {
 	wait_pc = getenv("PERF_WAIT") ? strtoul(getenv("PERF_WAIT"), NULL, 16) : 0;
 	vol_pc = getenv("PERF_VOL") ? strtoul(getenv("PERF_VOL"), NULL, 16) : 0;
 	if (getenv("PERF_ALL")) { all_rom = calloc(0x01000000 / 2, sizeof(unsigned)); cyc_rom = calloc(0x01000000 / 2, sizeof(unsigned long long)); }
+	if (getenv("PERF_SFX")) sfx_log = fopen(getenv("PERF_SFX"), "w");
 	armTraceExec = ex;
 	gbaTraceStore = st;
 	gbaTraceLoad = ld;
@@ -139,6 +142,7 @@ int main(int argc, char** argv) {
 		for (int b = 0; b < 9; ++b) fprintf(stderr, " %u", vol_hist[b]);
 		fprintf(stderr, "\n");
 	}
+	if (sfx_log) fclose(sfx_log);
 	if (wait_pc) {
 		fprintf(stderr, "perf waits %u in %.0f frames; scanlines used per frame (of 228): mean %.0f, max %u; frames using <114 %u, 114-159 %u, 160-199 %u, 200+ %u\n",
 			waits, n, waits ? (double) lines_sum / waits : 0, lines_max, hist[0], hist[1], hist[2], hist[3]);

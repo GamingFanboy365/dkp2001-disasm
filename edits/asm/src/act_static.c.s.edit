@@ -55,3 +55,9 @@ base 82bff2ff9866e66f5ecb3972beff62124866dbf3
 +	.else
 @@ 214 0 -
 +	.endif
+@@ 234 0 -
++	.ifdef FIXES
++	str	r0, [r4, #104]	@ FIX "flame-clamp": stop the plane (r4), not the flame (r5), below zero speed
++	.else
+@@ 235 0 -
++	.endif
