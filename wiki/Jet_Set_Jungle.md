@@ -18,6 +18,8 @@
 
 Jet Set Jungle has no real course. Its ground is a placeholder: a plain fill in the jungle world's colours with its menu slot, "R1-3", painted across it in large letters. Like the 17 other placeholder courses, it has a single start position and a stub route for computer racers, so nothing can be done here but fly around.
 
+- **Left on the ground.** The painted code is built from grey stone blocks, and a strip of rough brown and orange ground runs down part of the right-hand edge, the only piece of drawn ground on the placeholder.
+
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation

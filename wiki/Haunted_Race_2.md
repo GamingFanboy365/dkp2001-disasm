@@ -18,6 +18,8 @@
 
 Haunted Race 2 has no real course. Its ground is a placeholder: a plain fill in the haunted world's colours with its menu slot, "R2-4", painted across it in large letters. Like the 17 other placeholder courses, it has a single start position and a stub route for computer racers, so nothing can be done here but fly around.
 
+- **Left on the ground.** Pieces of haunted scenery are parked at the top of the placeholder, flat on the ground among the painted codes: a night skyline with a house on a hill in front of a full moon, and rows of bare dark trees, some with red eyes. They are drawn side-on, as a horizon is, so they look like artwork for the haunted sky kept here for the time being.
+
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation

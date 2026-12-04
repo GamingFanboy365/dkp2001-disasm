@@ -37,6 +37,37 @@ Objects placed on it:
 
 - [K. Rool's Gold](K._Rool's_Gold.md)'s story text sets its fourth test here: finding and shooting the real lamp of "the Ultimate Magic Man", with huts to shoot for extras. The course does have one hut placed on it, which the build never creates. In the Stories menu the fourth course is [Flawed Genie'us](Flawed_Genie'us.md) instead.
 
+## The course
+
+The ground is four long sandy islands set end to end in a ring around a lagoon, each fringed with green shallows. They meet at three narrow necks of sand and, between the two bottom islands, a wooden bridge. A patch of jungle growth is painted on the left-hand island and another on the long arc that forms the top and right-hand side. The chequered start line is painted across the left-hand island.
+
+The lap runs clockwise from the start hoop on the left-hand island, about 2,700 units round by the computer racers' route, and its six pylons stand at the places where the islands join or bend:
+
+| Pylon | Where |
+|---|---|
+| 1 | the neck at the top left, where the left-hand island meets the arc |
+| 2 | the inner shore of the arc, halfway along |
+| 3 | the neck on the right |
+| 4 | the bridge |
+| 5 | the inner shore of the bottom left island |
+| 6 | the neck at the bottom left, before the run back to the hoop |
+
+Every pylon is on the inside of the lap, to the racer's right, except the one at the bridge.
+
+| Object | Where |
+|---|---|
+| 2 boosters | on the top arc, and at the end of the bottom left island, pointing at the last neck |
+| 2 ground boost pads | on the right-hand side of the arc, and on the left-hand island just after the start line |
+| The DK ball | above the middle of a row of three item balloons on the bottom left island |
+| The chance face | on the bottom right island |
+| 1 beach hut, 6 challenge coins | the hut in the arc's patch of growth with a coin beside it; one coin in the left-hand island's growth, and one more on the sand of each of the four islands. None of them appears ([Object types](Object_types.md)) |
+
+The four start positions are a row across the hoop, the two inner ones higher than the two outer; the player's is second from the left.
+
+## The picture
+
+The menu picture (`crab_beach`) shows Diddy Kong in his blue and red plane over a beach where a big red crab stands with its claws raised. A start hoop with an orange banner stands by the water behind it.
+
 ## Navigation
 
 | Previous | Sleepy Shores | Next |

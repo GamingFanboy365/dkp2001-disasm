@@ -69,10 +69,12 @@ for four computer racers plus the front-end's camera path:
 | 5 | Magma Mainland | R2-3 | 9 | 28 |
 | 8 | Frosty Lake | R5-1 | 6 | 30 |
 | 20 | Chicken Chase | R4-4 | 7 | 32 |
-| 30 | Whisper Woods | none (debug menu only) | 6 | 33 |
+| 30 | Whisper Woods | none (debug menu; the attract demo shows it) | 6 | 33 |
 
-Farm Attract (level 25, R1-2) has a drawn farm map, four start positions and six 14-point
-routes, but no hoop, pylons or pickups: it's a stage for the attract demo, not a race.
+Farm Attract (level 25, R1-2) has a drawn farm map and four start positions, but no hoop,
+pylons or pickups, and its six "routes" are all one 14-stop camera path (12-byte records, the
+sixth copy rotated by one stop): a camera tour of the farm, not a race. The title screen's
+attract demo doesn't use it (NOTES.md).
 
 ## Built arenas and story tasks
 
@@ -111,8 +113,8 @@ nothing else: their code isn't in this build.
 
 ## What this means
 
-- **Racing:** of the 20 world slots, 6 have finished races (5 with a slot, plus Farm Attract's
-  stage); 13 are placeholders and one (Jungle Race 2) is drawn but empty.
+- **Racing:** of the 20 world slots, 5 have finished races (the sixth, Whisper Woods, has no slot), one is Farm
+  Attract's camera tour; 13 are placeholders and one (Jungle Race 2) is drawn but empty.
 - **Stories:** 5 of the 12 story slots are placeholders (two in King of Kongs, three in
   K. Rool's Gold). The other 7 are built arenas whose task rules are mostly missing.
 - The placeholder codes tell us where each course belongs. They don't tell us what it looked

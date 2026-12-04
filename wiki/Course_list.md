@@ -49,7 +49,7 @@ The 2001 build has 41 courses (levels 1–41). The menus file them into five Rac
 ## Summary
 
 - **Finished races (6):** Bounty Beach, Beach Race 2, Magma Mainland, Frosty Lake, Chicken Chase and Whisper Woods: drawn ground, a start hoop, pylons, four starts, pickups and routes for computer racers.
-- **Attract stage (1):** Farm Attract.
+- **Camera tour (1):** Farm Attract, a drawn farm with a camera path and no race.
 - **Arenas and story tasks with drawn ground (16):** each has its own objects (or none), but their rules are mostly missing.
 - **Placeholder courses (18):** no real ground; see [Placeholder courses](Placeholder_courses.md).
 

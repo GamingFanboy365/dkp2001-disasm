@@ -18,6 +18,8 @@
 
 Keep Race 2 has no real course. Its ground is a placeholder: a plain fill in the keep world's colours with its menu slot, "R4-2", painted across it in large letters. Like the 17 other placeholder courses, it has a single start position and a stub route for computer racers, so nothing can be done here but fly around.
 
+- **Left on the ground.** Two pieces of scenery are parked in the middle of the placeholder, flat on the ground among the painted codes: green hills under a bank of cloud, and a pale castle wall with towers and flags. They are drawn side-on, as a horizon is, so they look like artwork for the keep's sky kept here for the time being.
+
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation

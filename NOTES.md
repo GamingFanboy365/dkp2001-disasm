@@ -332,6 +332,46 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Stub routes are three points**, not one: each of the 29 stub networks is one route with a
   point count of 3, a triangle across the map, followed by a fourth point repeating the first.
   Farm 01 has one six-point route stored the same way.
+- **Clock Race's list** (`menu_mode_get_num_selects`: `select_counts[4] << 3` = 32): eight pages
+  of four, the five worlds then the three stories, the page's name in small letters above.
+  Turning from page 6 (King of Kongs) to page 7 faults the original build (`story-pilots` in
+  FIXES.md), so 24 entries can be reached. The list font draws no digits ("BEACH RACE 2" shows
+  as BEACH RACE, and Battle's "GHOST GRASP 2" as GHOST GRASP). Nothing outside the menus reads `GAME_MODE`, so the mode times nothing.
+- **List backdrops** (`D_084d7aa8`/`ac0`/`ad8`, menu_background.c, indexed by `GAME_MODE`):
+  0 `background_hanger`, 1 `background_study`, 2 `background_dogfight`,
+  3 `background_tournament_small`, 4 `background_time`, 5 dogfight again.
+- **Attract demo** (`demo_check`, fe_title.s): `LOCAL_MEM+0x2c` is set to 0x708 (1800 frames) by
+  `init_title` and by Left/Right on the mode carousel; at 0 it sets `sys_flags |= 0x40`,
+  `game_level = level_list[rand & 28]` (1, 8, 5, 30, 1, 8, 5, 20), `CHAR_SELECTED = rand & 7`
+  (6 flies as Diddy, 7 as Krunch) and calls `game_init`. In `game_process` (game.c:320) any of
+  keys 0x30f (A, B, Select, Start, R, L) clears 0x40 and ends the race. Level 25 is not in the
+  list; the only code that names it is game.c:157, which skips the course-name banner of the
+  menus' preview for it.
+- **Farm Attract's network is six camera paths**, not routes: five identical 14-record paths
+  (12-byte records) and a sixth rotated by one record, a clockwise tour of the map at heights
+  35-115 (the races' fly-ins stay between 5 and 53). The AI reads them as 8-byte points, so
+  the three computer planes wander the left of the map and past its top edge. Four starts,
+  all heading 0: (64,544) slot 0, (128,416) 1, (288,192) 2, (288,576) 3.
+- **Race layouts.** Laps by route 0: Bounty Beach 2723, Magma Mainland 2456, Frosty Lake 2468,
+  Chicken Chase 2879, Whisper Woods 2868; Beach Race 2 is 2914 from pylon to pylon (its route
+  is unrelated). All run clockwise except Magma Mainland. The pylon's flip byte (data byte 3)
+  is 1 where the pylon stands on the left of the racing line: all nine on Magma Mainland
+  (inside an anticlockwise lap), one on each of the four clockwise loops (the outside), and
+  pylons 0, 5, 6, 7, 9, 10 on Beach Race 2's figure of eight. Start rows are 10/14/10 apart,
+  heights 5/13/13/5, slots 1, 0, 2, 3 on the two beaches, lava and snow and 0, 1, 2, 3 on
+  farm and haunted. The highest booster is Magma Mainland's (y 30); Chicken Chase has one at 28.
+- **Leftovers on the ground.** Beach Race 2's lagoon (x 490-760, z 510-770) holds the island's
+  tile pieces: a ring of the surf edge tiles, three rings of the sand edge tiles, loose sand
+  and growth squares and a diagonal boardwalk piece. Placeholders with sky artwork parked on
+  them: Swoop Swamp (canopy, treeline, trunks, vines), Haunted Race 2, Keep Race 2, Farm
+  Race 2, Snow Race 2 and Peaceful Passage; Jet Set Jungle has a strip of drawn ground and Fly
+  Like the Wind a few sand edge tiles. These are the placeholders with 53 or more metatiles.
+- **Menu pictures of the races**: `crab_beach` Diddy over a beach with a big red crab;
+  `fishbeach` a wooden plane over a jetty with leaping green fish; `magma_mainland` Krunch
+  chased by K. Rool through flames; `snowballsnapshot` (Frosty Lake's) Cranky passing a START
+  banner among giant snowballs; `chickenrun` Krunch over a giant cockerel; `small_haunted`
+  Cranky in a graveyard of white ghosts. Coins: thumbs-up on blue, question mark over a sky,
+  gold/silver/bronze cups on red/green/blue, scrolls numbered 4 and 5 on red.
 - **Pilots' planes in the menu pictures**: K. Rool's is green with a black-and-yellow striped
   nose, Krunch's yellow, Diddy's blue and red, DK's white and blue. `jungle_dogfight` K. Rool;
   `dawn_duel` Diddy over K. Rool's and Krunch's wrecks; `focal_feud` DK attacked by the other

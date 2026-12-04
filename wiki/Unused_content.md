@@ -27,6 +27,8 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 
 - **Eighteen [placeholder courses](Placeholder_courses.md)**, each with its menu slot painted across its ground.
 - **[Whisper Woods](Whisper_Woods.md)**, a finished race in no menu slot.
+- **[Farm Attract](Farm_Attract.md)**: a drawn farm with a high camera tour and no race. The build's attract demo doesn't use it.
+- **Artists' leftovers on the ground**: the tile pieces [Beach Race 2](Beach_Race_2.md)'s island was built from, still parked in its lagoon, and pieces of sky artwork parked on several [placeholder courses](Placeholder_courses.md).
 - **Course maps** for Classic Dogfight, Focal Feud and Ghost Grasp 2 that the HUD never shows; Dawn Duel shows Frosty Lake's map instead of its own.
 - **A menu picture**: `small_haunted`, Whisper Woods' picture, which no menu shows because no menu lists the course ([Course list](Course_list.md)).
 - **Planned objects** that exist only as names and placements: Dark Tower's "K mecha-head" with its missiles, switches and power points, challenge coins on Bounty Beach, a nasty bird and crates on Beach Barricade, gun upgrades, prize points, fireball arcs and hoops ([Object types](Object_types.md)).
@@ -42,7 +44,7 @@ The 2001 build carries a great deal that can't be seen by playing it. This page 
 
 ## Awards
 
-- **Award coins**: question-mark, gold, silver, bronze and two "scroll" coins. The menus always show the thumbs-up coin, because the function that should give a course's award is a stub, as are all the functions for saving progress.
+- **Award coins**: a question-mark coin, gold, silver and bronze cups, and two scrolls numbered 4 and 5. The menus always show the thumbs-up coin, because the function that should give a course's award is a stub, as are all the functions for saving progress ([Title screen and menus](Title_screen_and_menus.md)).
 
 ## Sound
 

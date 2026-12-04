@@ -33,6 +33,27 @@ Objects placed on it:
 - One of the six finished races. Its Japanese name is ひえびえレイク ("Chilly Lake").
 - Its menu picture is the graphic named `snowballsnapshot`, while the course actually called [Snowball Snapshot](Snowball_Snapshot.md) gets the question-mark placeholder: the names of the two pictures seem to have been swapped or reused.
 
+## The course
+
+The ground is a big dark blue lake in the snow, with a pond joined to it at the top by a short channel. A track of pale blue ice circles the lake and crosses the channel by a bridge. Blue ice crystals are painted on the snow here and there. At the bottom left the track throws off a side loop that leaves it and joins it again a little further on. The chequered start line is painted across the track on the left-hand side.
+
+The lap runs clockwise from the start hoop on the left, about 2,450 units round by the computer racers' route, past six pylons set round the lake. Five are on the inside of the lap, to the racer's right; the second, by the channel, is on the outside.
+
+| Object | Where |
+|---|---|
+| 1 booster | at the bottom left, pointing up the left-hand side towards the start line |
+| 1 ground boost pad | on the bottom stretch |
+| The DK ball | in the side loop at the bottom left |
+| 2 chance faces | over the middle of the pond, and at the lake's edge beside the bridge |
+| A stack of four item balloons | on the right-hand side, at three heights |
+| 10 trees | around the track |
+
+The four start positions are a row across the hoop, as on [Bounty Beach](Bounty_Beach.md), with the player's second from the left.
+
+## The picture
+
+The menu picture (`snowballsnapshot`) shows Cranky Kong in his biplane banking past a "START" banner hung between snowy fir trees, with huge snowballs rolling beside him.
+
 ## Navigation
 
 | Previous | Polar Plateau | Next |

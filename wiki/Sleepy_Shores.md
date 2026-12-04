@@ -10,7 +10,7 @@
 | 4 | [Beach Race 2](Beach_Race_2.md) | R1-4 | 2 | drawn |
 
 Of its four courses, 2 are finished races: [Bounty Beach](Bounty_Beach.md), [Beach Race 2](Beach_Race_2.md).
- Its second course, Farm Attract, is the attract-demo stage rather than a race.
+ Its second course, Farm Attract, is a camera tour of a farm rather than a race.
 
 ---
 *Categories: Worlds* · [Home](Home.md)

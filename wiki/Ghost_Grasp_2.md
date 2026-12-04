@@ -28,6 +28,7 @@ Objects placed on it:
 ## Notes
 
 - A Battle arena laid out for [Hair Raising Rescue](Hair_Raising_Rescue.md)'s soul hunt: it has the soul points and a magic well, but no [soul eater](Soul_eater.md). The soul game isn't set up here: the arena starts with the ordinary race HUD, with no scores and no clock.
+- The Battle list shows its name as GHOST GRASP: the list's font has no digits ([Title screen and menus](Title_screen_and_menus.md)).
 - A HUD course map for it, the island's outline with the star-shaped well in its centre, is in the sprite table, but the HUD code has no case for it.
 
 ## The arena

@@ -38,6 +38,39 @@ Objects placed on it:
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
+## The course
+
+The ground is one big island shaped like a hook around a lagoon, with a clump of jungle in its top left corner. The hook's two arms are joined across the bottom of the map by a long wooden boardwalk, which runs out over the sea and calls at a small islet on the way. The chequered start line is painted across the right-hand arm.
+
+The lap starts up the right-hand arm and takes in eleven pylons, about 2,900 units from pylon to pylon:
+
+| Pylons | Where |
+|---|---|
+| 1 | the head of the lagoon, where the right-hand arm joins the body of the island |
+| 2, 3 | across the middle of the island to the foot of the jungle clump |
+| 4, 5 | either side of the jungle clump's top: the lap goes up its left side and across the top |
+| 6 | on the left-hand arm, reached by coming back down across the lap's own path between pylons 2 and 3 |
+| 7 | the start of the boardwalk |
+| 8 to 11 | along the boardwalk, past the islet and up to the right-hand arm |
+
+The loop round the jungle is what makes the course a figure of eight.
+
+| Object | Where |
+|---|---|
+| 1 booster | in the middle of the island beside the jungle, pointing down the left-hand arm |
+| 3 ground boost pads | in the middle of the island, on the left-hand arm, and on the right-hand arm where the boardwalk comes ashore |
+| The DK ball | over the boardwalk's bottom stretch |
+| 2 chance faces | by the islet, and on the right-hand arm just before the start line |
+| 2 beach huts | on the right-hand arm and on the left-hand arm; neither appears ([Object types](Object_types.md)) |
+
+The four start positions are a row across the hoop, as on [Bounty Beach](Bounty_Beach.md), with the player's second from the left.
+
+**Leftovers in the lagoon.** The pieces the island was built from are still parked on the map, out in the lagoon where no part of the lap goes: a ring made of the shore's edge and corner pieces in the green, white and red of the shallows, with a green block in its middle; two rings of the sand's edge pieces and a smaller third; three loose squares of sand with palm fronds; a square of jungle with more scraps of sand beside it; and one diagonal piece of boardwalk. They are part of the ground, so a plane that flies over the lagoon sees them. The HUD map leaves them out.
+
+## The picture
+
+The menu picture (`fishbeach`) shows an ape pilot in a wooden plane flying low over a jetty while two big green fish leap out of the sea beneath it. A start hoop with an orange banner stands in the water behind them.
+
 ## Navigation
 
 | Previous | Sleepy Shores | Next |

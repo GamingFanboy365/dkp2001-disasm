@@ -17,6 +17,19 @@ The title screen is also the mode menu. Over a beach backdrop, the "DIDDY KONG P
 
 `touricon` is short for "tournament", Racing's earlier name. Picking a mode zooms in on Diddy's plane before the next screen.
 
+## Attract demo
+
+Left alone, the title screen starts a demonstration race. A counter is set to 30 seconds when the screen opens and again each time the carousel is turned; when it runs out, the game picks a course and a pilot at random and starts a race in which the computer flies the player's plane as well as the other three.
+
+- **The course** comes from a list of eight entries: [Bounty Beach](Bounty_Beach.md), [Frosty Lake](Frosty_Lake.md) and [Magma Mainland](Magma_Mainland.md) twice each, and [Whisper Woods](Whisper_Woods.md) and [Chicken Chase](Chicken_Chase.md) once each. So the demo is the one way to see Whisper Woods without the [debug menu](Debug_menu.md). [Beach Race 2](Beach_Race_2.md), whose routes for computer racers were never finished, isn't in the list.
+- **The pilot** is a number from 0 to 7. The build has six pilots, numbered 0 to 5 ([Characters](Characters.md)); 6 flies as Diddy Kong and 7 as Krunch, so those two turn up twice as often as the rest.
+- The race looks like any other, with "GET READY", the place number and the course map.
+- A, B, L, R, Start or Select ends the demo and returns to the title screen.
+
+[Farm Attract](Farm_Attract.md), in spite of its name, has no part in it.
+
+## Rare's logo
+
 The routine that draws Rare's logo is called `plot_e3_stuff`. It also sets up a second small logo, the **E3** show logo (`e3`), but never draws it, most likely a leftover from the game's showing at E3 2001.
 
 ## Course lists
@@ -25,7 +38,27 @@ After the character select, the newer front-end lists what the mode offers under
 
 The difficulty labels are NOVICE, PRO PILOT, VETERAN, ACE and MASTER, given by position in the list, so the five Racing worlds run from NOVICE to MASTER. In Clock Race every course shows NOVICE.
 
-The coin is always the thumbs-up "hand" coin. The build also has a question-mark coin, gold, silver and bronze coins and two "scroll" coins, presumably for best results, but the function that should give a course's award is an empty stub.
+The coin is always the thumbs-up "hand" coin, a hand on blue with a silver rim. The build has six more, which look like a set of awards for a course's best result, but the function that should give a course's award is an empty stub:
+
+| Coin | Design |
+|---|---|
+| Question mark | a question mark over a sky scene, with a silver rim |
+| Gold, silver, bronze | a cup in that metal, on red, green and blue |
+| Two scrolls | a scroll with the number 4 or 5, on red |
+
+Three cups and scrolls numbered 4 and 5 make five places, with the question mark presumably for a course not yet played.
+
+**Backdrops.** Each mode's list has a backdrop of its own:
+
+| Mode | Backdrop | Graphic |
+|---|---|---|
+| Racing | a hangar, with a plane with a striped nose and a blackboard on an easel | `background_hanger` |
+| Stories | a desk with books, scrolls, a candle, a quill, a magnifying glass and photographs | `background_study` |
+| Dog Fights | planes fighting over green hills and mountains | `background_dogfight` |
+| Battle | a beach with a "START" banner between two palms | `background_tournament_small` |
+| Clock Race | clock faces, pocket watches and chequered flags over a chequered floor | `background_time` |
+
+**The list font has no digits.** Names that end in a number lose it: "BEACH RACE 2" is listed as BEACH RACE, and "LAKE RACE 1" and "LAKE RACE 2" are both LAKE RACE. Most of the names affected are the placeholders in [Clock Race](Clock_Race.md)'s list, but the Battle list has one too: [Ghost Grasp 2](Ghost_Grasp_2.md) is listed as GHOST GRASP.
 
 ## Options screen
 

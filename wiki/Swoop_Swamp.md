@@ -22,6 +22,8 @@ Swoop Swamp has no real course. Its ground is a placeholder: a plain fill in the
 
 - Not to be confused with the story task [Swamp Swoop](Swamp_Swoop.md).
 
+- **Left on the ground.** Four pieces of swamp scenery are parked in the top right of the placeholder, flat on the ground among the painted codes: a strip of leafy canopy, a line of swamp trees against yellow light, three separate tree trunks, and a row of hanging vines. They are drawn side-on, as a horizon is, so they look like artwork for the swamp's sky kept here for the time being.
+
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation

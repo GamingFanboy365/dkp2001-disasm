@@ -21,6 +21,7 @@ Fly Like the Wind has no real course. Its ground is a placeholder: a plain fill 
 ## Notes
 
 - A placeholder course that nevertheless has a finished menu picture (below).
+- **Left on the ground.** A few sand-coloured tile pieces are parked in the placeholder's top right corner: sloping edge pieces set together as a diamond, and some straight ones.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

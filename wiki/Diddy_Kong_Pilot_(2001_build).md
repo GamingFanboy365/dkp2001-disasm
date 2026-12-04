@@ -27,7 +27,7 @@ The main menu offers six modes ([Title screen and menus](Title_screen_and_menus.
 | [Stories](Stories.md) | Three stories, each a chain of four tasks for one pilot; only the first task is started. One task, [Hair Raising Rescue](Hair_Raising_Rescue.md), has working rules; the rest have none. |
 | [Dog Fights](Dog_Fights.md) | Four arenas; they start like a race, with no rules for a fight. |
 | [Battle](Battle.md) | Four arenas built for multiplayer games; mostly empty. |
-| [Clock Race](Clock_Race.md) | Any course of any world or story. |
+| [Clock Race](Clock_Race.md) | One list of the single courses of every world and story; the original build can reach the first 24 of its 32. Nothing is timed. |
 | [Options](Options.md) | Steering by the control pad or by tilting the console. |
 
 ## Characters

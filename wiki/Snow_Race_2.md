@@ -18,6 +18,8 @@
 
 Snow Race 2 has no real course. Its ground is a placeholder: a plain fill in the snow world's colours with its menu slot, "R5-4", painted across it in large letters. Like the 17 other placeholder courses, it has a single start position and a stub route for computer racers, so nothing can be done here but fly around.
 
+- **Left on the ground.** Two pieces of snow scenery are parked at the top of the placeholder, flat on the ground among the painted codes: a band of pink and purple cloud, and a row of icy mountains. They are drawn side-on, as a horizon is, so they look like artwork for the snow courses' sky kept here for the time being.
+
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
 ## Navigation
