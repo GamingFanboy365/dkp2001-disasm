@@ -294,6 +294,52 @@ fix_ptcl_hit_far:
 3:	.word	ptcl_sp
 4:	.word	ptcl_hit + 2 + 1
 
+@ FIX "grip-grab-sound": the grip grab (the magnet items) starts a looping sound when it
+@ is launched (PULSE6, handle in o+104). Its normal end stops the sound before freeing the
+@ object (act_weapon.c:947-948), but two other exits only free it, and so does leaving the
+@ race, so the pulse played on for good: over the rest of the race, and into the menus.
+
+@ In place of obj_free at the grab's time-out (act_weapon.c:1127) and in
+@ react_weapon_grip_grab (act_weapon.c:1168): stop the sound, then free. r0 = the grab.
+	.thumb_func
+fix_grip_free_far:
+	push	{r4, lr}
+	adds	r4, r0, #0
+	ldr	r0, [r4, #104]
+	ldr	r3, =audio_halt_fx+1
+	bl	9f
+	adds	r0, r4, #0
+	ldr	r3, =obj_free+1
+	bl	9f
+	pop	{r4}
+	pop	{r3}
+	bx	r3
+
+@ In place of bg_done where game_process leaves the race (game.c:337, 347): stop the sound
+@ of every grab still in the object list, then bg_done.
+	.thumb_func
+fix_race_done_far:
+	push	{r4, lr}
+	ldr	r4, =object_process_list
+	ldr	r4, [r4, #0]
+1:	cmp	r4, #0
+	beq	3f
+	ldrh	r0, [r4, #2]
+	cmp	r0, #12				@ OBJ_GRIP_GRAB
+	bne	2f
+	ldr	r0, [r4, #104]
+	ldr	r3, =audio_halt_fx+1
+	bl	9f
+2:	ldr	r4, [r4, #4]
+	b	1b
+3:	ldr	r3, =bg_done+1
+	bl	9f
+	pop	{r4}
+	pop	{r3}
+	bx	r3
+9:	bx	r3
+	.ltorg
+
 @ FIX "hud-maps": init_hud_map picks the course map shown in a race with a
 @ switch on game_level. Lava 01, Lake 01 and Haunted 02 have finished maps
 @ in the sprite table (100, 106 and 114, each matching its course's layout)

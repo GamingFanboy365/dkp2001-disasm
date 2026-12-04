@@ -16,7 +16,7 @@ The build's icons are named `wpn_` followed by the first two letters of each wor
 | 6 | `wpn_chba` | a red rocket | fires a `chain_rocket`, a second rocket type with its own code |
 | 7 | `wpn_bubo` | a green twin-exhaust booster | a speed boost |
 | 8 | `wpn_babl` | a red twin-exhaust booster | a longer speed boost |
-| 9 | `wpn_grgr` | a green magnet | **Grip Grab**: launches a grabbing object from the plane |
+| 9 | `wpn_grgr` | a green magnet | **Grip Grab**: launches a grabbing object from the plane, with a looping pulse sound |
 | 10 | `wpn_clgr` | a red magnet | **Clasp Grasp**: launches the very same object as Grip Grab. The build does have a separate Clasp Grasp object (`weapon_clasp_grasp`), but its functions are empty stubs and nothing creates it. |
 | 11 | `wpn_baba` | a blue burst | nothing |
 | 12 | `wpn_sisc` | a red burst | nothing |
@@ -24,6 +24,8 @@ The build's icons are named `wpn_` followed by the first two letters of each wor
 | 14 | | | nothing; the HUD shows the pilot's special icon |
 
 The green and red versions of the rockets, boosters and magnets pair up as weak and strong, much as *Diddy Kong Racing*'s balloon items levelled up.
+
+**The grab's sound can get stuck.** A launched grab plays a looping pulse until it ends, and stops the sound itself when it ends the usual way. It doesn't when it gives up after about ten seconds of chasing a plane it can't reach, or when the race is left while it is still out: the pulse then plays on, over the rest of the race or over the title screen, until another race starts.
 
 ## Being hit
 

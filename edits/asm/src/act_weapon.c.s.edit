@@ -205,16 +205,29 @@ base 8628184824991c0f6fdc7c205a696f5d64924325
 +	cmp	r3, #0
 +	beq	1f
 =3745
-+1:	b	L_080114a4	@ target gone: end the weapon (stop its sound, free it)
++1:	b	fix_grip_no_target	@ no target: skip placing the marker on it. The grab ends on its next
++					@ frame (act_weapon.c:1063), as in the original. Ending it here broke
++					@ the first call, made by init before it starts the grab's sound: the
++					@ sound then started with nothing left to stop it ("grip-grab-sound")
 +	.fill 20 - (. - fix_assert_L_0801119e), 1, 0	@ same size as the original block
 +	.else
 @@ 2762 0 -
++	.endif
+@@ 3205 0 -
++	.ifdef FIXES
++	bl	fix_grip_free	@ FIX "grip-grab-sound": the time-out freed the grab and left its sound looping
++	.else
+@@ 3206 0 -
 +	.endif
 @@ 3240 0 -
 +	.ifdef FIXES
 +	bl	fix_grip_target	@ FIX "grip-grab-null": same as below, but ends the weapon if the target is gone
 +	.else
 @@ 3243 0 -
++	.endif
+@@ 3278 0 -
++	.ifdef FIXES
++fix_grip_no_target:
 +	.endif
 @@ 3284 0 -
 +	.ifdef FIXES
@@ -342,6 +355,13 @@ base 8628184824991c0f6fdc7c205a696f5d64924325
 +	.ifdef FIXES
 +fix_assert_L_080117bc:
 +	b	L_080117bc	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "grip-grab-sound": trampoline to the end of the ROM
+=3666
++fix_grip_free:
++	ldr	r3, 1f
++	bx	r3
+=3666
++1:	.word	fix_grip_free_far+1
 +	.fill 18 - (. - fix_assert_L_080117bc), 1, 0	@ same size as the original block
 +	.else
 @@ 3695 0 -
@@ -350,9 +370,22 @@ base 8628184824991c0f6fdc7c205a696f5d64924325
 +	.ifdef FIXES
 +fix_assert_L_080117d2:
 +	b	L_080117d2	@ FIX "asserts": skip the failed-assert print and trap, carry on
++	@ FIX "grip-grab-sound": trampoline to the end of the ROM
+=3729
++fix_race_done:
++	ldr	r3, 1f
++	bx	r3
+=3729
++1:	.word	fix_race_done_far+1
 +	.fill 18 - (. - fix_assert_L_080117d2), 1, 0	@ same size as the original block
 +	.else
 @@ 3706 0 -
++	.endif
+@@ 3722 0 -
++	.ifdef FIXES
++	bl	fix_grip_free	@ FIX "grip-grab-sound": as the time-out
++	.else
+@@ 3723 0 -
 +	.endif
 @@ 3746 1 8a640efbe99f
 +	.balign 4, 0	@ alignment padding

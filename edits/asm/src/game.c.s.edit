@@ -30,6 +30,18 @@ base 12b1aae47e664f63cd844f0bec6685dc11d757dc
 +	.else
 @@ 489 0 -
 +	.endif
+@@ 592 0 -
++	.ifdef FIXES
++	bl	fix_race_done	@ FIX "grip-grab-sound": stop the sound of a grab that is still out, then bg_done
++	.else
+@@ 593 0 -
++	.endif
+@@ 670 0 -
++	.ifdef FIXES
++	bl	fix_race_done	@ FIX "grip-grab-sound": stop the sound of a grab that is still out, then bg_done
++	.else
+@@ 671 0 -
++	.endif
 @@ 713 0 -
 +	.ifdef UPDATES
 +	bl	fix_cup_race_over	@ FIX "cups": standings / next race / Clock Race list (updates/code/cup.s)

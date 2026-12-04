@@ -159,7 +159,9 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   `lap2`, `finallap` and `1st` banner sprites in `tab_sprites` are never shown.
 - **Items:** holding B for about 75 frames rotates the three-item stack. A start boost is checked
   for each of the four planes: A held 1-9 frames when the race starts gives `player_boost(.., 3)`,
-  10-19 frames gives boost 0. Weapons 9 and 10 both make a grip grab (type 12); type 13
+  10-19 frames gives boost 0. Weapons 9 and 10 both make a grip grab (type 12; state `+80`, timer `+84`, target `+88`,
+  parent `+92`, sound handle `+104`: it loops PULSE6 until `audio_halt_fx`, which only the exit at
+  act_weapon.c:947 calls; the 600-frame time-out at :1127 and the react function don't); type 13
   (`weapon_clasp_grasp`) has stub functions (its act just frees it) and nothing creates it.
   Weapons 11-14 do nothing; for 13 and 14 the HUD shows `tab_character_weapons[character]`. The
   original's table is in character-select slot order (bobl, bobl, popi, boro, wiwe, prpa, chci
