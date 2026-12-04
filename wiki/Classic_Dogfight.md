@@ -16,7 +16,7 @@
 
 ## Overview
 
-Classic Dogfight has a drawn map with 4 start positions and a one-point stub route.
+Classic Dogfight has a drawn map with 4 start positions and a three-point stub route.
 
 Objects placed on it:
 

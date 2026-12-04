@@ -16,7 +16,7 @@
 
 ## Overview
 
-Classic Variation has a drawn map with 4 start positions and a one-point stub route.
+Classic Variation has a drawn map with 4 start positions and a three-point stub route.
 
 ## Notes
 

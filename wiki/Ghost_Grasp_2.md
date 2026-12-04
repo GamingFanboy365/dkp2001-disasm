@@ -16,7 +16,7 @@
 
 ## Overview
 
-Ghost Grasp 2 has a drawn map with 4 start positions and a one-point stub route.
+Ghost Grasp 2 has a drawn map with 4 start positions and a three-point stub route.
 
 Objects placed on it:
 
@@ -28,7 +28,25 @@ Objects placed on it:
 ## Notes
 
 - A Battle arena laid out for [Hair Raising Rescue](Hair_Raising_Rescue.md)'s soul hunt: it has the soul points and a magic well, but no [soul eater](Soul_eater.md). The soul game isn't set up here: the arena starts with the ordinary race HUD, with no scores and no clock.
-- A HUD course map for it, the arena's outline with its centre marked, is in the sprite table, but the HUD code has no case for it.
+- A HUD course map for it, the island's outline with the star-shaped well in its centre, is in the sprite table, but the HUD code has no case for it.
+
+## The arena
+
+The ground is the island of [Hair Raising Rescue](Hair_Raising_Rescue.md) made over for four planes: the same dark, rocky island in a teal sea, with the magic well moved from the bottom edge to the exact centre and a bay cut into the shore near each of the four corners.
+
+| Object | Where |
+|---|---|
+| 1 magic well (`HAUNTED_WELL_CENTRE`) | the centre of the map, on the well painted there |
+| 4 start positions | a diamond around the well: one above it, one below and one to each side, all the same distance out and all facing up the map |
+| 4 item balloons | over the four bays |
+| 12 trees (`HAUNTED_TREE`) | four close around the well, eight around the shore |
+| 38 happy soul generators (`HAUNTED_SOUL_GENERATOR`) | all over the island |
+
+The start positions are numbered for four planes: the player below the well, then above it, to the right and to the left. Each is set at a different height.
+
+The soul points are Hair Raising Rescue's, lightly edited. Twenty of the 38 are at exactly the same spots as on that course, 15 more are one step of the map's grid (8 units) away from one, and three are new; six of that course's 41 have no counterpart here. What is missing is the [soul eater](Soul_eater.md): here the four pilots were presumably to compete with each other for the souls, each starting as far from the well as the others.
+
+None of it runs. The game chooses a course's rules by its level number, and only Hair Raising Rescue's gets the soul game. Ghost Grasp 2 gets the ordinary race, so no souls ever appear and the well has nothing to take in. Its route for computer planes is the three-point stub that the unfinished courses share.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

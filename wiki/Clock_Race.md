@@ -8,7 +8,7 @@ Each course shows its menu picture (most use a question-mark placeholder; see th
 
 - The difficulty label shows **NOVICE** on every course: the code prints the first of the five labels regardless of the world.
 - The coin is always the thumbs-up "hand" coin. The build also has a question-mark coin, gold, silver and bronze coins and two "scroll" coins for the awards, but the function that should return a course's award is a stub.
-- There is no clock: races show no timer. (The build can draw a minutes-and-seconds timer, but only the happy-soul counter of Hair Raising Rescue and Ghost Grasp 2 uses it.)
+- There is no clock: races show no timer. (The build can draw a minutes-and-seconds timer, but only the soul game of [Hair Raising Rescue](Hair_Raising_Rescue.md) uses it.)
 - Courses with no camera fly-in path often hang the original build when started from here.
 
 ---

@@ -16,11 +16,23 @@
 
 ## Overview
 
-Wasteland Wipe Out has a drawn map with 1 start position and a one-point stub route.
+Wasteland Wipe Out has a drawn map with 1 start position and a three-point stub route.
 
 ## Notes
 
 - The only drawn Desert map; one start position and nothing else.
+
+## The arena
+
+The ground is pale desert sand marked with dune ridges. Three big patches of cracked orange rock stand in a broken ring around the middle: an arc along the top, a lobe on the left and a long hook that fills the bottom and the right-hand side. Right of centre is a small pool with palm trees around it.
+
+Set into the rock are four round clearings of pale sand, one near the middle of each edge of the map. That is the same arrangement as the four item balloons of [Hatch Match](Hatch_Match.md), and there are as many clearings as pilots in a battle. Only one thing was ever placed on the map, though: a single start position, on the bottom clearing, facing up the map. With one start position the three computer planes get none and begin at the map's edge.
+
+No object type is named for the desert at all ([Object types](Object_types.md)), so nothing shows what the battle here was to be beyond its name and its picture. In the build the arena starts as an ordinary race, with "GET READY" and a place indicator, over empty sand. Its route for computer planes is the three-point stub that the unfinished courses share.
+
+## The picture
+
+The menu picture (`wasteland_wipeout`) shows a cluster of round clay huts with brown domed roofs in the dunes. Big curved horns stick out of the huts like gun barrels, with rings of smoke at their mouths. A swarm of dark specks fills the sky under the sun, and a horned animal skull lies in the sand in the foreground. None of it is on the map.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

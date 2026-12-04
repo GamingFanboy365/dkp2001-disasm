@@ -76,7 +76,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 67 | `FARM_CHICKEN` | `FARM_CHICKEN` | 6 on [Hatch Match](Hatch_Match.md), 5 on [Chicken Chase](Chicken_Chase.md) | Chicken Chase and Hatch Match |
 | 68 | `FARM_BUNNY` | `FARM_BUNNY` | 3 on [Chicken Chase](Chicken_Chase.md) | Chicken Chase |
 | 69 | `FARM_VEGETABLE` | `FARM_JUMPING_VEGETABLE` | 7 on [Chicken Chase](Chicken_Chase.md) | Chicken Chase |
-| 70 | `FARM_NESTPOINT` | `FARM_NESTPOINT` | 4 on [Hatch Match](Hatch_Match.md) | a nest on Hatch Match |
+| 70 | `FARM_NESTPOINT` | `FARM_NESTPOINT` | 4 on [Hatch Match](Hatch_Match.md) | a nest in each corner of Hatch Match, numbered 0 to 3; does nothing |
 | 71 | `FARM_EGG_GENERATOR` | `FARM_EGG_GENERATOR` | 3 on [Hatch Match](Hatch_Match.md) | makes eggs on Hatch Match |
 | 72 | `FARM_EGG` | `FARM_EGG` | by the game | an egg |
 | 73 | `FARM_EGG_MONITOR` | `FARM_EGG_MONITOR` | by the game | runs Hatch Match's egg game |
@@ -103,8 +103,8 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 | 94 | `SWAMP_TREE` | `TREE` | 16 on [Swamp Swoop](Swamp_Swoop.md), 16 on [Swamp Showdown](Swamp_Showdown.md) | scenery |
 | 95 | `SWAMP_FROG_POINT` | `SWAMP_FROGPOINT` | 25 on [Swamp Swoop](Swamp_Swoop.md) | drawn (a frog on a lily pad), but does nothing |
 | 96 | `SWAMP_GUN` | `SWAMP_GUN` | 1 on [Swamp Swoop](Swamp_Swoop.md) | drawn (a "goo gun" monster), but does nothing |
-| 97 | `SWAMP_HOOP_POINT` | *none* | 8 on [Swamp Showdown](Swamp_Showdown.md) |  |
-| 98 | `SWAMP_TARGET_BEAST` | `SWAMP_TARGETBEAST` | 4 on [Swamp Showdown](Swamp_Showdown.md) | drawn, but does nothing |
+| 97 | `SWAMP_HOOP_POINT` | *none* | 8 on [Swamp Showdown](Swamp_Showdown.md) | around the start row |
+| 98 | `SWAMP_TARGET_BEAST` | `SWAMP_TARGETBEAST` | 4 on [Swamp Showdown](Swamp_Showdown.md) | drawn, but does nothing; a row numbered 0 to 3, one straight ahead of each start position |
 | 99 | `SWAMP_LILLIEPAD` | `SWAMP_LILLIEPAD` | 1 on [Swamp Swoop](Swamp_Swoop.md) | no graphic; does nothing |
 
 ## What the names show
@@ -113,6 +113,7 @@ Everything on a course, and most of what is on screen in a race, is an **object*
 - **Crackpot Keep's keys.** The other Keep types are a mine (with code and a graphic, placed nowhere), a grill and a keyhole (names only). They match the first test of [K. Rool's Gold](K._Rool's_Gold.md), which the story's text sets in [Crackpot Keep](Crackpot_Keep.md): four keys to collect among mines, for a stone locked under a grille.
 - **Prize points.** One `PRIZE_POINT` is placed on each of five story tasks (Beach Barricade, Farm Feud, Hair Raising Rescue, Grub Grab and Classic Dogfight) and on nothing else.
 - **Gun upgrades.** `GUN_UPGRADE_1` is placed on three courses, all named for fighting: Classic Dogfight, Dawn Duel and Farm Feud. On [Dawn Duel](Dawn_Duel.md) each hangs in the gap between two trees, and on [Classic Dogfight](Classic_Dogfight.md) each is over a fireball arc.
+- **One each.** The [Battle](Battle.md) arenas number their objects for four pilots. Hatch Match's four nests and Swamp Showdown's four target beasts each carry a number from 0 to 3 in their records, as start positions do, but no code reads it.
 - **Challenge coins.** Bounty Beach, the first race, has six `CHALLENGE_COIN`s around it, the only ones in the build. (*Diddy Kong Racing* had a Silver Coin Challenge, in which a racer had to collect eight coins around a course and win.)
 - **Beach Barricade** was to have crates and a "nasty bird"; **Classic Dogfight** arcs of fireballs; **Swamp Showdown** hoops; **Peaceful Passage** a gun, on an island its HUD map still shows.
 - **Whisper Woods' leftovers.** `HAUNTED_MUSHROOM` and `HAUNTED_JUMPING_TREE` match sound effects nothing plays (a mushroom being hit, a tree wobbling and laughing). The mushroom has a sprite but is placed nowhere; the jumping tree is in the build only as ordinary scenery.

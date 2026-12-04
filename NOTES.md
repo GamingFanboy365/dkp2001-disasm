@@ -177,8 +177,12 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
 - **Happy-soul game** (level 31, works): monitor +84 clock (10800 frames), +88/+89 souls out /
   max (10), +90/+91 carried / max (5), +92 the ghost's score, +94 the player's. A soul
   (`act_happy_soul`): states 0 appearing, 1 waiting, 2 circling its carrier, 3 flying into
-  the well or the soul eater. The soul eater (82) hunts waiting souls. The clock stops at 0
-  and nothing ends the game. Level 32 has the soul points and a well but starts as a race.
+  the well or the soul eater. The soul eater (82) hunts waiting souls. `act_happy_soul_monitor`
+  is a three-step countdown on `+84` (`+80` the step): 160 frames' hold, the 10800-frame game,
+  then 300 frames more (play continues) and it makes the race's fade-out object (75) and
+  switches itself off; the game returns to the main menu with no result (confirmed in a full
+  run). Level 32 has the soul points and a well but gets the race monitor (60), whose `+88` and
+  `+89` are both 0, so its generators make no souls.
 - **Egg game** (level 21, partial): `init_farm_egg_monitor` makes HUD parts 38, 37 and 74 and
   holds play for 160 frames (`+84`), then sets the racing bits in `sys_flags`; `+88`/`+89` eggs
   out / max (7). Three generators (71) make one egg (72) each. `react_farm_egg`: the human
@@ -313,6 +317,21 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   `NEST_POINT`s at (912,104) (872,944) (88,848) (176,128), one by each start, and (512,512).
   Lava 01's four are slots 0-3 facing the centre (headings 0, 128, 192, 64). With every start in
   slot 0 the computer planes get none (`dogfight-opponents` in FIXES.md).
+- **Battle arenas' data.** Farm 01: starts at x 88-112 (slots 1, 2, 3, 0), z 920, heading 248,
+  over the bottom-left nest; `FARM_NESTPOINT` data byte 0 at (952,952), 1 (72,72), 2 (952,64),
+  3 (72,952), unread (`init_farm_nestpoint` sets `+0` to 1; act and react are empty); egg
+  generators at (525,535) (512,510) (538,511); balloons at the edge midpoints; its route is
+  (96,904) (8,664) (72,88) (408,16) (528,504) (376,912). Haunted 02: starts 224 from the well
+  at (512,512), slots 0 below, 1 above, 2 right, 3 left; soul points are Haunted 01's (20
+  identical, 15 moved 8 units, 3 new, 6 dropped); same island with the well moved and four
+  bays. Swamp 01: starts at x 464-560 (slots 2, 0, 1, 3), z 832; `SWAMP_TARGET_BEAST` data
+  byte 0-3 at the same x, z 32, unread; eight `SWAMP_HOOP_POINT`s, z 488-904. Desert 01: one
+  start (504,0,912), inline list; four sand clearings near (517,131) (124,511) (897,504)
+  (517,891). Menu pictures: `hatch_match` three eggs in a nest; `wasteland_wipeout` clay huts
+  with smoking horns under a swarm.
+- **Stub routes are three points**, not one: each of the 29 stub networks is one route with a
+  point count of 3, a triangle across the map, followed by a fourth point repeating the first.
+  Farm 01 has one six-point route stored the same way.
 - **Pilots' planes in the menu pictures**: K. Rool's is green with a black-and-yellow striped
   nose, Krunch's yellow, Diddy's blue and red, DK's white and blue. `jungle_dogfight` K. Rool;
   `dawn_duel` Diddy over K. Rool's and Krunch's wrecks; `focal_feud` DK attacked by the other

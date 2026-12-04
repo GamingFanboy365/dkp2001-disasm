@@ -16,7 +16,7 @@
 
 ## Overview
 
-Jungle Race 2 has a drawn map with 1 start position and a one-point stub route.
+Jungle Race 2 has a drawn map with 1 start position and a three-point stub route.
 
 ## Notes
 

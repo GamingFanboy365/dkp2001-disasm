@@ -16,7 +16,7 @@
 
 ## Overview
 
-Focal Feud has a drawn map with 4 start positions and a one-point stub route.
+Focal Feud has a drawn map with 4 start positions and a three-point stub route.
 
 Objects placed on it:
 
@@ -40,7 +40,7 @@ The ground is a green island in a blue sea, nearly cut in two by a river that wi
 | 5 nest points (`NEST_POINT`) | one close to each of the four start positions, and one at the exact centre of the map |
 | 4 trees (`LAKE_TREE`), 1 tide | around the shore |
 
-So each plane was to start in its own corner with a nest close by, and a fifth nest stood in the middle. The nest point is a type with no code, and it is placed nowhere else, so what the nests were for isn't recorded. (On [Hatch Match](Hatch_Match.md), a farm course, nests are where eggs are to be delivered, but those are a different type.)
+So each plane was to start in its own corner with a nest close by, and a fifth nest stood in the middle. The nest point is a type with no code, and it is placed nowhere else, so what the nests were for isn't recorded. [Hatch Match](Hatch_Match.md), a [Battle](Battle.md) arena on the farm, has the same plan with a different object type: a nest in each corner, and a nest in the middle where its eggs appear.
 
 The start positions are unfinished, as on [Classic Variation](Classic_Variation.md): all four carry the player's number, so the three computer planes get none and begin at the map's edge.
 

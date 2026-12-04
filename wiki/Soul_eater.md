@@ -26,7 +26,7 @@ Left alone, it takes a soul about every six seconds: in a full three-minute run 
 
 The task's HUD puts the two sides opposite each other: the player's head and score at the top left, a ghost's head (`ghost_head`) and score at the top right, and a clock counting down from 3:00 between them. The player scores by collecting happy souls, up to five at a time, which then circle the plane, and carrying them to the magic well. The soul eater scores by getting to souls first.
 
-Nothing happens when the clock reaches 0:00. It stops, no winner is declared, and the task simply carries on: the rules are complete, but the ending was never written.
+The contest ends without a result. The clock flashes through its last seconds and disappears at 0:00, play carries on for five more seconds with souls still counting, and then the screen fades out and the game goes back to the main menu. The two scores are never compared and no winner is declared: the rules are complete, but the result was never written.
 
 ## See also
 

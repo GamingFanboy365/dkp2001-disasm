@@ -16,7 +16,7 @@
 
 ## Overview
 
-Swamp Showdown has a drawn map with 4 start positions and a one-point stub route.
+Swamp Showdown has a drawn map with 4 start positions and a three-point stub route.
 
 Objects placed on it:
 
@@ -28,6 +28,25 @@ Objects placed on it:
 
 - A Battle arena with four **target beasts**: red creatures with antennae and a target painted on the belly (`swamp_target_mon_jump`). They stand in a tight row at one edge of the arena, are drawn, and do nothing: their routines for acting and for being touched are empty.
 - A second set of graphics for them that nothing uses shows one being hit and bowled over (`swamp_target_mon_hit`), so they were to be shot at. The eight hoop points spread around the arena have no code at all.
+
+## The arena
+
+The ground is dark swamp water edged with banks of bright green growth, with lily pads, water lilies and a line of stepping stones painted on the open water. It is laid out as a shooting range, with the planes at one end and the targets at the other:
+
+| Object | Where |
+|---|---|
+| 4 start positions | a row near the bottom of the map, facing up it, each at a different height |
+| 4 target beasts (`SWAMP_TARGET_BEAST`) | a tight row at the top edge, among four mud islets painted in a row there |
+| 8 hoop points (`SWAMP_HOOP_POINT`) | spread over the open water in the middle and lower part of the map, around the start row |
+| 16 trees (`SWAMP_TREE`) | around the edges, and along the band of growth that crosses the map between the two rows |
+
+The two rows line up exactly: each start position has a target beast straight ahead of it, 800 units away at the far end of the map. Each beast's record carries a number, 0 to 3 from left to right, which looks like one target for each pilot. The beast's set-up routine never reads it.
+
+The start positions are numbered for four planes, with the player second from the left.
+
+The name "hoop point" suggests hoops to fly through, like a race's start hoop, but the type has no code and no graphic of its own. The icon the older front-end's Battle screen had for Swamp Showdown shows the target beast with planes in the sky above it ([Battle](Battle.md)).
+
+In the build the arena starts as an ordinary race, with "GET READY" and a place indicator. Its route for computer planes is the three-point stub that the unfinished courses share.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 

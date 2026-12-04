@@ -16,7 +16,7 @@
 
 ## Overview
 
-Grub Grab has a drawn map with 1 start position and a one-point stub route.
+Grub Grab has a drawn map with 1 start position and a three-point stub route.
 
 Objects placed on it:
 

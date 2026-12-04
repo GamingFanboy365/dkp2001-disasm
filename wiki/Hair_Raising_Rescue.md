@@ -31,7 +31,7 @@ Objects placed on it:
 
 - The one story task whose rules work. Up to ten happy souls wait around the course at a time, appearing at 41 marked points. The player collects them by flying into them, carries up to five at once (they circle the plane) and scores by taking them to the magic well. The [soul eater](Soul_eater.md) hunts the same souls, and every one it reaches is a point for the ghost.
 - Its HUD is its own: the player's head and score at the top left, a ghost's head and score at the top right, and a clock counting down from 3:00 between them.
-- The task has no ending. At 0:00 the clock stops, no result is shown, and play carries on.
+- The task ends without a result. The clock flashes through its last seconds and disappears at 0:00. Play carries on for five more seconds, souls still counting, and then the screen fades out and the game goes back to the main menu. No winner is declared.
 
 - Started from the front-end menus (rather than the debug menu), the original build often hangs here: the front-end start plays a camera fly-in read from the course's routes, and this course has no fly-in path.
 
