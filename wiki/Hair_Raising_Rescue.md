@@ -30,6 +30,7 @@ Objects placed on it:
 ## Notes
 
 - The one story task whose rules work. Up to ten happy souls wait around the course at a time, appearing at 41 marked points. The player collects them by flying into them, carries up to five at once (they circle the plane) and scores by taking them to the magic well. The [soul eater](Soul_eater.md) hunts the same souls, and every one it reaches is a point for the ghost.
+- **What the picture shows.** Its menu picture (`hair_raising_rescue`) has a huge pale ghost with a jagged black mouth looming out of purple cloud over a small, frightened white ghost that clings to a brown wooden shape. A castle glows in the distance under a night sky, and a small red plane flies overhead.
 - Its HUD is its own: the player's head and score at the top left, a ghost's head and score at the top right, and a clock counting down from 3:00 between them.
 - The task ends without a result. The clock flashes through its last seconds and disappears at 0:00. Play carries on for five more seconds, souls still counting, and then the screen fades out and the game goes back to the main menu. No winner is declared.
 

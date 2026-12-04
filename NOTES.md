@@ -281,6 +281,14 @@ These are verified against the code and data. The wiki (`wiki/`) describes them 
   scenes per test (text pages 0x19-0x1e, 0x2b-0x30, 0x3e-0x43, 0x51-0x56) are reached by
   nothing. Guardian pictures by part: red (12), green (11), blue (8), yellow (14) for Nikiki,
   Nakaka, Nukuku, Nokoko.
+- **The Stories list** (menu_mode.c:372-387): highlighting a story sets `current_character =
+  story_planes[i]` and plays `D_084d7ee8[character]` (six sound numbers), so the cursor plane
+  is the story's pilot; `virtual_mode` 9-11 (the three story pages of Clock Race) do the same,
+  which is why Clock Race flies King of Kongs' tasks as Krunch in the original whoever was
+  picked (tested: Hair Raising Rescue from Clock Race, `players[0]+130` = 2). The picture is the
+  question mark for all three stories. `menu_mode_get_level` (menu_mode.c:509): mode 1 starts
+  `select_indices[9 + current_select][0] + 1`, always the first task. Task pictures: 3, 31,
+  16 / 34, 12 / 38 have one, the other six the question mark.
 - **The story's map**: `krool_loc_sprs` = `keep_grow`, `haunted_woods_02`, `beach_grow`,
   `genie_lamp_anim` (12 frames each) at `krool_locations` (134,8) (180,8) (160,42) (200,42);
   `krool_path` is seven 4-byte pieces (frame, flip, x, y) drawn with `line_frames`. The last two
